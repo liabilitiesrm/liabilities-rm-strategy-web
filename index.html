@@ -155,15 +155,128 @@ footer p{margin:0}
 .badgebtn.footbadge .histhint{color:var(--gold)}
 .badgebtn.footbadge:hover{background:var(--chip);border-color:var(--goldbright);color:var(--ink)}
 .card,.r,details,.brief,.ice{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* 本機密碼門 */
+html.locked .wrap,html.locked .totop{display:none}
+[hidden]{display:none!important}
+html.locked body{overflow:hidden}
+.lockoverlay{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#050505 0%,#171410 62%,#241d10 100%);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.lockoverlay[hidden]{display:none}
+.lockcard{width:100%;max-width:420px;background:var(--card);color:var(--ink);border:1px solid var(--goldbright);border-radius:20px;padding:24px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.locktop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.locklogo{width:52px;height:52px;flex:0 0 52px}
+.locklogo svg{width:52px;height:52px;display:block;border-radius:13px}
+.lockcard .langtoggle{background:var(--bg);border-color:var(--line)}
+.lockcard .langtoggle button{color:var(--ink)}
+.lockcard .langtoggle button[aria-pressed="true"]{background:#111;color:#e6c877}
+.locktitle{font-size:21px;font-weight:700;margin:16px 0 4px;line-height:1.35}
+.locksub{margin:0;color:var(--mut);font-size:13.5px}
+.lockcard label{margin-top:16px;font-weight:600;color:var(--ink)}
+.locksubmit{width:100%;margin-top:18px;min-height:48px;font-size:16px;font-weight:700;background:#111;color:#e6c877;border-color:var(--goldbright)}
+.locksubmit:hover{background:var(--goldbright);color:#111}
+.lockforgot{display:block;margin:12px auto 0;background:transparent;border:0;color:var(--gold);font-size:13.5px;font-weight:600;min-height:44px;padding:8px 14px}
+.lockforgot:hover{background:var(--chip);color:var(--gold)}
+.lockerr{margin:12px 0 0;color:var(--red);font-size:13.5px;font-weight:600}
+.locknote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.65}
+.resetpanel{margin-top:14px;border:1px solid var(--red);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--red) 6%,transparent)}
+.resetpanel h3{margin:0 0 6px;font-size:15px;color:var(--red)}
+.resetpanel p{margin:0;color:var(--mut);font-size:13.5px}
+.resetbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.danger{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877}
+/* FTP / Revenue 本機版 */
+.ftpbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.ftpdatebar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.ftpdatebar label{margin:0}
+.ftpdatebar input,.ftpdatebar select{width:auto;max-width:100%}
+.ftptotals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(min-width:640px){.ftptotals{grid-template-columns:repeat(3,1fr)}}
+.ftptotal{background:var(--chip);border-radius:12px;padding:11px 13px;min-width:0}
+.ftptotal.main{background:#111;color:#fff;border:1px solid var(--goldbright);grid-column:span 2}
+@media(min-width:640px){.ftptotal.main{grid-column:span 1}}
+.ftptotal .fl{font-size:12px;color:var(--mut)}
+.ftptotal.main .fl{color:rgba(255,255,255,.68)}
+.ftptotal .fv{font-size:17px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.ftptotal.main .fv{font-size:20px;color:#e6c877}
+.ftptotal .fs{font-size:12px;color:var(--mut);margin-top:2px}
+.ftptotal.main .fs{color:rgba(255,255,255,.68)}
+.ftpformtitle{font-size:16px;font-weight:700;margin:0}
+.ftpseg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ftpseg button{flex:1;min-height:44px;border:0;border-radius:0;background:var(--bg);color:var(--mut);font-weight:700;font-size:13.5px;padding:8px 4px}
+.ftpseg button:hover{background:var(--chip);color:var(--ink)}
+.ftpseg button[aria-pressed="true"]{background:#111;color:#e6c877;box-shadow:inset 0 0 0 1px var(--goldbright)}
+.tenorchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tenorchips button{min-height:40px;border-radius:999px;background:var(--bg);color:var(--mut);border:1px solid var(--line);padding:6px 14px;font-weight:700}
+.tenorchips button:hover{border-color:var(--goldbright);color:var(--ink);background:var(--bg)}
+.tenorchips button[aria-pressed="true"]{background:#111;color:#e6c877;border-color:var(--goldbright)}
+.quickamts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quickamts button{min-height:36px;border-radius:999px;background:transparent;color:var(--gold);border:1px solid var(--goldbright);padding:4px 12px;font-size:12.5px;font-weight:600}
+.quickamts button:hover{background:var(--chip);color:var(--gold)}
+.ftppreview{margin-top:14px;background:#111;color:#fff;border:1px solid var(--goldbright);border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.7}
+.ftppreview b{color:#e6c877}
+.ftppreview .dim{color:rgba(255,255,255,.68);font-size:12.5px}
+.ftperr{margin:12px 0 0;color:var(--red);font-weight:600;font-size:13.5px}
+.ftpnotice{margin:12px 0 0;color:var(--green);font-weight:600;font-size:13.5px}
+.ftpbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ftpentries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ftpentry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.ftpentry .eh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ftpentry .et{font-weight:700}
+.ftpentry .et .dim{color:var(--mut);font-weight:400;font-size:12.5px;margin-left:6px}
+.ftpentry .ev{margin-left:auto;font-size:18px;font-weight:700;color:var(--gold);overflow-wrap:anywhere}
+.ftpentry .ev.neg{color:var(--red)}
+.ftpentry p{margin:5px 0 0;color:var(--mut);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.ftpentry .ebtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ftpentry .ebtns button{min-height:38px;border-radius:999px;padding:5px 14px;font-size:12.5px}
+.ftpempty{border:1px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;color:var(--mut);font-size:13.5px;background:var(--card)}
+.ftpgrid3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.ftpgrid3{grid-template-columns:repeat(3,1fr)}}
+.casanote{margin-top:12px;background:var(--chip);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut);line-height:1.65}
+.casanote a{color:var(--gold);font-weight:600;text-underline-offset:2px}
 ::selection{background:var(--goldbright);color:#111}
 :focus-visible{outline:2px solid var(--goldbright);outline-offset:2px}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('locked');</script>
+<div class="lockoverlay" id="lockOverlay">
+<div class="lockcard" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+<div class="locktop">
+<div class="locklogo" aria-hidden="true"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#1a1a1a"/><rect x="22" y="46" width="13" height="32" fill="#f5f0e8"/><rect x="40" y="32" width="13" height="46" fill="#f5f0e8"/><rect x="58" y="18" width="13" height="60" fill="#c2a44d"/></svg></div>
+<div class="langtoggle" role="group" aria-label="繁體／简体">
+<button type="button" data-lang="hant" aria-pressed="true">繁體</button>
+<button type="button" data-lang="hans" aria-pressed="false">简体</button>
+</div>
+</div>
+<p class="locktitle" id="lockTitle" data-l2="lockTitle"></p>
+<p class="locksub" id="lockSub"></p>
+<form id="lockForm" autocomplete="off">
+<label for="pwInput" data-l2="pwLabel"></label>
+<input id="pwInput" type="password" autocomplete="current-password">
+<div id="pw2Wrap">
+<label for="pw2Input" data-l2="pw2Label"></label>
+<input id="pw2Input" type="password" autocomplete="new-password">
+</div>
+<p class="lockerr" id="lockError" role="alert" hidden></p>
+<button type="submit" class="locksubmit" id="lockSubmit"></button>
+</form>
+<button type="button" class="lockforgot" id="forgotBtn" data-l2="forgotBtn"></button>
+<div class="resetpanel" id="resetPanel" hidden>
+<h3 data-l2="resetTitle"></h3>
+<p data-l2="resetWarn"></p>
+<div class="resetbtns">
+<button type="button" class="danger" id="resetConfirmBtn" data-l2="resetConfirm"></button>
+<button type="button" class="ghost" id="resetCancelBtn" data-l2="resetCancel"></button>
+</div>
+</div>
+<p class="locknote" data-l2="lockNote"></p>
+</div>
+</div>
 <div class="wrap">
 <header>
 <div class="headtop">
 <div class="headtools">
+<button type="button" class="refreshbtn" id="lockNowBtn" aria-label="鎖定" title="鎖定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
 <button type="button" class="refreshbtn" id="refreshBtn" aria-label="重新整理" title="重新整理"><span aria-hidden="true">↻</span></button>
 <div class="langtoggle" role="group" aria-label="繁體／简体">
 <button type="button" data-lang="hant" aria-pressed="true">繁體</button>
@@ -181,7 +294,7 @@ footer p{margin:0}
 </header>
 
 <nav>
-<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
+<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
 <h2 id="brief" data-i18n="briefH">今日晨會</h2>
@@ -325,6 +438,64 @@ footer p{margin:0}
 <div class="out" id="sOut"></div>
 <p class="src" data-i18n="sipNote">簡化情景估算，並非產品條款：實際派息、自動贖回、敲入觀察、實物交收及發行人信用風險，以正式產品文件為準。SIP 並不保本，最嚴重可損失全部本金。</p>
 </details>
+
+<h2 id="ftp" data-l2="ftpH"></h2>
+<p class="sub" data-l2="ftpSub"></p>
+<div class="ftpbox">
+<div class="ftpdatebar">
+<div><label for="ftpDateInput" data-l2="ftpDate"></label><input id="ftpDateInput" type="date"></div>
+<button type="button" class="ghost" id="ftpTodayBtn" data-l2="ftpToday"></button>
+<div id="ftpHistWrap"><label for="ftpHistSelect" data-l2="ftpHistory"></label><select id="ftpHistSelect"></select></div>
+<button type="button" id="ftpCopyDayBtn" hidden></button>
+</div>
+<div class="ftptotals" id="ftpTotals"></div>
+</div>
+<div class="ftpbox" id="ftpFormBox">
+<p class="ftpformtitle" id="ftpFormTitle"></p>
+<div class="frow" style="margin-top:12px">
+<div><label data-l2="ftpCurrency"></label><div class="ftpseg" role="group" id="ftpCurSeg">
+<button type="button" data-fcur="USD" aria-pressed="true">USD</button>
+<button type="button" data-fcur="HKD" aria-pressed="false">HKD</button>
+</div></div>
+<div><label data-l2="ftpCategory"></label><div class="ftpseg" role="group" id="ftpCatSeg">
+<button type="button" data-fcat="TD" aria-pressed="true" data-l2="ftpTd"></button>
+<button type="button" data-fcat="CASA" aria-pressed="false" data-l2="ftpCasa"></button>
+</div></div>
+</div>
+<label data-l2="ftpTenor"></label>
+<div class="tenorchips" id="ftpTenors"></div>
+<div class="frow">
+<div><label for="ftpTenorLabel" data-l2="ftpTenorName"></label><input id="ftpTenorLabel" type="text"></div>
+<div><label for="ftpTenorDays" data-l2="ftpDays"></label><input id="ftpTenorDays" type="number" inputmode="numeric" min="1" step="1"></div>
+</div>
+<p class="src" data-l2="ftpDaysNote"></p>
+<div class="ftpgrid3">
+<div><label for="ftpFtpRate" data-l2="ftpRate"></label><input id="ftpFtpRate" type="number" inputmode="decimal" step="any" placeholder="3.85"></div>
+<div><label for="ftpClientRate" id="ftpClientLabel"></label><input id="ftpClientRate" type="number" inputmode="decimal" step="any" placeholder="3.20"></div>
+<div><label for="ftpMarketRate" data-l2="ftpMarket"></label><input id="ftpMarketRate" type="number" inputmode="decimal" step="any"></div>
+<div><label for="ftpAmount" id="ftpAmountLabel"></label><input id="ftpAmount" type="number" inputmode="decimal" step="any" min="0">
+<div class="quickamts">
+<button type="button" data-amt="1000000">1,000,000</button>
+<button type="button" data-amt="5000000">5,000,000</button>
+<button type="button" data-amt="10000000">10,000,000</button>
+</div></div>
+<div id="ftpFxWrap"><label for="ftpFxRate" data-l2="ftpFx"></label><input id="ftpFxRate" type="number" inputmode="decimal" step="any" placeholder="7.80"></div>
+<div><label for="ftpDayCount" data-l2="ftpDayCount"></label><select id="ftpDayCount"><option value="360">Act/360</option><option value="365">Act/365</option></select></div>
+</div>
+<div class="casanote" id="ftpCasaNote" hidden></div>
+<div class="ftppreview" id="ftpPreview"></div>
+<p class="ftperr" id="ftpError" role="alert" hidden></p>
+<p class="ftpnotice" id="ftpNotice" hidden></p>
+<div class="ftpbtns">
+<button type="button" id="ftpSubmit"></button>
+<button type="button" class="ghost" id="ftpCancel" data-l2="ftpCancelEdit" hidden></button>
+</div>
+</div>
+<div id="ftpEntries"></div>
+<p class="src" data-l2="ftpNote"></p>
+<div class="ftpbtns">
+<button type="button" class="danger" id="ftpClearBtn"></button>
+</div>
 
 <h2 id="compliance" data-i18n="compH">合規提醒</h2>
 <div class="warn">
@@ -556,6 +727,7 @@ function renderGoods(){
 /* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
 var HISTORY={
 hant:[
+{d:'2026年12月23日',t:'每部機自訂密碼與 FTP／Revenue 本機版',p:'首次開啟可為該部裝置設定專屬密碼，之後每次開啟或重新整理均須輸入；新增 FTP／Revenue 本機版，記錄只存於該部裝置，不會上傳。'},
 {d:'2026年12月23日',t:'指數升跌顏色切換與貨品狀態標籤',p:'市場報價可切換紅升綠跌／綠升紅跌並記住選擇；貿易貨品名稱旁加入有利／受挫／中性標籤，隨每日走勢更新。'},
 {d:'2026年12月23日',t:'貿易貨品展開與今日市場切入',p:'六個貿易貨品類別可逐個展開國際市場走勢、寒暄開場白與 RM 切入角度；話術加入「今日市場切入」，並隨金融市場每日更新。'},
 {d:'2026年12月23日',t:'話術改得更親切',p:'繁體與簡體話術一併調整：先關心生意與家人、減少推銷感，合規提醒保持清晰。'},
@@ -565,6 +737,7 @@ hant:[
 {d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
+{d:'2026年12月23日',t:'每台设备自定义密码与 FTP／Revenue 本机版',p:'首次打开可为该台设备设定专属密码，之后每次打开或刷新均须输入；新增 FTP／Revenue 本机版，记录只存于该台设备，不会上传。'},
 {d:'2026年12月23日',t:'指数涨跌颜色切换与货品状态标签',p:'市场报价可切换红涨绿跌／绿涨红跌并记住选择；贸易货品名称旁加入有利／受挫／中性标签，随每日走势更新。'},
 {d:'2026年12月23日',t:'贸易货品展开与今日市场切入',p:'六个贸易货品类别可逐个展开国际市场走势、寒暄开场白与 RM 切入角度；话术加入「今日市场切入」，并随金融市场每日更新。'},
 {d:'2026年12月23日',t:'话术改得更亲切',p:'繁体与简体话术一并调整：先关心生意与家人、减少推销感，合规提醒保持清晰。'},
@@ -639,7 +812,7 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
  var rb=document.getElementById('refreshBtn');rb.setAttribute('aria-label',t.refreshLabel);rb.title=t.refreshLabel;
  var tb=document.getElementById('toTopBtn');tb.setAttribute('aria-label',t.topLabel);tb.title=t.topLabel;
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();renderIce();renderGoods();renderHistory();
+ dep();sip();renderIce();renderGoods();renderHistory();renderLock();renderFtpAll();
 }
 var histOverlay=document.getElementById('histOverlay'),histBtn=document.getElementById('histBtn');
 function setHistory(open){
@@ -679,8 +852,435 @@ document.querySelectorAll('[data-ice]').forEach(function(btn){
 });
 ['dAmt','dRate','dMon','dCcy'].forEach(function(id){document.getElementById(id).addEventListener('input',dep)});
 ['sAmt','sMon','sCoupon','sBarrier','sStrike','sDrop'].forEach(function(id){document.getElementById(id).addEventListener('input',sip)});
+/* ===== 本機密碼門 + FTP／Revenue 本機版（數據只存此裝置 localStorage，不上傳） ===== */
+var L2={
+hant:{
+lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：請為這部裝置設定專屬密碼。',lockUnlockSub:'請輸入這部裝置的密碼以繼續。',
+pwLabel:'密碼',pw2Label:'再次輸入密碼確認',setupBtn:'設定密碼並進入',unlockBtn:'解鎖進入',forgotBtn:'忘記密碼／重設',
+resetTitle:'重設本機密碼？',resetWarn:'重設會清除這部裝置儲存的密碼及全部 FTP 本機記錄，之後須重新設定密碼。此操作無法復原。',
+resetConfirm:'確認清除並重設',resetCancel:'取消',pwTooShort:'密碼最少 4 個字元。',pwMismatch:'兩次輸入的密碼不一致，請再試一次。',
+pwWrong:'密碼不正確，請再試一次。',resetDone:'已清除本機密碼與 FTP 記錄，請設定新密碼。',lockNow:'鎖定',
+lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除本機 FTP 記錄。',
+ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵的 FTP 與客戶利率，即時計算港幣 Revenue。記錄只存於這部裝置，不會上傳；FTP 不應向客戶展示。',
+ftpDate:'記錄日期',ftpToday:'今日',ftpHistory:'歷史日期',ftpPickDate:'選擇日期…',
+ftpCopyPrev:'複製 {date} 記錄',ftpCopyConfirm:'確認複製 {date}？',ftpCopyConfirmExisting:'此日已有 {n} 行，仍要加入？',ftpCopiedDay:'已由 {from} 複製 {n} 行至 {to}，修改有變動的數字即可。',
+ftpTotal:'{date} Revenue 總數（按年期）',ftpAnnual:'年化',ftpRows:'行',ftpUsdSub:'USD 小計',ftpHkdSub:'HKD 小計',ftpCasaSub:'活期 CASA 小計',ftpTdSub:'定期 TD 小計',
+ftpFormNew:'輸入 {date} 的 FTP',ftpFormEdit:'編輯此行',ftpCurrency:'貨幣',ftpCategory:'存款類別',ftpTd:'定期 TD',ftpCasa:'活期 CASA',
+ftpTenor:'年期',ftpTenorName:'年期名稱（可自訂）',ftpTenorNamePh:'例如 3M、45D',ftpDays:'日數（日）',
+ftpDaysNote:'月數日數為約數（1M＝30 日、3M＝90 日…）；如有實際到期日，請修改日數。',
+ftpRate:'FTP（公司電郵）% p.a.',ftpClientCasa:'客戶活期利率 % p.a.',ftpClientTd:'客戶定期利率 % p.a.',
+ftpMarket:'市場利率（可選）% p.a.',ftpMarketPh:'比較用，可留空',ftpAmount:'存款金額（{ccy}）',ftpFx:'USD/HKD 匯率',ftpDayCount:'日數基準',
+ftpCasaNote:'客戶活期利率預設參考 <a href="https://www.dbs.com.hk/sme/standard-savings-rate" target="_blank" rel="noopener">DBS 香港中小企 Standard Savings Interest Rates</a>：HKD／USD 均為 0.001% p.a.（2026-01-01 生效），可手動修改；並非個人 e$aver 推廣利率。',
+ftpPreviewEmpty:'填寫 FTP、客戶利率與金額，即時計算息差與港幣 Revenue。',
+ftpFormula:'公式：Revenue ＝ 金額 ×（FTP − 客戶利率）× 日數 ÷ 日數基準',ftpFormulaFx:'，再乘 USD/HKD 換算港幣',
+ftpSpread:'息差',ftpRevenue:'Revenue',ftpDaysWord:'日',
+ftpMarketLine:'如按市場利率 {rate} 支付客戶：Revenue {rev}；目前客戶利率{dir}。',
+ftpVsMore:'低於市場，多賺 {amt}',ftpVsCost:'高於市場，讓息成本 {amt}',
+ftpAdd:'加入此日',ftpSaveEdit:'儲存修改',ftpCancelEdit:'取消編輯',
+ftpEmpty:'{date} 尚無記錄。請按公司電郵輸入 FTP 與客戶利率',ftpEmptyCopy:'，或複製 {date} 的記錄再修改',ftpEmptyEnd:'。',
+ftpEdit:'編輯',ftpCopyRow:'複製一行',ftpDelete:'刪除',ftpConfirmDelete:'確認刪除？',
+ftpNote:'FTP 與 Revenue 為內部估算，不應向客戶展示；實際以公司電郵、FTP 規則、結餘計算方法（平均／每日結餘等）及財務確認為準。活期 Revenue 按所選估算日數計算，不代表實際入賬。',
+ftpClearAll:'清除全部本機數據（密碼＋FTP 記錄）',ftpClearConfirm:'確認清除？清除後須重新設定密碼',
+errDate:'請選擇日期。',errTenor:'請填寫年期（例如 3M）。',errFtp:'請填寫公司電郵的 FTP（% p.a.）。',
+errClientCasa:'請填寫客戶活期利率（% p.a.）。',errClientTd:'請填寫客戶定期利率（% p.a.）。',
+errDays:'日數最少 1 日。',errAmount:'存款金額須大於 0。',errFx:'請填寫 USD/HKD 匯率。',errMarket:'市場利率格式不正確；如不填寫可留空。',
+noticeAdded:'已加入此日。表格內容已保留，修改年期／FTP 即可輸入下一行。',noticeSaved:'已儲存修改。',noticeCopiedRow:'已複製一行，請按「編輯」修改數字。',
+casaWord:'活期',tdWord:'定期',amountWord:'金額',clientWord:'客戶',marketWord:'市場利率',sourceWord:'客戶利率來源',effectiveWord:'生效'
+},
+hans:{
+lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：请为这台设备设定专属密码。',lockUnlockSub:'请输入这台设备的密码以继续。',
+pwLabel:'密码',pw2Label:'再次输入密码确认',setupBtn:'设定密码并进入',unlockBtn:'解锁进入',forgotBtn:'忘记密码／重设',
+resetTitle:'重设本机密码？',resetWarn:'重设会清除这台设备储存的密码及全部 FTP 本机记录，之后须重新设定密码。此操作无法复原。',
+resetConfirm:'确认清除并重设',resetCancel:'取消',pwTooShort:'密码最少 4 个字元。',pwMismatch:'两次输入的密码不一致，请再试一次。',
+pwWrong:'密码不正确，请再试一次。',resetDone:'已清除本机密码与 FTP 记录，请设定新密码。',lockNow:'锁定',
+lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除本机 FTP 记录。',
+ftpH:'FTP／Revenue（本机版）',ftpSub:'输入公司电邮的 FTP 与客户利率，即时计算港币 Revenue。记录只存于这台设备，不会上传；FTP 不应向客户展示。',
+ftpDate:'记录日期',ftpToday:'今日',ftpHistory:'历史日期',ftpPickDate:'选择日期…',
+ftpCopyPrev:'复制 {date} 记录',ftpCopyConfirm:'确认复制 {date}？',ftpCopyConfirmExisting:'此日已有 {n} 行，仍要加入？',ftpCopiedDay:'已由 {from} 复制 {n} 行至 {to}，修改有变动的数字即可。',
+ftpTotal:'{date} Revenue 总数（按期限）',ftpAnnual:'年化',ftpRows:'行',ftpUsdSub:'USD 小计',ftpHkdSub:'HKD 小计',ftpCasaSub:'活期 CASA 小计',ftpTdSub:'定期 TD 小计',
+ftpFormNew:'输入 {date} 的 FTP',ftpFormEdit:'编辑此行',ftpCurrency:'货币',ftpCategory:'存款类别',ftpTd:'定期 TD',ftpCasa:'活期 CASA',
+ftpTenor:'期限',ftpTenorName:'期限名称（可自订）',ftpTenorNamePh:'例如 3M、45D',ftpDays:'天数（日）',
+ftpDaysNote:'月数天数为约数（1M＝30 日、3M＝90 日…）；如有实际到期日，请修改天数。',
+ftpRate:'FTP（公司电邮）% p.a.',ftpClientCasa:'客户活期利率 % p.a.',ftpClientTd:'客户定期利率 % p.a.',
+ftpMarket:'市场利率（可选）% p.a.',ftpMarketPh:'比较用，可留空',ftpAmount:'存款金额（{ccy}）',ftpFx:'USD/HKD 汇率',ftpDayCount:'天数基准',
+ftpCasaNote:'客户活期利率预设参考 <a href="https://www.dbs.com.hk/sme/standard-savings-rate" target="_blank" rel="noopener">DBS 香港中小企 Standard Savings Interest Rates</a>：HKD／USD 均为 0.001% p.a.（2026-01-01 生效），可手动修改；并非个人 e$aver 推广利率。',
+ftpPreviewEmpty:'填写 FTP、客户利率与金额，即时计算息差与港币 Revenue。',
+ftpFormula:'公式：Revenue ＝ 金额 ×（FTP − 客户利率）× 天数 ÷ 天数基准',ftpFormulaFx:'，再乘 USD/HKD 换算港币',
+ftpSpread:'息差',ftpRevenue:'Revenue',ftpDaysWord:'日',
+ftpMarketLine:'如按市场利率 {rate} 支付客户：Revenue {rev}；目前客户利率{dir}。',
+ftpVsMore:'低于市场，多赚 {amt}',ftpVsCost:'高于市场，让息成本 {amt}',
+ftpAdd:'加入此日',ftpSaveEdit:'储存修改',ftpCancelEdit:'取消编辑',
+ftpEmpty:'{date} 尚无记录。请按公司电邮输入 FTP 与客户利率',ftpEmptyCopy:'，或复制 {date} 的记录再修改',ftpEmptyEnd:'。',
+ftpEdit:'编辑',ftpCopyRow:'复制一行',ftpDelete:'删除',ftpConfirmDelete:'确认删除？',
+ftpNote:'FTP 与 Revenue 为内部估算，不应向客户展示；实际以公司电邮、FTP 规则、结余计算方法（平均／每日结余等）及财务确认为准。活期 Revenue 按所选估算天数计算，不代表实际入账。',
+ftpClearAll:'清除全部本机数据（密码＋FTP 记录）',ftpClearConfirm:'确认清除？清除后须重新设定密码',
+errDate:'请选择日期。',errTenor:'请填写期限（例如 3M）。',errFtp:'请填写公司电邮的 FTP（% p.a.）。',
+errClientCasa:'请填写客户活期利率（% p.a.）。',errClientTd:'请填写客户定期利率（% p.a.）。',
+errDays:'天数最少 1 日。',errAmount:'存款金额须大于 0。',errFx:'请填写 USD/HKD 汇率。',errMarket:'市场利率格式不正确；如不填写可留空。',
+noticeAdded:'已加入此日。表格内容已保留，修改期限／FTP 即可输入下一行。',noticeSaved:'已储存修改。',noticeCopiedRow:'已复制一行，请按「编辑」修改数字。',
+casaWord:'活期',tdWord:'定期',amountWord:'金额',clientWord:'客户',marketWord:'市场利率',sourceWord:'客户利率来源',effectiveWord:'生效'
+}};
+function L(key,vars){var v=L2[lang][key]||key;if(vars){for(var k in vars)v=v.split('{'+k+'}').join(vars[k]);}return v;}
+function escHtml(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+/* ---- 密碼門 ---- */
+var PW_KEY='rm-pw-hash',FTP_KEY='rm-ftp-entries';
+var memPw=null;
+function getPwRecord(){var raw=lsGet(PW_KEY);if(raw){try{var o=JSON.parse(raw);if(o&&o.salt&&o.hash)return o;}catch(e){}}return memPw;}
+var lockMode=getPwRecord()?'unlock':'setup';
+function randSalt(){var a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+function hashPw(salt,pw){
+ var text=salt+':'+pw;
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
+   return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+  }).catch(function(){return hashFallback(text);});
+ }
+ return Promise.resolve(hashFallback(text));
+}
+function hashFallback(text){
+ var out='';
+ for(var r=0;r<8;r++){var h=2166136261^r;for(var i=0;i<10000;i++){for(var j=0;j<text.length;j++){h^=text.charCodeAt(j)+i;h=Math.imul(h,16777619);}}out+=('0000000'+(h>>>0).toString(16)).slice(-8);}
+ return out;
+}
+function lockError(msg){var e=document.getElementById('lockError');e.textContent=msg||'';e.hidden=!msg;}
+function renderLock(){
+ document.querySelectorAll('[data-l2]').forEach(function(el){
+  var v=L2[lang][el.getAttribute('data-l2')];if(v!=null)el.innerHTML=v;
+ });
+ var setup=lockMode==='setup';
+ document.getElementById('lockSub').textContent=setup?L('lockSetupSub'):L('lockUnlockSub');
+ document.getElementById('pw2Wrap').hidden=!setup;
+ document.getElementById('lockSubmit').textContent=setup?L('setupBtn'):L('unlockBtn');
+ document.getElementById('forgotBtn').hidden=setup;
+ document.getElementById('pwInput').setAttribute('autocomplete',setup?'new-password':'current-password');
+ var lb=document.getElementById('lockNowBtn');lb.setAttribute('aria-label',L('lockNow'));lb.title=L('lockNow');
+}
+function openLock(mode){
+ lockMode=mode||(getPwRecord()?'unlock':'setup');
+ document.documentElement.classList.add('locked');
+ document.getElementById('lockOverlay').hidden=false;
+ document.getElementById('resetPanel').hidden=true;
+ document.getElementById('pwInput').value='';document.getElementById('pw2Input').value='';
+ lockError('');renderLock();
+ window.scrollTo(0,0);
+ setTimeout(function(){document.getElementById('pwInput').focus();},60);
+}
+function closeLock(){
+ document.documentElement.classList.remove('locked');
+ document.getElementById('lockOverlay').hidden=true;
+ document.getElementById('pwInput').value='';document.getElementById('pw2Input').value='';
+ lockError('');
+}
+function clearLocalData(){
+ lsDel(PW_KEY);lsDel(FTP_KEY);memPw=null;
+ ftpEntries=[];ftpEditingId=null;ftpConfirmDeleteId=null;ftpConfirmCopy=false;ftpConfirmClear=false;
+}
+document.getElementById('lockForm').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var pw=document.getElementById('pwInput').value;
+ if(lockMode==='setup'){
+  if(pw.length<4){lockError(L('pwTooShort'));return;}
+  if(pw!==document.getElementById('pw2Input').value){lockError(L('pwMismatch'));return;}
+  var salt=randSalt();
+  hashPw(salt,pw).then(function(hash){
+   memPw={v:1,salt:salt,hash:hash};
+   lsSet(PW_KEY,JSON.stringify(memPw));
+   closeLock();
+  });
+ }else{
+  var rec=getPwRecord();
+  if(!rec){openLock('setup');return;}
+  hashPw(rec.salt,pw).then(function(hash){
+   if(hash===rec.hash){closeLock();}
+   else{lockError(L('pwWrong'));document.getElementById('pwInput').value='';document.getElementById('pwInput').focus();}
+  });
+ }
+});
+document.getElementById('forgotBtn').addEventListener('click',function(){
+ document.getElementById('resetPanel').hidden=false;
+});
+document.getElementById('resetCancelBtn').addEventListener('click',function(){
+ document.getElementById('resetPanel').hidden=true;
+});
+document.getElementById('resetConfirmBtn').addEventListener('click',function(){
+ clearLocalData();renderFtpAll();openLock('setup');lockError(L('resetDone'));
+});
+document.getElementById('lockNowBtn').addEventListener('click',function(){openLock('unlock');});
+
+/* ---- FTP／Revenue 本機版（公式與私人空間一致） ---- */
+var DBS_CASA_RATE='0.001',DBS_CASA_SOURCE='DBS 香港中小企 Standard Savings Interest Rates',DBS_CASA_EFFECTIVE='2026-01-01';
+var TENORS=[{label:'O/N',days:1},{label:'1W',days:7},{label:'2W',days:14},{label:'1M',days:30},{label:'2M',days:60},{label:'3M',days:90},{label:'6M',days:180},{label:'9M',days:270},{label:'12M',days:365}];
+function todayHkt(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Hong_Kong'});}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}}
+function loadFtpEntries(){var raw=lsGet(FTP_KEY);if(!raw)return[];try{var a=JSON.parse(raw);return Array.isArray(a)?a:[];}catch(e){return[];}}
+var ftpEntries=loadFtpEntries();
+var ftpSelectedDate=todayHkt();
+var ftpForm={currency:'USD',category:'TD',tenorLabel:'3M',tenorDays:'90',ftpRate:'',clientRate:'',marketRate:'',amount:'1000000',fxRate:'7.80',dayCount:'360',clientRateSource:'',clientRateEffectiveDate:''};
+var ftpEditingId=null,ftpConfirmDeleteId=null,ftpConfirmCopy=false,ftpConfirmClear=false,ftpErrorMsg='',ftpNoticeMsg='';
+function saveFtpEntries(){lsSet(FTP_KEY,JSON.stringify(ftpEntries));}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function calcFtp(e){
+ var fx=e.currency==='HKD'?1:e.fxRate;
+ var spread=e.ftpRate-e.clientRate;
+ var periodCcy=(e.amount*spread*e.tenorDays)/(100*e.dayCount);
+ var annualCcy=(e.amount*spread)/100;
+ var marketSpread=e.marketRate==null?null:e.ftpRate-e.marketRate;
+ var marketPeriodHkd=marketSpread==null?null:((e.amount*marketSpread*e.tenorDays)/(100*e.dayCount))*fx;
+ return{spread:spread,spreadBp:spread*100,periodCcy:periodCcy,periodHkd:periodCcy*fx,annualHkd:annualCcy*fx,
+  marketPeriodHkd:marketPeriodHkd,vsMarketHkd:marketPeriodHkd==null?null:periodCcy*fx-marketPeriodHkd};
+}
+function fmtMoney(n,ccy,digits){
+ if(digits==null)digits=2;
+ var sign=n<0?'−':'';
+ return sign+ccy+' '+Math.abs(n).toLocaleString('en-HK',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+function fmtRate(n){return Number(n.toFixed(4))+'%';}
+function ftpDates(){
+ var map={};
+ ftpEntries.forEach(function(e){
+  if(!map[e.entryDate])map[e.entryDate]={date:e.entryDate,count:0,totalHkd:0};
+  map[e.entryDate].count++;map[e.entryDate].totalHkd+=calcFtp(e).periodHkd;
+ });
+ return Object.keys(map).sort().reverse().map(function(d){return map[d];});
+}
+function ftpDayEntries(){return ftpEntries.filter(function(e){return e.entryDate===ftpSelectedDate;});}
+function ftpPrevDate(){var ds=ftpDates().filter(function(d){return d.date<ftpSelectedDate;});return ds.length?ds[0].date:null;}
+function readFtpForm(){
+ ftpForm.tenorLabel=document.getElementById('ftpTenorLabel').value;
+ ftpForm.tenorDays=document.getElementById('ftpTenorDays').value;
+ ftpForm.ftpRate=document.getElementById('ftpFtpRate').value;
+ ftpForm.clientRate=document.getElementById('ftpClientRate').value;
+ ftpForm.marketRate=document.getElementById('ftpMarketRate').value;
+ ftpForm.amount=document.getElementById('ftpAmount').value;
+ ftpForm.fxRate=document.getElementById('ftpFxRate').value;
+ ftpForm.dayCount=document.getElementById('ftpDayCount').value;
+}
+function syncFtpForm(){
+ document.getElementById('ftpTenorLabel').value=ftpForm.tenorLabel;
+ document.getElementById('ftpTenorLabel').placeholder=L('ftpTenorNamePh');
+ document.getElementById('ftpTenorDays').value=ftpForm.tenorDays;
+ document.getElementById('ftpFtpRate').value=ftpForm.ftpRate;
+ document.getElementById('ftpClientRate').value=ftpForm.clientRate;
+ document.getElementById('ftpMarketRate').value=ftpForm.marketRate;
+ document.getElementById('ftpMarketRate').placeholder=L('ftpMarketPh');
+ document.getElementById('ftpAmount').value=ftpForm.amount;
+ document.getElementById('ftpFxRate').value=ftpForm.fxRate;
+ document.getElementById('ftpDayCount').value=ftpForm.dayCount;
+}
+function ftpPreviewNums(){
+ return{tenorDays:Number(ftpForm.tenorDays),ftpRate:Number(ftpForm.ftpRate),clientRate:Number(ftpForm.clientRate),
+  marketRate:String(ftpForm.marketRate).trim()===''?null:Number(ftpForm.marketRate),
+  amount:Number(ftpForm.amount),fxRate:Number(ftpForm.fxRate)};
+}
+function renderFtpAll(){
+ /* 靜態標籤（data-l2 已由 renderLock 一併處理） */
+ document.getElementById('ftpDateInput').value=ftpSelectedDate;
+ document.getElementById('ftpFormTitle').textContent=ftpEditingId!=null?L('ftpFormEdit'):L('ftpFormNew',{date:ftpSelectedDate});
+ document.getElementById('ftpClientLabel').textContent=ftpForm.category==='CASA'?L('ftpClientCasa'):L('ftpClientTd');
+ document.getElementById('ftpAmountLabel').textContent=L('ftpAmount',{ccy:ftpForm.currency});
+ document.getElementById('ftpFxWrap').hidden=ftpForm.currency!=='USD';
+ var casaNote=document.getElementById('ftpCasaNote');
+ casaNote.hidden=ftpForm.category!=='CASA';
+ casaNote.innerHTML=L('ftpCasaNote');
+ document.querySelectorAll('[data-fcur]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-fcur')===ftpForm.currency?'true':'false');});
+ document.querySelectorAll('[data-fcat]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-fcat')===ftpForm.category?'true':'false');});
+ document.getElementById('ftpTenors').innerHTML=TENORS.map(function(t){
+  return '<button type="button" data-tenor="'+t.label+'" data-days="'+t.days+'" aria-pressed="'+(ftpForm.tenorLabel===t.label?'true':'false')+'">'+t.label+'</button>';
+ }).join('');
+ document.querySelectorAll('[data-tenor]').forEach(function(b){
+  b.addEventListener('click',function(){
+   ftpForm.tenorLabel=b.getAttribute('data-tenor');ftpForm.tenorDays=b.getAttribute('data-days');
+   syncFtpForm();renderFtpAll();
+  });
+ });
+ /* 歷史日期 + 複製上一日 */
+ var dates=ftpDates(),prev=ftpPrevDate(),day=ftpDayEntries();
+ document.getElementById('ftpHistWrap').hidden=dates.length===0;
+ var sel=document.getElementById('ftpHistSelect');
+ sel.innerHTML='<option value="">'+escHtml(L('ftpPickDate'))+'</option>'+dates.map(function(d){
+  return '<option value="'+d.date+'"'+(d.date===ftpSelectedDate?' selected':'')+'>'+d.date+'（'+d.count+' '+escHtml(L('ftpRows'))+' · '+fmtMoney(d.totalHkd,'HKD',0)+'）</option>';
+ }).join('');
+ var copyBtn=document.getElementById('ftpCopyDayBtn');
+ copyBtn.hidden=!prev;
+ if(prev)copyBtn.textContent=ftpConfirmCopy?(day.length>0?L('ftpCopyConfirmExisting',{n:day.length}):L('ftpCopyConfirm',{date:prev})):L('ftpCopyPrev',{date:prev});
+ /* 小計 */
+ var totals={periodHkd:0,annualHkd:0,usd:0,hkd:0,casa:0,td:0};
+ day.forEach(function(e){var c=calcFtp(e);totals.periodHkd+=c.periodHkd;totals.annualHkd+=c.annualHkd;
+  if(e.currency==='USD')totals.usd+=c.periodHkd;else totals.hkd+=c.periodHkd;
+  if(e.category==='CASA')totals.casa+=c.periodHkd;else totals.td+=c.periodHkd;});
+ function totalBox(label,val,main,sub){
+  return '<div class="ftptotal'+(main?' main':'')+'"><div class="fl">'+escHtml(label)+'</div><div class="fv">'+fmtMoney(val,'HKD')+'</div>'+(sub?'<div class="fs">'+escHtml(sub)+'</div>':'')+'</div>';
+ }
+ document.getElementById('ftpTotals').innerHTML=
+  totalBox(L('ftpTotal',{date:ftpSelectedDate}),totals.periodHkd,true,L('ftpAnnual')+' '+fmtMoney(totals.annualHkd,'HKD',0)+' · '+day.length+' '+L('ftpRows'))+
+  totalBox(L('ftpUsdSub'),totals.usd)+totalBox(L('ftpHkdSub'),totals.hkd)+
+  totalBox(L('ftpCasaSub'),totals.casa)+totalBox(L('ftpTdSub'),totals.td);
+ /* 預覽 */
+ var nums=ftpPreviewNums();
+ var valid=String(ftpForm.ftpRate).trim()!==''&&String(ftpForm.clientRate).trim()!==''&&nums.tenorDays>=1&&nums.amount>0&&
+  (ftpForm.currency==='HKD'||nums.fxRate>0)&&(nums.marketRate==null||!isNaN(nums.marketRate));
+ var pv=document.getElementById('ftpPreview');
+ if(valid){
+  var c=calcFtp({currency:ftpForm.currency,tenorDays:nums.tenorDays,ftpRate:nums.ftpRate,clientRate:nums.clientRate,
+   marketRate:nums.marketRate,amount:nums.amount,fxRate:nums.fxRate,dayCount:Number(ftpForm.dayCount)});
+  var html='<div>'+escHtml(L('ftpSpread'))+' <b>'+fmtRate(c.spread)+'（'+c.spreadBp.toFixed(1)+' bp）</b>　'+
+   escHtml(L('ftpRevenue'))+'（'+escHtml(ftpForm.tenorLabel||(ftpForm.tenorDays+L('ftpDaysWord')))+'）<b>'+fmtMoney(c.periodHkd,'HKD')+'</b>　'+
+   escHtml(L('ftpAnnual'))+' '+fmtMoney(c.annualHkd,'HKD',0)+
+   (ftpForm.currency==='USD'?' · '+fmtMoney(c.periodCcy,'USD')+' × '+escHtml(ftpForm.fxRate):'')+'</div>';
+  if(c.marketPeriodHkd!=null&&c.vsMarketHkd!=null){
+   html+='<div>'+escHtml(L('ftpMarketLine',{rate:fmtRate(nums.marketRate),rev:fmtMoney(c.marketPeriodHkd,'HKD'),
+    dir:c.vsMarketHkd>=0?L('ftpVsMore',{amt:fmtMoney(c.vsMarketHkd,'HKD')}):L('ftpVsCost',{amt:fmtMoney(-c.vsMarketHkd,'HKD')})}))+'</div>';
+  }
+  html+='<div class="dim">'+escHtml(L('ftpFormula')+(ftpForm.currency==='USD'?L('ftpFormulaFx'):'')+'。')+'</div>';
+  pv.innerHTML=html;
+ }else{
+  pv.innerHTML='<div>'+escHtml(L('ftpPreviewEmpty'))+'</div><div class="dim">'+escHtml(L('ftpFormula')+(ftpForm.currency==='USD'?L('ftpFormulaFx'):'')+'。')+'</div>';
+ }
+ var err=document.getElementById('ftpError');err.textContent=ftpErrorMsg;err.hidden=!ftpErrorMsg;
+ var notice=document.getElementById('ftpNotice');notice.textContent=ftpNoticeMsg;notice.hidden=!ftpNoticeMsg;
+ document.getElementById('ftpSubmit').textContent=ftpEditingId!=null?L('ftpSaveEdit'):L('ftpAdd');
+ document.getElementById('ftpCancel').hidden=ftpEditingId==null;
+ /* 當日記錄 */
+ var wrap=document.getElementById('ftpEntries');
+ if(day.length===0){
+  wrap.innerHTML='<div class="ftpempty">'+escHtml(L('ftpEmpty',{date:ftpSelectedDate})+(prev?L('ftpEmptyCopy',{date:prev}):'')+L('ftpEmptyEnd'))+'</div>';
+ }else{
+  wrap.innerHTML='<ul class="ftpentries">'+day.map(function(e){
+   var c=calcFtp(e);
+   var h='<li class="ftpentry"><div class="eh"><span class="et">'+e.currency+' '+escHtml(e.category==='CASA'?L('casaWord'):L('tdWord'))+' '+escHtml(e.tenorLabel)+
+    '<span class="dim">'+e.tenorDays+' '+escHtml(L('ftpDaysWord'))+' · Act/'+e.dayCount+'</span></span>'+
+    '<span class="ev'+(c.periodHkd<0?' neg':'')+'">'+fmtMoney(c.periodHkd,'HKD')+'</span></div>';
+   h+='<p>'+escHtml(L('amountWord'))+' '+fmtMoney(e.amount,e.currency,0)+' · FTP '+fmtRate(e.ftpRate)+' − '+escHtml(L('clientWord'))+' '+fmtRate(e.clientRate)+
+    ' = '+escHtml(L('ftpSpread'))+' '+fmtRate(c.spread)+'（'+c.spreadBp.toFixed(1)+' bp）· '+escHtml(L('ftpAnnual'))+' '+fmtMoney(c.annualHkd,'HKD',0)+
+    (e.currency==='USD'?' · '+fmtMoney(c.periodCcy,'USD')+' × '+e.fxRate:'')+'</p>';
+   if(e.marketRate!=null&&c.marketPeriodHkd!=null&&c.vsMarketHkd!=null){
+    h+='<p>'+escHtml(L('ftpMarketLine',{rate:fmtRate(e.marketRate),rev:fmtMoney(c.marketPeriodHkd,'HKD'),
+     dir:c.vsMarketHkd>=0?L('ftpVsMore',{amt:fmtMoney(c.vsMarketHkd,'HKD')}):L('ftpVsCost',{amt:fmtMoney(-c.vsMarketHkd,'HKD')})}))+'</p>';
+   }
+   if(e.category==='CASA'&&e.clientRateSource){
+    h+='<p>'+escHtml(L('sourceWord'))+'：'+escHtml(e.clientRateSource)+(e.clientRateEffectiveDate?'（'+escHtml(L('effectiveWord'))+' '+escHtml(e.clientRateEffectiveDate)+'）':'')+'</p>';
+   }
+   h+='<div class="ebtns"><button type="button" class="ghost" data-ftp-edit="'+e.id+'">'+escHtml(L('ftpEdit'))+'</button>'+
+    '<button type="button" class="ghost" data-ftp-copy="'+e.id+'">'+escHtml(L('ftpCopyRow'))+'</button>'+
+    (ftpConfirmDeleteId===e.id
+     ?'<button type="button" class="danger" data-ftp-del="'+e.id+'">'+escHtml(L('ftpConfirmDelete'))+'</button>'
+     :'<button type="button" class="ghost" data-ftp-del="'+e.id+'">'+escHtml(L('ftpDelete'))+'</button>')+
+    '</div></li>';
+   return h;
+  }).join('')+'</ul>';
+  wrap.querySelectorAll('[data-ftp-edit]').forEach(function(b){b.addEventListener('click',function(){startFtpEdit(b.getAttribute('data-ftp-edit'));});});
+  wrap.querySelectorAll('[data-ftp-copy]').forEach(function(b){b.addEventListener('click',function(){copyFtpRow(b.getAttribute('data-ftp-copy'));});});
+  wrap.querySelectorAll('[data-ftp-del]').forEach(function(b){b.addEventListener('click',function(){deleteFtpRow(b.getAttribute('data-ftp-del'));});});
+ }
+ var clearBtn=document.getElementById('ftpClearBtn');
+ clearBtn.textContent=ftpConfirmClear?L('ftpClearConfirm'):L('ftpClearAll');
+}
+function setFtpCategory(cat){
+ readFtpForm();
+ if(cat==='CASA'){
+  ftpForm.category='CASA';ftpForm.clientRate=DBS_CASA_RATE;
+  ftpForm.clientRateSource=DBS_CASA_SOURCE;ftpForm.clientRateEffectiveDate=DBS_CASA_EFFECTIVE;
+ }else{
+  ftpForm.category='TD';
+  if(ftpForm.clientRate===DBS_CASA_RATE)ftpForm.clientRate='';
+  ftpForm.clientRateSource='';ftpForm.clientRateEffectiveDate='';
+ }
+ syncFtpForm();renderFtpAll();
+}
+function setFtpCurrency(ccy){
+ readFtpForm();ftpForm.currency=ccy;
+ ftpForm.dayCount=ccy==='USD'?'360':'365';
+ if(!ftpForm.fxRate)ftpForm.fxRate='7.80';
+ syncFtpForm();renderFtpAll();
+}
+function submitFtp(){
+ readFtpForm();
+ var nums=ftpPreviewNums();
+ function fail(msg){ftpErrorMsg=msg;ftpNoticeMsg='';renderFtpAll();}
+ if(!ftpSelectedDate)return fail(L('errDate'));
+ if(!String(ftpForm.tenorLabel).trim())return fail(L('errTenor'));
+ if(String(ftpForm.ftpRate).trim()===''||isNaN(nums.ftpRate))return fail(L('errFtp'));
+ if(String(ftpForm.clientRate).trim()===''||isNaN(nums.clientRate))return fail(ftpForm.category==='CASA'?L('errClientCasa'):L('errClientTd'));
+ if(!(nums.tenorDays>=1))return fail(L('errDays'));
+ if(!(nums.amount>0))return fail(L('errAmount'));
+ if(ftpForm.currency==='USD'&&!(nums.fxRate>0))return fail(L('errFx'));
+ if(nums.marketRate!=null&&isNaN(nums.marketRate))return fail(L('errMarket'));
+ var entry={id:ftpEditingId||newId(),entryDate:ftpSelectedDate,currency:ftpForm.currency,category:ftpForm.category,
+  tenorLabel:String(ftpForm.tenorLabel).trim(),tenorDays:Math.round(nums.tenorDays),ftpRate:nums.ftpRate,
+  clientRate:nums.clientRate,marketRate:nums.marketRate,amount:nums.amount,
+  fxRate:ftpForm.currency==='HKD'?1:nums.fxRate,dayCount:ftpForm.dayCount==='360'?360:365,
+  clientRateSource:String(ftpForm.clientRateSource||'').trim(),clientRateEffectiveDate:ftpForm.clientRateEffectiveDate||null};
+ if(ftpEditingId!=null){
+  ftpEntries=ftpEntries.map(function(e){return e.id===ftpEditingId?entry:e;});
+  ftpNoticeMsg=L('noticeSaved');
+ }else{
+  ftpEntries.push(entry);ftpNoticeMsg=L('noticeAdded');
+ }
+ ftpEditingId=null;ftpErrorMsg='';saveFtpEntries();renderFtpAll();
+}
+function startFtpEdit(id){
+ var e=ftpEntries.filter(function(x){return x.id===id;})[0];if(!e)return;
+ ftpEditingId=e.id;ftpSelectedDate=e.entryDate;ftpConfirmCopy=false;
+ ftpForm={currency:e.currency,category:e.category,tenorLabel:e.tenorLabel,tenorDays:String(e.tenorDays),
+  ftpRate:String(e.ftpRate),clientRate:String(e.clientRate),marketRate:e.marketRate==null?'':String(e.marketRate),
+  amount:String(e.amount),fxRate:String(e.fxRate),dayCount:e.dayCount===360?'360':'365',
+  clientRateSource:e.clientRateSource||'',clientRateEffectiveDate:e.clientRateEffectiveDate||''};
+ ftpErrorMsg='';ftpNoticeMsg='';syncFtpForm();renderFtpAll();
+ document.getElementById('ftpFormBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function copyFtpRow(id){
+ var e=ftpEntries.filter(function(x){return x.id===id;})[0];if(!e)return;
+ var copy=JSON.parse(JSON.stringify(e));copy.id=newId();
+ ftpEntries.push(copy);saveFtpEntries();
+ ftpErrorMsg='';ftpNoticeMsg=L('noticeCopiedRow');renderFtpAll();
+}
+function deleteFtpRow(id){
+ if(ftpConfirmDeleteId!==id){ftpConfirmDeleteId=id;renderFtpAll();return;}
+ ftpEntries=ftpEntries.filter(function(e){return e.id!==id;});
+ ftpConfirmDeleteId=null;
+ if(ftpEditingId===id)ftpEditingId=null;
+ saveFtpEntries();renderFtpAll();
+}
+document.querySelectorAll('[data-fcur]').forEach(function(b){b.addEventListener('click',function(){setFtpCurrency(b.getAttribute('data-fcur'));});});
+document.querySelectorAll('[data-fcat]').forEach(function(b){b.addEventListener('click',function(){setFtpCategory(b.getAttribute('data-fcat'));});});
+document.querySelectorAll('[data-amt]').forEach(function(b){b.addEventListener('click',function(){
+ document.getElementById('ftpAmount').value=b.getAttribute('data-amt');readFtpForm();renderFtpAll();
+});});
+['ftpTenorLabel','ftpTenorDays','ftpFtpRate','ftpClientRate','ftpMarketRate','ftpAmount','ftpFxRate','ftpDayCount'].forEach(function(id){
+ document.getElementById(id).addEventListener('input',function(){readFtpForm();renderFtpAll();});
+ document.getElementById(id).addEventListener('change',function(){readFtpForm();renderFtpAll();});
+});
+document.getElementById('ftpDateInput').addEventListener('change',function(){
+ ftpSelectedDate=this.value||todayHkt();ftpConfirmCopy=false;ftpConfirmDeleteId=null;renderFtpAll();
+});
+document.getElementById('ftpTodayBtn').addEventListener('click',function(){
+ ftpSelectedDate=todayHkt();ftpConfirmCopy=false;renderFtpAll();
+});
+document.getElementById('ftpHistSelect').addEventListener('change',function(){
+ if(this.value){ftpSelectedDate=this.value;ftpConfirmCopy=false;renderFtpAll();}
+});
+document.getElementById('ftpCopyDayBtn').addEventListener('click',function(){
+ var prev=ftpPrevDate();if(!prev)return;
+ if(!ftpConfirmCopy){ftpConfirmCopy=true;renderFtpAll();return;}
+ var rows=ftpEntries.filter(function(e){return e.entryDate===prev;});
+ rows.forEach(function(e){var copy=JSON.parse(JSON.stringify(e));copy.id=newId();copy.entryDate=ftpSelectedDate;ftpEntries.push(copy);});
+ ftpConfirmCopy=false;saveFtpEntries();
+ ftpErrorMsg='';ftpNoticeMsg=L('ftpCopiedDay',{from:prev,n:rows.length,to:ftpSelectedDate});renderFtpAll();
+});
+document.getElementById('ftpSubmit').addEventListener('click',submitFtp);
+document.getElementById('ftpCancel').addEventListener('click',function(){ftpEditingId=null;ftpErrorMsg='';renderFtpAll();});
+document.getElementById('ftpClearBtn').addEventListener('click',function(){
+ if(!ftpConfirmClear){ftpConfirmClear=true;renderFtpAll();return;}
+ clearLocalData();renderFtpAll();openLock('setup');lockError(L('resetDone'));
+});
+syncFtpForm();
+
 applyUpdown(updown);
 applyLang(lang);
+openLock(lockMode);
 document.querySelectorAll('[data-copy]').forEach(function(btn){
  btn.addEventListener('click',function(){
   var txt=btn.parentElement.querySelector('.script').textContent;
