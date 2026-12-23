@@ -264,6 +264,37 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 .ftpimportpanel{margin-top:14px;border:1px solid var(--goldbright);border-radius:14px;padding:14px;background:var(--chip)}
 .ftpimportpanel p{margin:0;color:var(--ink);font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
 .ftpimportpanel .ftpbtns{margin-top:12px}
+/* 加入主畫面提示（解鎖後彈出） */
+.a2hsoverlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.a2hsoverlay[hidden]{display:none}
+.a2hssheet{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:90dvh;overflow-y:auto;border-radius:18px 18px 0 0;border-top:2px solid var(--goldbright);padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:a2hsin .25s ease-out}
+@media(min-width:640px){.a2hsoverlay{align-items:center;padding:20px}.a2hssheet{border-radius:18px}}
+@keyframes a2hsin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.a2hssheet{animation:none}}
+.a2hshead{display:flex;align-items:flex-start;gap:14px}
+.a2hslogo{flex:0 0 52px;width:52px;height:52px}
+.a2hslogo svg{width:52px;height:52px;display:block;border-radius:13px}
+.a2hshead h2{margin:2px 0 4px;border:0;padding:0;font-size:19px;line-height:1.35}
+.a2hshead h2::after{display:none}
+.a2hshead p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.6}
+.a2hsclose{flex:0 0 auto;margin-left:auto;background:var(--chip);color:var(--ink);border-radius:50%;width:44px;height:44px;min-height:44px;padding:0;font-size:17px;line-height:1}
+.a2hsclose:hover{background:var(--goldbright);color:#111}
+.a2hssteps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.a2hssteps li{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.55}
+.a2hssteps li b{color:var(--gold)}
+.a2hsno{flex:0 0 32px;height:32px;border-radius:50%;background:#111;color:#e6c877;border:1px solid var(--goldbright);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.a2hsicon{flex:0 0 auto;margin-left:auto;width:42px;height:42px;border-radius:11px;background:#111;color:#e6c877;display:flex;align-items:center;justify-content:center}
+.a2hsdone{display:flex;align-items:center;gap:13px;margin-top:14px;background:var(--chip);border-radius:14px;padding:12px 14px}
+.a2hsdoneicon{flex:0 0 auto;text-align:center}
+.a2hsdoneicon svg{width:46px;height:46px;display:block;border-radius:11px;margin:0 auto}
+.a2hsdoneicon span{display:block;margin-top:4px;font-size:10.5px;color:var(--mut);line-height:1.3}
+.a2hsdone p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.65}
+.a2hscheck{display:flex;align-items:center;gap:11px;margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}
+.a2hscheck:hover{border-color:var(--goldbright)}
+.a2hscheck input{flex:0 0 auto;width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:#8a6a1f;cursor:pointer}
+.a2hscheck small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.a2hsok{width:100%;margin-top:14px;min-height:50px;font-size:16px;font-weight:700;background:#111;color:#e6c877;border-color:var(--goldbright)}
+.a2hsok:hover{background:var(--goldbright);color:#111}
 ::selection{background:var(--goldbright);color:#111}
 :focus-visible{outline:2px solid var(--goldbright);outline-offset:2px}
 </style>
@@ -581,6 +612,32 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <button type="button" class="histclose" id="histClose" data-i18n="histClose">關閉 ✕</button>
 </div>
 <ol class="histlist" id="histList"></ol>
+</div>
+</div>
+<div class="a2hsoverlay" id="a2hsOverlay" hidden>
+<div class="a2hssheet" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle">
+<div class="a2hshead">
+<div class="a2hslogo" aria-hidden="true"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#1a1a1a"/><rect x="22" y="46" width="13" height="32" fill="#f5f0e8"/><rect x="40" y="32" width="13" height="46" fill="#f5f0e8"/><rect x="58" y="18" width="13" height="60" fill="#c2a44d"/></svg></div>
+<div>
+<h2 id="a2hsTitle" data-l2="a2hsTitle"></h2>
+<p data-l2="a2hsIntro"></p>
+</div>
+<button type="button" class="a2hsclose" id="a2hsCloseBtn" aria-label="關閉">✕</button>
+</div>
+<ol class="a2hssteps">
+<li><span class="a2hsno">1</span><span data-l2="a2hsStep1"></span><span class="a2hsicon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span></li>
+<li><span class="a2hsno">2</span><span data-l2="a2hsStep2"></span><span class="a2hsicon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></li>
+<li><span class="a2hsno">3</span><span data-l2="a2hsStep3"></span></li>
+</ol>
+<div class="a2hsdone">
+<div class="a2hsdoneicon" aria-hidden="true"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#1a1a1a"/><rect x="22" y="46" width="13" height="32" fill="#f5f0e8"/><rect x="40" y="32" width="13" height="46" fill="#f5f0e8"/><rect x="58" y="18" width="13" height="60" fill="#c2a44d"/></svg><span>Liabilities RM</span></div>
+<p data-l2="a2hsDone"></p>
+</div>
+<label class="a2hscheck" for="a2hsNeverInput">
+<input type="checkbox" id="a2hsNeverInput" aria-label="以後不用提示">
+<span><span data-l2="a2hsNever"></span><small data-l2="a2hsNeverNote"></small></span>
+</label>
+<button type="button" class="a2hsok" id="a2hsOkBtn" data-l2="a2hsOk"></button>
 </div>
 </div>
 <script>
@@ -941,6 +998,10 @@ bioUnsupported:'此瀏覽器不支援生物認證。請使用 iPhone Safari（�
 bioEnrollDone:'已啟用生物認證，下次開啟本頁即可使用 Face ID／生物認證解鎖。',
 bioEnrollFailed:'未能啟用生物認證。請確認已在 iPhone Safari（或已加入主畫面的版本）開啟本頁、裝置已設定 Face ID／指紋，然後再試一次；密碼解鎖不受影響。',
 bioDisabledDone:'已停用這部裝置的生物認證解鎖，之後請輸入密碼；可隨時重新啟用。',
+a2hsTitle:'加入主畫面，一按即開',a2hsIntro:'請在 Safari 開啟本頁，依以下步驟加入主畫面，之後像 App 一樣開啟，無須再找連結。',
+a2hsStep1:'按 Safari 底部的「分享」按鈕（iPad 在右上角）',a2hsStep2:'在選單中向下滑，選擇「加入主畫面」',a2hsStep3:'按右上角「加入」完成',
+a2hsDone:'完成後，主畫面會出現左邊這個 Liabilities RM 的 logo 圖示，按它即可開啟本頁。',
+a2hsNever:'以後不用提示',a2hsNeverNote:'勾選後，這部裝置不會再顯示此提示（已加入主畫面的用戶請勾選）。',a2hsOk:'知道了',a2hsClose:'關閉',
 lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除生物認證登記與本機 FTP 記錄。生物認證（如已啟用）只綁定這部裝置，登記資料只存於本機、不會上傳。',
 ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵的 FTP 與客戶利率，即時計算港幣 Revenue。記錄只存於這部裝置，不會上傳；FTP 不應向客戶展示。',
 ftpDate:'記錄日期',ftpToday:'今日',ftpHistory:'歷史日期',ftpPickDate:'選擇日期…',
@@ -999,6 +1060,10 @@ bioUnsupported:'此浏览器不支持生物认证。请使用 iPhone Safari（�
 bioEnrollDone:'已启用生物认证，下次打开本页即可使用 Face ID／生物认证解锁。',
 bioEnrollFailed:'未能启用生物认证。请确认已在 iPhone Safari（或已加入主画面的版本）打开本页、设备已设定 Face ID／指纹，然后再试一次；密码解锁不受影响。',
 bioDisabledDone:'已停用这台设备的生物认证解锁，之后请输入密码；可随时重新启用。',
+a2hsTitle:'加入主画面，一按即开',a2hsIntro:'请在 Safari 打开本页，依以下步骤加入主画面，之后像 App 一样打开，无须再找链接。',
+a2hsStep1:'按 Safari 底部的「分享」按钮（iPad 在右上角）',a2hsStep2:'在菜单中向下滑，选择「加入主画面」',a2hsStep3:'按右上角「加入」完成',
+a2hsDone:'完成后，主画面会出现左边这个 Liabilities RM 的 logo 图示，按它即可打开本页。',
+a2hsNever:'以后不用提示',a2hsNeverNote:'勾选后，这台设备不会再显示此提示（已加入主画面的用户请勾选）。',a2hsOk:'知道了',a2hsClose:'关闭',
 lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除生物认证登记与本机 FTP 记录。生物认证（如已启用）只绑定这台设备，登记资料只存于本机、不会上传。',
 ftpH:'FTP／Revenue（本机版）',ftpSub:'输入公司电邮的 FTP 与客户利率，即时计算港币 Revenue。记录只存于这台设备，不会上传；FTP 不应向客户展示。',
 ftpDate:'记录日期',ftpToday:'今日',ftpHistory:'历史日期',ftpPickDate:'选择日期…',
@@ -1047,7 +1112,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return f
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 
 /* ---- 密碼門 ---- */
-var PW_KEY='rm-pw-hash',FTP_KEY='rm-ftp-entries',BIO_KEY='rm-bio-cred',BIO_DISMISS_KEY='rm-bio-dismissed';
+var PW_KEY='rm-pw-hash',FTP_KEY='rm-ftp-entries',BIO_KEY='rm-bio-cred',BIO_DISMISS_KEY='rm-bio-dismissed',A2HS_KEY='rm-a2hs-dismissed';
 var memPw=null;
 function getPwRecord(){var raw=lsGet(PW_KEY);if(raw){try{var o=JSON.parse(raw);if(o&&o.salt&&o.hash)return o;}catch(e){}}return memPw;}
 var lockMode=getPwRecord()?'unlock':'setup';
@@ -1187,6 +1252,8 @@ function renderLock(){
  document.getElementById('forgotBtn').hidden=setup;
  document.getElementById('pwInput').setAttribute('autocomplete',setup?'new-password':'current-password');
  var lb=document.getElementById('lockNowBtn');lb.setAttribute('aria-label',L('lockNow'));lb.title=L('lockNow');
+ document.getElementById('a2hsCloseBtn').setAttribute('aria-label',L('a2hsClose'));
+ document.getElementById('a2hsNeverInput').setAttribute('aria-label',L('a2hsNever'));
  renderBio();
 }
 function openLock(mode){
@@ -1204,7 +1271,41 @@ function closeLock(){
  document.getElementById('lockOverlay').hidden=true;
  document.getElementById('pwInput').value='';document.getElementById('pw2Input').value='';
  lockError('');renderBio();
+ /* 解鎖（登入）後提示加入主畫面；稍等片刻讓頁面先顯示 */
+ setTimeout(maybeShowA2hs,600);
 }
+/* ---- 加入主畫面提示：解鎖後彈出，勾「以後不用提示」後這部裝置永不再彈 ---- */
+function isStandaloneApp(){
+ try{
+  if(window.navigator&&window.navigator.standalone===true)return true;
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true;
+ }catch(e){}
+ return false;
+}
+function maybeShowA2hs(){
+ if(document.documentElement.classList.contains('locked'))return;
+ if(lsGet(A2HS_KEY)==='1')return;
+ if(isStandaloneApp())return;
+ var overlay=document.getElementById('a2hsOverlay');
+ if(!overlay.hidden)return;
+ document.getElementById('a2hsNeverInput').checked=false;
+ overlay.hidden=false;
+ document.body.style.overflow='hidden';
+ document.getElementById('a2hsOkBtn').focus();
+}
+function closeA2hs(){
+ /* 任何關閉方式都尊重勾選：勾了「以後不用提示」便永久記住；
+    未勾選只是普通關閉，下次解鎖再提示。 */
+ if(document.getElementById('a2hsNeverInput').checked)lsSet(A2HS_KEY,'1');
+ document.getElementById('a2hsOverlay').hidden=true;
+ document.body.style.overflow='';
+}
+document.getElementById('a2hsOkBtn').addEventListener('click',closeA2hs);
+document.getElementById('a2hsCloseBtn').addEventListener('click',closeA2hs);
+document.getElementById('a2hsOverlay').addEventListener('click',function(e){if(e.target===this)closeA2hs();});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&!document.getElementById('a2hsOverlay').hidden)closeA2hs();
+});
 function clearLocalData(){
  lsDel(PW_KEY);lsDel(FTP_KEY);lsDel(BIO_KEY);lsDel(BIO_DISMISS_KEY);memPw=null;bioPromptDismissed=false;setBioMsg('');
  ftpEntries=[];ftpEditingId=null;ftpConfirmDeleteId=null;ftpConfirmCopy=false;ftpConfirmClear=false;
