@@ -98,6 +98,23 @@ th{color:var(--mut);font-weight:600}
 .goodbody p{margin:0}
 .marketbox{background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .marketbox p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.badgebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#fff;cursor:pointer;text-align:left}
+.badgebtn .histhint{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.histoverlay{position:fixed;inset:0;background:rgba(6,18,26,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.histoverlay[hidden]{display:none}
+.histsheet{background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:86dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.histoverlay{align-items:center;padding:20px}.histsheet{border-radius:18px}}
+.histhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.histhead h2{margin:0;border:0;padding:0;font-size:18px}
+.histhead p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.histclose{flex:0 0 auto;background:var(--chip);color:var(--ink);border-radius:999px;min-width:44px;min-height:44px;padding:8px 14px;font-size:14px}
+.histlist{list-style:none;margin:14px 0 0;padding:0}
+.histlist li{position:relative;padding:0 0 16px 22px;border-left:2px solid var(--line);margin-left:5px}
+.histlist li:last-child{padding-bottom:2px}
+.histlist li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--card)}
+.histlist .hd{font-size:12.5px;font-weight:700;color:var(--teal)}
+.histlist .ht{font-weight:700;margin:2px 0}
+.histlist .hp{margin:0;color:var(--mut);font-size:13.5px}
 footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </style>
 </head>
@@ -105,7 +122,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <div class="wrap">
 <header>
 <div class="headtop">
-<span class="badge" data-i18n="badge">分享版 · 內容更新：2026年12月23日</span>
+<button type="button" class="badgebtn" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 <div class="langtoggle" role="group" aria-label="繁體／简体">
 <button type="button" data-lang="hant" aria-pressed="true">繁體</button>
 <button type="button" data-lang="hans" aria-pressed="false">简体</button>
@@ -270,11 +287,21 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術與貿易貨品走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
 </footer>
 </div>
+<div class="histoverlay" id="histOverlay" hidden>
+<div class="histsheet" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+<div class="histhead">
+<div><h2 id="histTitle" data-i18n="histH">更新歷史</h2><p data-i18n="histSub">由新至舊列出本頁過往更新</p></div>
+<button type="button" class="histclose" id="histClose" data-i18n="histClose">關閉 ✕</button>
+</div>
+<ol class="histlist" id="histList"></ol>
+</div>
+</div>
 <script>
 var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
 badge:'分享版 · 內容更新：2026年12月23日',
+histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',
 h1:'大中華區 Liabilities RM 策略',
 intro:'面向來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
 navBrief:'今日晨會',navMarket:'市場報價',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
@@ -345,6 +372,7 @@ sipNoteLoss:'敲入且到期時低於行使價：按比例接貨或現金結算�
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
 badge:'分享版 · 内容更新：2026年12月23日',
+histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
 navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
@@ -467,6 +495,31 @@ function renderGoods(){
  }).join('');
 }
 
+/* 更新歷史：由新至舊。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
+var HISTORY={
+hant:[
+{d:'2026年12月23日',t:'貿易貨品展開與今日市場切入',p:'六個貿易貨品類別可逐個展開國際市場走勢、寒暄開場白與 RM 切入角度；話術加入「今日市場切入」，並隨金融市場每日更新。'},
+{d:'2026年12月23日',t:'話術改得更親切',p:'繁體與簡體話術一併調整：先關心生意與家人、減少推銷感，合規提醒保持清晰。'},
+{d:'2026年12月23日',t:'繁體轉全書面語，加入破冰話術生成',p:'繁體版全頁改為正式書面語；新增「新客戶破冰話術」，按貼地／離地、看數字／看感覺、短線／長線生成八種組合話術。'},
+{d:'2026年12月23日',t:'套用 5 號 logo 與主畫面圖示',p:'頁首與 favicon 採用黑底三柱 logo，並加入主畫面圖示設定，可把本頁加入手機主畫面。'},
+{d:'2026年12月23日',t:'加入「今日晨會」欄目',p:'頁頂新增今日 headline、主打次序、30 秒開場白與跟進重點，每逢星期一至五早上更新。'},
+{d:'2026年12月23日',t:'加入繁體／簡體切換',p:'全頁內容可切換繁體中文與簡體中文。'},
+{d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
+],
+hans:[
+{d:'2026年12月23日',t:'贸易货品展开与今日市场切入',p:'六个贸易货品类别可逐个展开国际市场走势、寒暄开场白与 RM 切入角度；话术加入「今日市场切入」，并随金融市场每日更新。'},
+{d:'2026年12月23日',t:'话术改得更亲切',p:'繁体与简体话术一并调整：先关心生意与家人、减少推销感，合规提醒保持清晰。'},
+{d:'2026年12月23日',t:'繁体转全书面语，加入破冰话术生成',p:'繁体版全页改为正式书面语；新增「新客户破冰话术」，按贴地／离地、看数字／看感觉、短线／长线生成八种组合话术。'},
+{d:'2026年12月23日',t:'套用 5 号 logo 与主画面图标',p:'页首与 favicon 采用黑底三柱 logo，并加入主画面图标设定，可把本页加入手机主画面。'},
+{d:'2026年12月23日',t:'加入「今日晨会」栏目',p:'页顶新增今日 headline、主打次序、30 秒开场白与跟进重点，每周一至五早上更新。'},
+{d:'2026年12月23日',t:'加入繁体／简体切换',p:'全页内容可切换繁体中文与简体中文。'},
+{d:'2026年12月23日',t:'分享版上线',p:'首版推出：近期主打存款 → 储蓄保险 → SIP、30 秒话术、客群打法、国际贸易货品现状与计算工具。'}
+]};
+function renderHistory(){
+ document.getElementById('histList').innerHTML=HISTORY[lang].map(function(e){
+  return '<li><div class="hd">'+e.d+'</div><div class="ht">'+e.t+'</div><p class="hp">'+e.p+'</p></li>';
+ }).join('');
+}
 var lang='hant';
 try{var saved=localStorage.getItem('rm-lang');if(saved==='hans'||saved==='hant')lang=saved;}catch(e){}
 var ice={style:'g',pref:'n',horizon:'s'};
@@ -511,12 +564,23 @@ function applyLang(next){
   var v=t[el.getAttribute('data-i18n')];
   if(v!=null)el.innerHTML=v;
  });
- document.querySelectorAll('[data-lang]').forEach(function(btn){
+document.querySelectorAll('[data-lang]').forEach(function(btn){
   btn.setAttribute('aria-pressed',btn.getAttribute('data-lang')===lang?'true':'false');
  });
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();renderIce();renderGoods();
+ dep();sip();renderIce();renderGoods();renderHistory();
 }
+var histOverlay=document.getElementById('histOverlay'),histBtn=document.getElementById('histBtn');
+function setHistory(open){
+ histOverlay.hidden=!open;
+ histBtn.setAttribute('aria-expanded',open?'true':'false');
+ document.body.style.overflow=open?'hidden':'';
+ if(open)document.getElementById('histClose').focus();else histBtn.focus();
+}
+histBtn.addEventListener('click',function(){setHistory(true);});
+document.getElementById('histClose').addEventListener('click',function(){setHistory(false);});
+histOverlay.addEventListener('click',function(e){if(e.target===histOverlay)setHistory(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!histOverlay.hidden)setHistory(false);});
 document.querySelectorAll('[data-lang]').forEach(function(btn){
  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
 });
