@@ -44,6 +44,8 @@ nav a:hover{border-color:var(--goldbright);color:var(--gold)}
 h2{position:relative;font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--goldbright)}
 h2::after{content:"";position:absolute;left:0;bottom:-2px;width:30px;height:2px;background:var(--red)}
 .sub{color:var(--mut);font-size:13px;margin:-4px 0 10px}
+.lastupd{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:12.5px;font-weight:600}
+.lastupd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--goldbright);flex:0 0 auto}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -398,13 +400,15 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 </div>
 
+<!-- 每日自動更新（星期一至五早上）：「今日晨會」「市場報價」「關鍵利率」三個欄目的最後更新時間（briefUpdated／marketUpdated／ratesUpdated，繁簡同步）必須改為該欄目數據實際完成更新的日期與時間（香港時間，格式「最後更新：YYYY年M月D日 HH:MM（香港時間）」），不可沿用舊時間、不可估計或預填未來時間；三欄若非同一時間更新，各自標示各自的實際時間。頁尾 badge／footer 的內容更新時間一併同步。 -->
 <h2 id="brief" class="briefhead"><button type="button" id="briefToggle" aria-expanded="false" aria-controls="briefBody"><span data-i18n="briefH">今日晨會</span><span class="briefchevwrap"><span class="brieflabel" id="briefToggleLabel">展開</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
+<p class="lastupd" data-i18n="briefUpdated">最後更新：2026年12月23日 17:51（香港時間）</p>
 <div id="briefBody" hidden>
-<p class="sub" data-i18n="briefSub">2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準</p>
+<p class="sub" data-i18n="briefSub">2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月23日港股／A股收市、12月22日美股收市為準</p>
 <div class="brief">
 <span class="tag" data-i18n="briefTag">今日重點</span>
-<p class="headline" data-i18n="briefHeadline">假期前市況偏靜，今日先鎖定利率、後作部署</p>
-<p class="detail" data-i18n="briefDetail">恒生指數微升0.07%至22,230，滬深300下跌0.78%、標普500下跌0.42%、金價下跌0.56%。假期前市況偏靜，無須追逐市況：先鎖定利率，再作部署。</p>
+<p class="headline" data-i18n="briefHeadline">港股假期前反彈1.63%，先鎖定利率、後作部署</p>
+<p class="detail" data-i18n="briefDetail">恒生指數上升1.63%至22,593，滬深300下跌0.69%；標普500下跌0.42%、金價下跌0.56%（12月22日收市）。假期前無須追逐市況：先鎖定利率，再作部署。</p>
 <div class="briefgrid">
 <div class="briefbox"><h3 data-i18n="briefOrderH">今日主打次序</h3>
 <ol>
@@ -420,7 +424,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </ul></div>
 </div>
 <div>
-<p class="script" data-i18n="briefScript">「早上好，年末將至，您與家人都好嗎？公司假期前的人手與收款安排是否順利？市況方面，假期前交投偏靜，恒生指數微升，美股與金價回落，無須為短期波動牽掛。若您賬戶內的閒置資金在未來三個月無須動用，可考慮今日把部分資金存放定期存款，鎖定利率；假期前辦理妥當，您便可安心陪伴家人過節，無須待明年再檢視。我會按您實際用錢時間協助計算分段安排，是否辦理，完全由您決定。」</p>
+<p class="script" data-i18n="briefScript">「早上好，年末將至，您與家人都好嗎？公司假期前的人手與收款安排是否順利？市況方面，恒生指數今日反彈，滬深300、美股與金價回落，無須為短期波動牽掛。若您賬戶內的閒置資金在未來三個月無須動用，可考慮今日把部分資金存放定期存款，鎖定利率；假期前辦理妥當，您便可安心陪伴家人過節，無須待明年再檢視。我會按您實際用錢時間協助計算分段安排，是否辦理，完全由您決定。」</p>
 <button class="ghost" data-copy data-i18n="copyBrief">複製開場白</button>
 </div>
 </div>
@@ -428,23 +432,25 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 
 <h2 id="market" data-i18n="marketH">市場報價</h2>
 <div class="marketrow">
-<p class="sub" data-i18n="marketSub">2026年12月22日收市（最新完整交易日）</p>
+<p class="sub" data-i18n="marketSub">恒生指數／滬深300：2026年12月23日收市 · 標普500／金價：12月22日收市</p>
 <div class="udtoggle" role="group" id="udToggle" aria-label="升跌顏色">
 <button type="button" data-updown="red-up" aria-pressed="true" data-i18n="udRed"><span class="swr">▲</span> 紅升 <span class="swg">▼</span> 綠跌</button>
 <button type="button" data-updown="green-up" aria-pressed="false" data-i18n="udGreen"><span class="swg">▲</span> 綠升 <span class="swr">▼</span> 紅跌</button>
 </div>
 </div>
+<p class="lastupd" data-i18n="marketUpdated">最後更新：2026年12月23日 17:51（香港時間）</p>
 <div class="grid">
-<div class="card q"><div class="n" data-i18n="qHsi">恒生指數</div><div class="v">22,230</div><div class="up">▲ +15（+0.07%）</div></div>
-<div class="card q"><div class="n" data-i18n="qCsi">中國大盤（滬深300）</div><div class="v">3,956.55</div><div class="dn">▼ −0.78%</div></div>
+<div class="card q"><div class="n" data-i18n="qHsi">恒生指數</div><div class="v">22,593</div><div class="up">▲ +363（+1.63%）</div></div>
+<div class="card q"><div class="n" data-i18n="qCsi">中國大盤（滬深300）</div><div class="v">3,929.45</div><div class="dn">▼ −27.10（−0.69%）</div></div>
 <div class="card q"><div class="n" data-i18n="qSpx">標普500</div><div class="v">7,318.07</div><div class="dn">▼ −31.09（−0.42%）</div></div>
 <div class="card q"><div class="n" data-i18n="qGold">金價（美元／盎司）</div><div class="v">3,615.50</div><div class="dn">▼ −0.56%</div></div>
 </div>
-<p class="src" data-i18n="marketSrc">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒生指數）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客戶的表達方式：無須追逐市況，先鎖定利率，再作部署。</p>
+<p class="src" data-i18n="marketSrc">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223161824" target="_blank" rel="noopener">新城廣播（恒生指數）</a>、<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223151303" target="_blank" rel="noopener">新城廣播（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前港股反彈、A股與美股回落，對客戶的表達方式：無須追逐市況，先鎖定利率，再作部署。</p>
 
 <!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「關鍵利率」五項必須每日核實更新——美國聯邦基金利率目標區間（聯儲局 FOMC 公佈）、香港金管局基本利率（金管局公佈）、1 個月 HIBOR（香港銀行公會定價／金管局每日貨幣統計）、內地 LPR 1 年期及 5 年期以上（人行授權全國銀行間同業拆借中心公佈，通常每月 20 日左右）。每項標明公佈／定價日期與變動，來源連結同步更新；每項預設摺埋、點按展開的過往紀錄（krFedHist／krHkmaHist／krHiborHist／krLprHist，繁簡同步）一併維護：FOMC 有新決定、金管局有新調整、LPR 每月新公佈時在最前加一行，HIBOR 每日加最新定價一行，保持約5至6行並刪去最舊，日期與利率必須經核實、不可估計；如有加減息或 HIBOR 大幅波動，更新下方 RM 切入一句（存款定價／鎖息時機）。繁簡兩版同步修改。 -->
 <h2 id="rates" data-i18n="ratesH">關鍵利率</h2>
 <p class="sub" data-i18n="ratesSub">截至2026年12月23日 · 點按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈</p>
+<p class="lastupd" data-i18n="ratesUpdated">最後更新：2026年12月23日 17:51（香港時間）</p>
 <div class="grid">
 <details class="card q rate"><summary><span class="n" data-i18n="krFedN">美國聯邦基金利率（目標區間）</span><span class="v">4.00–4.25%</span><span class="d" data-i18n="krFedD">12月9日加息0.25厘，今年第二次加息，12月10日生效</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krFedHist"><ul class="rhlist"><li><span class="rhd">2026年12月9日</span><b>4.00–4.25%</b><span class="rhc rhup">▲ 加息0.25厘</span></li><li><span class="rhd">2026年10月28日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 維持不變</span></li><li><span class="rhd">2026年9月16日</span><b>3.75–4.00%</b><span class="rhc rhup">▲ 加息0.25厘</span></li><li><span class="rhd">2026年7月29日</span><b>3.50–3.75%</b><span class="rhc rhflat">— 維持不變</span></li><li><span class="rhd">2025年12月10日</span><b>3.50–3.75%</b><span class="rhc rhdn">▼ 減息0.25厘</span></li><li><span class="rhd">2025年10月29日</span><b>3.75–4.00%</b><span class="rhc rhdn">▼ 減息0.25厘</span></li></ul><p class="rhnote">日期為 FOMC 議息決定日（美國時間）；2026年1月至7月共5次會議維持3.50–3.75%。</p></div></details>
 <details class="card q rate"><summary><span class="n" data-i18n="krHkmaN">香港金管局基本利率</span><span class="v">4.50%</span><span class="d" data-i18n="krHkmaD">12月10日按預設公式上調0.25厘，即時生效</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krHkmaHist"><ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上調0.25厘</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上調0.25厘</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下調0.25厘</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下調0.25厘</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下調0.25厘</span></li></ul><p class="rhnote">只列金管局調整紀錄；2025年12月11日至2026年9月16日維持4.00%。</p></div></details>
@@ -452,7 +458,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <details class="card q rate"><summary><span class="n" data-i18n="krLprN">內地 LPR（貸款市場報價利率）</span><span class="v">3.00% <small data-i18n="krLpr1">1 年期</small><br>3.50% <small data-i18n="krLpr5">5 年期以上</small></span><span class="d" data-i18n="krLprD">12月21日公佈，兩期限連續19個月保持不變</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krLprHist"><ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2025年5月</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhdn">▼ 兩期限各下調0.10厘</span></li></ul><p class="rhnote">人行授權全國銀行間同業拆借中心公佈；2025年5月下調後，連續19個月保持不變（至2026年12月）。</p></div></details>
 </div>
 <div class="marketbox" style="margin-top:12px"><span class="tag" data-i18n="krRmTag">RM 切入 · 存款定價／鎖息時機</span><p data-i18n="krRm">美港政策利率剛上調、年末 HIBOR 處於高位，港元與美元定期存款定價有支持：假期前以分段定期存款鎖定利率，短年期把握年末較高利率，較長年期鎖定加息後的水平；HIBOR 年末升幅或於年初回落，不宜只等待更高利率。內地 LPR 長期不變，人民幣資金宜按結算需要與匯率風險安排停泊年期，不應只比較利率。實際存款利率以銀行正式報價為準。</p></div>
-<p class="src" data-i18n="ratesSrc">來源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美國聯儲局 FOMC 聲明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公佈（12月10日）</a>、<a href="https://www.midlandici.com.hk/en/property-news/article/hibor/49957" target="_blank" rel="noopener">美聯工商舖 HIBOR 報道（12月23日定價）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">東方財富 LPR 報道（12月21日公佈）</a>。</p>
+<p class="src" data-i18n="ratesSrc">來源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美國聯儲局 FOMC 聲明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公佈（12月10日）</a>、<a href="https://www.etnet.com.hk/www/tc/forex/news-article/20261223590/%E3%80%8A%E6%B8%AF%E5%85%83%E5%88%A9%E7%8E%87%E3%80%8B%E6%B8%AF%E5%85%83%E6%8B%86%E6%81%AF%E5%9B%9E%E8%90%BD%EF%BC%8C%E4%B8%80%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B14.15%E5%8E%98%EF%BC%8C%E4%B8%89%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B13.78%E5%8E%98" target="_blank" rel="noopener">經濟通 HIBOR 報道（12月23日定價）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">東方財富 LPR 報道（12月21日公佈）</a>。</p>
 
 <!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「近期主打產品」排行升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平，不跟指數升跌顏色切換）代表與上一日排行比較的變化：名次上升用 ▲、下跌用 ▼、不變用 —。今日晨會「今日主打次序」與本節三張卡的標示必須一致，繁簡兩版同步修改（briefO1–O3、r1H–r3H 的 gstatus span）。每樣產品的「為何排第X」理由（r1Why–r3Why，晨會 briefO1–O3 括號內短句）須按當日市況更新：寫清推動名次的因素（如利率／HIBOR 水平與鎖息時機、年末盤點與傳承需求、匯率方向與客戶觀望程度），只用當日已核實的市況，不作假數字、不承諾回報；SIP 理由須保留回報有上限、不可提早贖回等限制。 -->
 <h2 id="push" data-i18n="pushH">近期主打產品</h2>
@@ -472,7 +478,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 
 <h2 id="talk" data-i18n="talkH">30 秒話術（結論先行）</h2>
 <p class="sub" data-i18n="talkSub">每逢星期一至五早上按金融市場更新</p>
-<div class="marketbox"><span class="tag" data-i18n="talkMarketTag">今日市場切入 · 2026年12月23日</span><p data-i18n="talkMarket">假期前交投偏靜，恒生指數微升，美股與金價回落；美元利率仍處高位。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。</p></div>
+<div class="marketbox"><span class="tag" data-i18n="talkMarketTag">今日市場切入 · 2026年12月23日</span><p data-i18n="talkMarket">恒生指數今日反彈1.63%，滬深300、美股與金價回落；美元利率仍處高位，1 個月 HIBOR 報4.152%。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。</p></div>
 <details open><summary data-i18n="t1H">存款</summary>
 <p class="script" data-i18n="t1P">「先關心一下：您公司近來的收款與周轉是否順利？若一切安穩，我們再看看賬戶安排。假期前市況偏靜、利率仍處高位，閒置資金存放於活期，利息接近零；預留日常周轉與家人所需部分後，其餘可考慮定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我會按您用錢時間協助計算分段安排，您看過覺得合適，再決定也不遲。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
@@ -659,9 +665,9 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 
 <footer>
-<p data-i18n="footer">本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術、貿易貨品走勢與關鍵利率每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，關鍵利率截至2026年12月23日，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
+<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月23日 17:51（香港時間）。「今日晨會」、話術、貿易貨品走勢與關鍵利率每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日港股／A股收市、12月22日美股收市數據，關鍵利率截至2026年12月23日，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
 <p class="internalnotice footnotice" data-l2="internalOnly">本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。</p>
-<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
+<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日 17:51（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
 <button type="button" class="totop" id="toTopBtn" aria-label="返回頁頂" title="返回頁頂"><span aria-hidden="true">↑</span></button>
@@ -704,14 +710,14 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
-badge:'分享版 · 內容更新：2026年12月23日',
+badge:'分享版 · 內容更新：2026年12月23日 17:51（香港時間）',
 histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'重新整理',topLabel:'返回頁頂',
 h1:'大中華區 Liabilities RM 策略',
 intro:'面向來港開設公司的內地企業主，以及香港企業主的商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
 navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
-briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準',
-briefTag:'今日重點',briefHeadline:'假期前市況偏靜，今日先鎖定利率、後作部署',
-briefDetail:'恒生指數微升0.07%至22,230，滬深300下跌0.78%、標普500下跌0.42%、金價下跌0.56%。假期前市況偏靜，無須追逐市況：先鎖定利率，再作部署。',
+briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月23日港股／A股收市、12月22日美股收市為準',briefUpdated:'最後更新：2026年12月23日 17:51（香港時間）',
+briefTag:'今日重點',briefHeadline:'港股假期前反彈1.63%，先鎖定利率、後作部署',
+briefDetail:'恒生指數上升1.63%至22,593，滬深300下跌0.69%；標普500下跌0.42%、金價下跌0.56%（12月22日收市）。假期前無須追逐市況：先鎖定利率，再作部署。',
 briefOrderH:'今日主打次序',
 briefO1:'<b>存款</b><span class="gstatus flat">— 持平</span> — 假期前鎖定利率，閒置資金分段存放定期存款，今日辦理最為合適（美港剛加息、年末 HIBOR 高位，鎖息窗口最緊迫，續排第一）',
 briefO2:'<b>儲蓄保險</b><span class="gstatus up">▲ 上升</span> — 長期分紅儲蓄人壽：年末盤點，商討保費期（一筆過／3／5／10／15 年）、靈活提取與傳承安排（年末盤點帶動長線家庭與傳承配置，升上第二）',
@@ -720,13 +726,13 @@ briefFollowH:'今日跟進重點',
 briefF1:'<b>假期前鎖定定期存款：</b>12月24日是聖誕假期前最後一個香港銀行營業日，今日逐一詢問持有閒置資金的客戶，未來三個月需要動用多少，其餘資金分段存放定期存款以鎖定利率。',
 briefF2:'<b>人民幣存款客戶話題：</b>持有人民幣收款或閒置資金的客戶，應商討停泊年期與匯率風險，不應只比較利率；結算需要優先，閒置資金再分段停泊。',
 briefF3:'<b>年末保險盤點：</b>企業主於年末盤點資產，邀約商討長期分紅儲蓄人壽：先確認保費期與公司現金流，再談繳清保費後的定期非保證收入、7 種保單貨幣轉換與更改受保人傳承安排；非保證部分不作保證，正式文件為準。',
-briefScript:'「早上好，年末將至，您與家人都好嗎？公司假期前的人手與收款安排是否順利？市況方面，假期前交投偏靜，恒生指數微升，美股與金價回落，無須為短期波動牽掛。若您賬戶內的閒置資金在未來三個月無須動用，可考慮今日把部分資金存放定期存款，鎖定利率；假期前辦理妥當，您便可安心陪伴家人過節，無須待明年再檢視。我會按您實際用錢時間協助計算分段安排，是否辦理，完全由您決定。」',
+briefScript:'「早上好，年末將至，您與家人都好嗎？公司假期前的人手與收款安排是否順利？市況方面，恒生指數今日反彈，滬深300、美股與金價回落，無須為短期波動牽掛。若您賬戶內的閒置資金在未來三個月無須動用，可考慮今日把部分資金存放定期存款，鎖定利率；假期前辦理妥當，您便可安心陪伴家人過節，無須待明年再檢視。我會按您實際用錢時間協助計算分段安排，是否辦理，完全由您決定。」',
 copyBrief:'複製開場白',
-marketH:'市場報價',marketSub:'2026年12月22日收市（最新完整交易日）',
+marketH:'市場報價',marketUpdated:'最後更新：2026年12月23日 17:51（香港時間）',marketSub:'恒生指數／滬深300：2026年12月23日收市 · 標普500／金價：12月22日收市',
 udLabel:'升跌顏色',udRed:'<span class="swr">▲</span> 紅升 <span class="swg">▼</span> 綠跌',udGreen:'<span class="swg">▲</span> 綠升 <span class="swr">▼</span> 紅跌',
 qHsi:'恒生指數',qCsi:'中國大盤（滬深300）',qSpx:'標普500',qGold:'金價（美元／盎司）',
-marketSrc:'來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒生指數）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客戶的表達方式：無須追逐市況，先鎖定利率，再作部署。',
-ratesH:'關鍵利率',ratesSub:'截至2026年12月23日 · 點按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈',
+marketSrc:'來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223161824" target="_blank" rel="noopener">新城廣播（恒生指數）</a>、<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223151303" target="_blank" rel="noopener">新城廣播（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前港股反彈、A股與美股回落，對客戶的表達方式：無須追逐市況，先鎖定利率，再作部署。',
+ratesH:'關鍵利率',ratesUpdated:'最後更新：2026年12月23日 17:51（香港時間）',ratesSub:'截至2026年12月23日 · 點按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈',
 krFedN:'美國聯邦基金利率（目標區間）',krFedD:'12月9日加息0.25厘，今年第二次加息，12月10日生效',
 krHkmaN:'香港金管局基本利率',krHkmaD:'12月10日按預設公式上調0.25厘，即時生效',
 krHiborN:'1 個月 HIBOR（港元拆息）',krHiborD:'12月23日定價；前一日4.208%為約兩年高位，年末港元資金偏緊',
@@ -738,7 +744,7 @@ krHiborHist:'<ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b
 krLprHist:'<ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2025年5月</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhdn">▼ 兩期限各下調0.10厘</span></li></ul><p class="rhnote">人行授權全國銀行間同業拆借中心公佈；2025年5月下調後，連續19個月保持不變（至2026年12月）。</p>',
 krRmTag:'RM 切入 · 存款定價／鎖息時機',
 krRm:'美港政策利率剛上調、年末 HIBOR 處於高位，港元與美元定期存款定價有支持：假期前以分段定期存款鎖定利率，短年期把握年末較高利率，較長年期鎖定加息後的水平；HIBOR 年末升幅或於年初回落，不宜只等待更高利率。內地 LPR 長期不變，人民幣資金宜按結算需要與匯率風險安排停泊年期，不應只比較利率。實際存款利率以銀行正式報價為準。',
-ratesSrc:'來源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美國聯儲局 FOMC 聲明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公佈（12月10日）</a>、<a href="https://www.midlandici.com.hk/en/property-news/article/hibor/49957" target="_blank" rel="noopener">美聯工商舖 HIBOR 報道（12月23日定價）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">東方財富 LPR 報道（12月21日公佈）</a>。',
+ratesSrc:'來源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美國聯儲局 FOMC 聲明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公佈（12月10日）</a>、<a href="https://www.etnet.com.hk/www/tc/forex/news-article/20261223590/%E3%80%8A%E6%B8%AF%E5%85%83%E5%88%A9%E7%8E%87%E3%80%8B%E6%B8%AF%E5%85%83%E6%8B%86%E6%81%AF%E5%9B%9E%E8%90%BD%EF%BC%8C%E4%B8%80%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B14.15%E5%8E%98%EF%BC%8C%E4%B8%89%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B13.78%E5%8E%98" target="_blank" rel="noopener">經濟通 HIBOR 報道（12月23日定價）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">東方財富 LPR 報道（12月21日公佈）</a>。',
 pushH:'近期主打產品',pushSub:'按照目前市況排序：存款 → 儲蓄保險 → SIP（升跌為與上一日排行的比較）',
 r1H:'存款<span class="gstatus flat">— 持平</span>',
 r1P:'閒置資金分段存放定期存款以鎖定利率，不應停留在活期賬戶。先確認未來三個月所需金額，其餘即時停泊。',
@@ -784,9 +790,9 @@ sipNote:'簡化情景估算，並非產品條款：利息按年率 × 年期估�
 compH:'合規提醒',
 comp1:'<b>先說明清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則有平盤損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。',
 comp2:'不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。',
-footer:'本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術、貿易貨品走勢與關鍵利率每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，關鍵利率截至2026年12月23日，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+footer:'本頁為分享版策略摘要，內容更新時間：2026年12月23日 17:51（香港時間）。「今日晨會」、話術、貿易貨品走勢與關鍵利率每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日港股／A股收市、12月22日美股收市數據，關鍵利率截至2026年12月23日，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
 talkSub:'每逢星期一至五早上按金融市場更新',talkMarketTag:'今日市場切入 · 2026年12月23日',
-talkMarket:'假期前交投偏靜，恒生指數微升，美股與金價回落；美元利率仍處高位。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。',
+talkMarket:'恒生指數今日反彈1.63%，滬深300、美股與金價回落；美元利率仍處高位，1 個月 HIBOR 報4.152%。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。',
 goodsTrendH:'國際市場走勢',goodsChatH:'寒暄開場白',goodsRmH:'RM 切入角度',
 stUp:'▲ 有利',stDn:'▼ 受挫',stFlat:'◆ 中性',
 goodsSrc:'走勢更新：2026年12月23日，綜合公開行業數據與報道；每逢星期一至五早上隨晨會一併更新。資料只供寒暄參考，並非投資建議。',
@@ -804,14 +810,14 @@ sipSc5b:'情景：Double No Touch，觀察期內匯率曾穿出區間，獲低�
 },
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
-badge:'分享版 · 内容更新：2026年12月23日',
+badge:'分享版 · 内容更新：2026年12月23日 17:51（香港时间）',
 histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',refreshLabel:'重新整理',topLabel:'返回页顶',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
 navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
-briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月22日收盘为准',
-briefTag:'今日 headline',briefHeadline:'假期前市况偏静，今天先锁定利息、后部署',
-briefDetail:'恒指微升0.07%至22,230，沪深300跌0.78%、标普500跌0.42%、金价跌0.56%。假期前市况偏静，不用追市：先锁定利息、再部署。',
+briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月23日港股／A股收盘、12月22日美股收盘为准',briefUpdated:'最后更新：2026年12月23日 17:51（香港时间）',
+briefTag:'今日 headline',briefHeadline:'港股假期前反弹1.63%，先锁定利息、后部署',
+briefDetail:'恒生指数升1.63%至22,593，沪深300跌0.69%；标普500跌0.42%、金价跌0.56%（12月22日收盘）。假期前不用追市：先锁定利息、再部署。',
 briefOrderH:'今日主打次序',
 briefO1:'<b>存款</b><span class="gstatus flat">— 持平</span> — 假期前锁定利息，闲钱分段定存，今天做最合适（美港刚加息、年末 HIBOR 高位，锁息窗口最紧迫，续排第一）',
 briefO2:'<b>储蓄保险</b><span class="gstatus up">▲ 上升</span> — 长期分红储蓄人寿：年尾盘点，谈保费期（一次过／3／5／10／15 年）、灵活提取与传承安排（年尾盘点带动长线家庭与传承配置，升上第二）',
@@ -820,13 +826,13 @@ briefFollowH:'今日跟进重点',
 briefF1:'<b>假期前锁定定存：</b>12月24日是圣诞假期前最后一个香港银行营业日，今天逐个问有闲钱的客户，三个月内要用多少，其余分段定存锁定利息。',
 briefF2:'<b>人民币存款客户话题：</b>有人民币收款／闲钱的客户，谈停泊期限和汇率风险，不要只比较利率；结算需要先行，闲钱再分段停泊。',
 briefF3:'<b>年尾保险盘点：</b>老板年尾盘点资产，约谈长期分红储蓄人寿：先确认保费期与公司现金流，再谈缴清保费后的定期非保证收入、7 种保单货币转换与更改受保人传承安排；非保证部分不作保证，以正式文件为准。',
-briefScript:'「早上好，年末将至，您和家人都好吗？公司假期前的人手和收款安排是否顺利？市况方面，假期前交投偏静，恒生指数微升，美股和金价回落，不必为短期波动牵挂。如果您账户里的闲置资金未来三个月用不上，可以考虑今天把一部分放定期存款，锁定利率；假期前办妥，您就能安心陪家人过节，不用等明年再看。我会按您实际用钱时间帮您计算分段安排，是否办理，完全由您决定。」',
+briefScript:'「早上好，年末将至，您和家人都好吗？公司假期前的人手和收款安排是否顺利？市况方面，恒生指数今日反弹，沪深300、美股和金价回落，不必为短期波动牵挂。如果您账户里的闲置资金未来三个月用不上，可以考虑今天把一部分放定期存款，锁定利率；假期前办妥，您就能安心陪家人过节，不用等明年再看。我会按您实际用钱时间帮您计算分段安排，是否办理，完全由您决定。」',
 copyBrief:'复制开场白',
-marketH:'市场报价',marketSub:'2026年12月22日收盘（最新完整交易日）',
+marketH:'市场报价',marketUpdated:'最后更新：2026年12月23日 17:51（香港时间）',marketSub:'恒生指数／沪深300：2026年12月23日收盘 · 标普500／金价：12月22日收盘',
 udLabel:'涨跌颜色',udRed:'<span class="swr">▲</span> 红涨 <span class="swg">▼</span> 绿跌',udGreen:'<span class="swg">▲</span> 绿涨 <span class="swr">▼</span> 红跌',
 qHsi:'恒生指数',qCsi:'中国大盘（沪深300）',qSpx:'标普500',qGold:'金价（美元／盎司）',
-marketSrc:'来源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城广播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">经济通（沪深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 数据（标普500／金价）</a>。圣诞假期前市况偏静、科技股波动较大，对客说法：不用追市，先锁定利息、再部署。',
-ratesH:'关键利率',ratesSub:'截至2026年12月23日 · 点按每项利率可展开过往记录 · 每周一至五早上随市场报价一并更新 · 对客前再核对银行最新公布',
+marketSrc:'来源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223161824" target="_blank" rel="noopener">新城广播（恒指）</a>、<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223151303" target="_blank" rel="noopener">新城广播（沪深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 数据（标普500／金价）</a>。圣诞假期前港股反弹、A股与美股回落，对客说法：不用追市，先锁定利息、再部署。',
+ratesH:'关键利率',ratesUpdated:'最后更新：2026年12月23日 17:51（香港时间）',ratesSub:'截至2026年12月23日 · 点按每项利率可展开过往记录 · 每周一至五早上随市场报价一并更新 · 对客前再核对银行最新公布',
 krFedN:'美国联邦基金利率（目标区间）',krFedD:'12月9日加息0.25厘，今年第二次加息，12月10日生效',
 krHkmaN:'香港金管局基本利率',krHkmaD:'12月10日按预设公式上调0.25厘，即时生效',
 krHiborN:'1 个月 HIBOR（港元拆息）',krHiborD:'12月23日定价；前一日4.208%为约两年高位，年末港元资金偏紧',
@@ -838,7 +844,7 @@ krHiborHist:'<ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b
 krLprHist:'<ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2025年5月</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhdn">▼ 两期限各下调0.10厘</span></li></ul><p class="rhnote">人行授权全国银行间同业拆借中心公布；2025年5月下调后，连续19个月保持不变（至2026年12月）。</p>',
 krRmTag:'RM 切入 · 存款定价／锁息时机',
 krRm:'美港政策利率刚上调、年末 HIBOR 抽高，港元与美元定期存款定价有支持：假期前以分段定期存款锁定利率，短期限捕捉年末较高息口，较长期限锁定加息后的水平；HIBOR 年末升幅或于年初回落，不宜只等更高息口。内地 LPR 长期不变，人民币资金宜按结算需要与汇率风险安排停泊期限，不应只比较利率。实际存款利率以银行正式报价为准。',
-ratesSrc:'来源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美国联储局 FOMC 声明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公布（12月10日）</a>、<a href="https://www.midlandici.com.hk/en/property-news/article/hibor/49957" target="_blank" rel="noopener">美联工商铺 HIBOR 报道（12月23日定价）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">东方财富 LPR 报道（12月21日公布）</a>。',
+ratesSrc:'来源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美国联储局 FOMC 声明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公布（12月10日）</a>、<a href="https://www.etnet.com.hk/www/tc/forex/news-article/20261223590/%E3%80%8A%E6%B8%AF%E5%85%83%E5%88%A9%E7%8E%87%E3%80%8B%E6%B8%AF%E5%85%83%E6%8B%86%E6%81%AF%E5%9B%9E%E8%90%BD%EF%BC%8C%E4%B8%80%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B14.15%E5%8E%98%EF%BC%8C%E4%B8%89%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B13.78%E5%8E%98" target="_blank" rel="noopener">经济通 HIBOR 报道（12月23日定价）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">东方财富 LPR 报道（12月21日公布）</a>。',
 pushH:'近期主打产品',pushSub:'按当前市况排序：存款 → 储蓄保险 → SIP（涨跌与上一日排行比较）',
 r1H:'存款<span class="gstatus flat">— 持平</span>',
 r1P:'闲置资金分段放定期存款锁定利率，不要停在活期。先确认未来三个月要用多少，其余即时停泊。',
@@ -884,9 +890,9 @@ sipNote:'简化情景估算，不是产品条款：利息按年率 × 期限估�
 compH:'合规提醒',
 comp1:'<b>先讲清楚再卖：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险属长期承诺：非保证终期红利及定期非保证收入不要当保证讲，提前退保可能损失本金，灵活提取、货币转换、更改受保人、指定危疾／精神疾病预支及身故赔偿均附条件，以正式计划文件为准；货币挂钩 SIP 并非存款：回报有上限、不可提前赎回或终止（否则有平盘损失），涉及银行信用风险（最严重可损失全部本金）、汇率风险及人民币替代货币／强制赎回风险，报价受市场波动影响，只适合明白条款、接受汇率观点的客户，一切以交易条款书（Termsheet）为准。',
 comp2:'不要承诺回报、不要用「稳赚」字眼；所有产品以正式产品文件、条款细则和适当性评估为准。',
-footer:'本页为分享版策略摘要，内容更新日期：2026年12月23日。「今日晨会」、话术、贸易货品走势与关键利率每周一至五早上按金融市场更新；市场报价为2026年12月22日收盘数据，关键利率截至2026年12月23日，来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+footer:'本页为分享版策略摘要，内容更新时间：2026年12月23日 17:51（香港时间）。「今日晨会」、话术、贸易货品走势与关键利率每周一至五早上按金融市场更新；市场报价为2026年12月23日港股／A股收盘、12月22日美股收盘数据，关键利率截至2026年12月23日，来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
 talkSub:'每周一至五早上按金融市场更新',talkMarketTag:'今日市场切入 · 2026年12月23日',
-talkMarket:'假期前交投偏静，恒生指数微升，美股与金价回落；美元利率仍处高位。今日表达重点：不必追逐短期波动，先锁定定期存款利率，假期后再检视部署。',
+talkMarket:'恒生指数今日反弹1.63%，沪深300、美股与金价回落；美元利率仍处高位，1 个月 HIBOR 报4.152%。今日表达重点：不必追逐短期波动，先锁定定期存款利率，假期后再检视部署。',
 goodsTrendH:'国际市场走势',goodsChatH:'寒暄开场白',goodsRmH:'RM 切入角度',
 stUp:'▲ 有利',stDn:'▼ 受挫',stFlat:'◆ 中性',
 goodsSrc:'走势更新：2026年12月23日，综合公开行业数据与报道；每周一至五早上随晨会一并更新。资料只供寒暄参考，并非投资建议。',
@@ -904,8 +910,8 @@ sipSc5b:'情景：Double No Touch，观察期内汇率曾穿出区间，获低�
 }};
 /* 每日排程更新：破冰話術「今日市場切入」只需替換此處繁簡標籤日期及各一句，八種組合共用 */
 var ICE_MARKET={
-hant:{tag:'今日市場切入 · 2026年12月23日',s:'「今日市況方面，假期前交投偏靜，恒生指數微升、美股與金價回落，美元利率仍處高位；先向您問候一聲，公司與家人近來都好嗎，今日無須追逐短期波動，先把資金安排穩妥，便可安心過節。」'},
-hans:{tag:'今日市场切入 · 2026年12月23日',s:'「今日市况方面，假期前交投偏静，恒生指数微升、美股与金价回落，美元利率仍处高位；先向您问候一声，公司与家人近来都好吗，今日不必追逐短期波动，先把资金安排稳妥，便可安心过节。」'}
+hant:{tag:'今日市場切入 · 2026年12月23日',s:'「今日市況方面，恒生指數反彈1.63%，滬深300、美股與金價回落，美元利率仍處高位；先向您問候一聲，公司與家人近來都好嗎，今日無須追逐短期波動，先把資金安排穩妥，便可安心過節。」'},
+hans:{tag:'今日市场切入 · 2026年12月23日',s:'「今日市况方面，恒生指数反弹1.63%，沪深300、美股与金价回落，美元利率仍处高位；先向您问候一声，公司与家人近来都好吗，今日不必追逐短期波动，先把资金安排稳妥，便可安心过节。」'}
 };
 var ICE={
 hant:{
@@ -936,7 +942,7 @@ hant:[
 {h:'衣物／紡織',st:'up',s:'外需有韌性，訂單小批量、快速翻單',trend:'截至2026年12月23日：11月紡織服裝出口按年增長8.9%，外需仍有韌性；惟國際棉價高位震盪，內地紗線庫存偏高、織布開機率偏低，買家傾向小批量、快速翻單，毛利同時受匯率與運費影響。',chat:'「近來海外訂單是否以小批量、快速翻單為主？棉價與匯率對毛利的影響大嗎？」',rm:'由結算貨幣與匯率安排切入；收款後預留採購資金，其餘閒置資金分段存放定期存款。',src:'http://ctc.webtex.cn/info/2026-12-22@736396.htm',srcN:'第一紡織網（12月22日）'},
 {h:'消費電子',st:'dn',s:'手機、PC出貨回落，AI伺服器強勁',trend:'截至2026年12月23日：機構預測2026年全球智能手機與PC出貨均錄得雙位數跌幅，記憶體成本上升推高售價，低端機型受壓最明顯；相反AI伺服器出貨大幅增長，帶動零部件與組裝收入。年末旺季後，傳統消費電子出貨預計回落。',chat:'「今年手機與電腦需求偏弱，但AI伺服器需求強勁，您公司的產品組合有否跟隨轉變？旺季收款情況如何？」',rm:'旺季收款先停泊於定期存款；如客戶涉及AI供應鏈，詢問擴產與收款安排，再商討資金分段。',src:'https://www.xueqiu.com/6920840727/420066484',srcN:'IDC預測整理（12月2日）'},
 {h:'3C 產品',st:'dn',s:'記憶體漲價推高售價，換機需求放慢',trend:'截至2026年12月23日：3C 即電腦、通訊與消費電子相關硬件及配件；與「消費電子」分工上，本類專注於產品周期、換機需求與配件生態，消費電子則看整體出貨與 AI 伺服器等大盤。第四季傳統旺季需求疲弱，記憶體價格飆升推高整機成本，中低階手機售價漲幅近兩成，消費者延後換機，品牌下調出貨目標並轉向高階機型；平均客單價升逾一成，主要來自價格而非銷量。配件與高階機型相對有韌性，但整體換機周期拉長。',chat:'「近來新機售價因記憶體漲價而上升，顧客換機是否明顯放慢？您公司是偏向高階機型，還是以配件生態彌補銷量？」',rm:'換機放慢時庫存與收款期容易拉長：詢問存貨周轉與應收賬期，閒置資金以短期分段定期存款停泊，保留採購彈性；配件周轉較快的客戶，可談結算效率與賬戶利率。',src:'https://news.tvbs.com.tw/life/4067319',srcN:'TVBS 3C 市場報道（12月18日）'},
-{h:'環球二級市場產品',st:'flat',s:'港股微升，美股、A股回落，假期前偏靜',trend:'截至2026年12月23日（以12月22日收市為準）：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場。優先涵蓋香港、美國、中國：港股恒生指數微升0.07%至22,230，假期前交投偏靜、流動性未見明顯擴張；美股標普500下跌0.42%至7,318.07，科技股波動較大，資金趨向審慎；中國滬深300下跌0.78%至3,956.55，A股資金流向偏防守。債券方面，美元利率仍處高位，持有到期與價格波動須分開考慮；ETF 與期權、期貨在波動市況下成交與價格波動容易放大，期權、期貨更涉及槓桿與保證金風險。整體屬假期前整固格局，標籤評為中性。',chat:'「假期前港股微升，美股與A股回落，市況偏靜。您公司或個人資金在港股、美股或A股、債券、ETF 方面有否部署？近來是傾向守住流動性，還是等待入市位置？」',rm:'先分清營運資金與可投資閒置資金：短期要用的先以定期存款鎖定利率，作為基礎，長線家庭與傳承安排再談儲蓄保險；有閒置資金、接受匯率觀點的客戶才按需要研究貨幣掛鈎 SIP 配合（Fixed Rate Currency、Dual Currency 或 Double No Touch），並清楚說明銀行信用風險、回報上限與不可提早贖回。不推介個別股票、債券、ETF 或期權期貨合約，不預測市況；衍生工具槓桿與保證金風險必須說明，任何部署以客戶風險承受能力與正式產品文件為準。',src:'https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731',srcN:'新城廣播（恒生指數，12月22日）',src2:'https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796',src2N:'經濟通（滬深300，12月22日）',src3:'https://www.buyorbesold.com/archive/2026-12-22',src3N:'Yahoo Finance 數據（標普500，12月22日）'},
+{h:'環球二級市場產品',st:'flat',s:'港股反彈1.63%，A股、美股回落',trend:'截至2026年12月23日收市（美股為12月22日收市）：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場。優先涵蓋香港、美國、中國：港股恒生指數上升1.63%至22,593，成交約1,826億港元，假期前反彈；美股標普500下跌0.42%至7,318.07，科技股波動較大，資金趨向審慎；中國滬深300下跌0.69%至3,929.45，A股資金流向偏防守。債券方面，美元利率仍處高位，持有到期與價格波動須分開考慮；ETF 與期權、期貨在波動市況下成交與價格波動容易放大，期權、期貨更涉及槓桿與保證金風險。整體屬假期前整固格局，標籤評為中性。',chat:'「假期前港股反彈，美股與A股回落。您公司或個人資金在港股、美股或A股、債券、ETF 方面有否部署？近來是傾向守住流動性，還是等待入市位置？」',rm:'先分清營運資金與可投資閒置資金：短期要用的先以定期存款鎖定利率，作為基礎，長線家庭與傳承安排再談儲蓄保險；有閒置資金、接受匯率觀點的客戶才按需要研究貨幣掛鈎 SIP 配合（Fixed Rate Currency、Dual Currency 或 Double No Touch），並清楚說明銀行信用風險、回報上限與不可提早贖回。不推介個別股票、債券、ETF 或期權期貨合約，不預測市況；衍生工具槓桿與保證金風險必須說明，任何部署以客戶風險承受能力與正式產品文件為準。',src:'https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223161824',srcN:'新城廣播（恒生指數，12月23日）',src2:'https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223151303',src2N:'新城廣播（滬深300，12月23日）',src3:'https://www.buyorbesold.com/archive/2026-12-22',src3N:'Yahoo Finance 數據（標普500，12月22日）'},
 {h:'新能源',st:'flat',s:'光伏價格戰持續，電池價格止跌回升',trend:'截至2026年12月23日：光伏主產業鏈價格仍在下行、成交僵持，行業推動「反內卷」與高功率組件；電池方面，2026年全球電池組均價按年上升5%至每kWh 117美元，儲能需求強勁，中國仍為全球價格最低市場。電動車銷量保持增長但增速放緩。',chat:'「光伏價格戰仍未結束，儲能需求卻強勁，您公司近來是偏向保住毛利，還是爭取訂單？收款期有否拉長？」',rm:'現金流保持保守，以存款為基礎；收款期拉長時，定期存款年期宜短、分段到期，避免資金被鎖定。',src:'https://www.inside.com.tw/article/43071-ev-battery-prices-increase-bnef-report',srcN:'BNEF電池價格調查（12月1日）'},
 {h:'機械設備',st:'up',s:'全球製造業擴張放緩，裝備製造較穩',trend:'截至2026年12月23日：11月全球製造業PMI為52.4，連續16個月高於50但增速放緩；中國裝備製造業PMI為50.3%、專用設備生產與訂單指數高於54%，表現優於整體製造業。美國12月製造業產出轉弱，海外訂單仍需留意。',chat:'「全球製造業仍在擴張，但美國需求近日轉弱，您公司的海外訂單與交貨期近況如何？」',rm:'訂單周期長、金額大且分期收款：以分段定期存款配合收款與付款時間，預留營運資金。',src:'https://xinray.tech/news/chinas-november-pmi-at-49-4-why-equipment-manufacturing-kept-expanding/',srcN:'中國11月PMI分析（11月30日數據）'},
 {h:'日用消費品',st:'flat',s:'旺季備貨後增速放緩，周轉仍快',trend:'截至2026年12月23日：11月五大類非耐用消費品出口按年增長8.6%，較9至10月明顯放緩，反映「黑五」與聖誕旺季提前備貨後補充庫存需求下降；內地11月社會消費品零售按年增長0.5%，需求平穩但未見強勁復甦，量大而毛利較薄的格局未變。',chat:'「聖誕旺季備貨過後，近來補充庫存的訂單是否放緩？您公司周轉與收款還順暢嗎？」',rm:'以結算效率與賬戶利率切入；周轉快的資金以活期加短期定期存款組合，兼顧流動性與利息。',src:'https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcqznp5989204.shtml',srcN:'11月出口數據分析（12月10日）'}
@@ -946,7 +952,7 @@ hans:[
 {h:'衣物／纺织',st:'up',s:'外需有韧性，订单小批量、快翻单',trend:'截至2026年12月23日：11月纺织服装出口同比增长8.9%，外需仍有韧性；惟国际棉价高位震荡，内地纱线库存偏高、织布开机率偏低，买家倾向小批量、快翻单，毛利同时受汇率与运费影响。',chat:'「近来海外订单是否以小批量、快翻单为主？棉价与汇率对毛利的影响大吗？」',rm:'由结算货币与汇率安排切入；收款后预留采购资金，其余闲置资金分段存放定期存款。',src:'http://ctc.webtex.cn/info/2026-12-22@736396.htm',srcN:'第一纺织网（12月22日）'},
 {h:'消费电子',st:'dn',s:'手机、PC出货回落，AI服务器强劲',trend:'截至2026年12月23日：机构预测2026年全球智能手机与PC出货均录得双位数跌幅，存储成本上升推高售价，低端机型受压最明显；相反AI服务器出货大幅增长，带动零部件与组装收入。年尾旺季后，传统消费电子出货预计回落。',chat:'「今年手机与电脑需求偏弱，但AI服务器很旺，您公司的产品组合有否跟随转变？旺季收款情况如何？」',rm:'旺季收款先停泊于定期存款；如客户涉及AI供应链，询问扩产与收款安排，再商讨资金分段。',src:'https://www.xueqiu.com/6920840727/420066484',srcN:'IDC预测整理（12月2日）'},
 {h:'3C 产品',st:'dn',s:'存储涨价推高售价，换机需求放慢',trend:'截至2026年12月23日：3C 即电脑、通讯与消费电子相关硬件及配件；与「消费电子」分工上，本类专看产品周期、换机需求与配件生态，消费电子则看整体出货与 AI 服务器等大盘。第四季传统旺季不旺，存储价格飙升推高整机成本，中低阶手机售价涨幅近两成，消费者延后换机，品牌下修出货目标并转向高阶机型；平均客单价升逾一成，主要来自价格而非销量。配件与高阶机型相对有韧性，但整体换机周期拉长。',chat:'「近来新机售价因存储涨价而上升，客人换机是否明显放慢？您公司是偏向高阶机型，还是靠配件生态补回销量？」',rm:'换机放慢时库存与收款期容易拉长：询问存货周转与应收账期，闲置资金以短期分段定期存款停泊，保留入货弹性；配件周转较快的客户，可谈结算效率与账户利率。',src:'https://news.tvbs.com.tw/life/4067319',srcN:'TVBS 3C 市场报道（12月18日）'},
-{h:'环球二级市场产品',st:'flat',s:'港股微升，美股、A股回落，假期前偏静',trend:'截至2026年12月23日（以12月22日收市为准）：二级市场（又称次级市场，Secondary Market）指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的市场。优先看香港、美国、中国：港股恒生指数微升0.07%至22,230，假期前交投偏静、流动性未见明显扩张；美股标普500下跌0.42%至7,318.07，科技股波动较大，资金趋向审慎；中国沪深300下跌0.78%至3,956.55，A股资金流向偏防守。债券方面，美元利率仍处高位，持有到期与价格波动须分开考虑；ETF 与期权、期货在波动市况下成交与价格摆动容易放大，期权、期货更涉及杠杆与保证金风险。整体属假期前整固格局，标签评为中性。',chat:'「假期前港股微升，美股与A股回落，市况偏静。您公司或个人资金在港股、美股或A股、债券、ETF 方面有否部署？近来是倾向守住流动性，还是等待入市位置？」',rm:'先分清营运资金与可投资闲置资金：短期要用的先以定期存款锁定利率打底，长线家庭与传承安排再谈储蓄保险；有闲置资金、接受汇率观点的客户才按需要研究货币挂钩 SIP 配合（Fixed Rate Currency、Dual Currency 或 Double No Touch），并清楚说明银行信用风险、回报上限与不可提前赎回。不推介个别股票、债券、ETF 或期权期货合约，不预测市况；衍生工具杠杆与保证金风险必须讲明，任何部署以客户风险承受能力与正式产品文件为准。',src:'https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731',srcN:'新城广播（恒生指数，12月22日）',src2:'https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796',src2N:'经济通（沪深300，12月22日）',src3:'https://www.buyorbesold.com/archive/2026-12-22',src3N:'Yahoo Finance 数据（标普500，12月22日）'},
+{h:'环球二级市场产品',st:'flat',s:'港股反弹1.63%，A股、美股回落',trend:'截至2026年12月23日收市（美股为12月22日收市）：二级市场（又称次级市场，Secondary Market）指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的市场。优先看香港、美国、中国：港股恒生指数上升1.63%至22,593，成交约1,826亿港元，假期前反弹；美股标普500下跌0.42%至7,318.07，科技股波动较大，资金趋向审慎；中国沪深300下跌0.69%至3,929.45，A股资金流向偏防守。债券方面，美元利率仍处高位，持有到期与价格波动须分开考虑；ETF 与期权、期货在波动市况下成交与价格摆动容易放大，期权、期货更涉及杠杆与保证金风险。整体属假期前整固格局，标签评为中性。',chat:'「假期前港股反弹，美股与A股回落。您公司或个人资金在港股、美股或A股、债券、ETF 方面有否部署？近来是倾向守住流动性，还是等待入市位置？」',rm:'先分清营运资金与可投资闲置资金：短期要用的先以定期存款锁定利率打底，长线家庭与传承安排再谈储蓄保险；有闲置资金、接受汇率观点的客户才按需要研究货币挂钩 SIP 配合（Fixed Rate Currency、Dual Currency 或 Double No Touch），并清楚说明银行信用风险、回报上限与不可提前赎回。不推介个别股票、债券、ETF 或期权期货合约，不预测市况；衍生工具杠杆与保证金风险必须讲明，任何部署以客户风险承受能力与正式产品文件为准。',src:'https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223161824',srcN:'新城广播（恒生指数，12月23日）',src2:'https://www.metroradio.com.hk/news/details.aspx?NewsId=20261223151303',src2N:'新城广播（沪深300，12月23日）',src3:'https://www.buyorbesold.com/archive/2026-12-22',src3N:'Yahoo Finance 数据（标普500，12月22日）'},
 {h:'新能源',st:'flat',s:'光伏价格战持续，电池价格止跌回升',trend:'截至2026年12月23日：光伏主产业链价格仍在下行、成交僵持，行业推动「反内卷」与高功率组件；电池方面，2026年全球电池组均价同比上升5%至每kWh 117美元，储能需求强劲，中国仍为全球价格最低市场。电动车销量保持增长但增速放缓。',chat:'「光伏价格战仍未结束，储能需求却很旺，您公司近来是偏向守毛利，还是抢订单？收款期有否拉长？」',rm:'现金流保持保守，以存款为基础；收款期拉长时，定期存款期限宜短、分段到期，避免资金被锁定。',src:'https://www.inside.com.tw/article/43071-ev-battery-prices-increase-bnef-report',srcN:'BNEF电池价格调查（12月1日）'},
 {h:'机械设备',st:'up',s:'全球制造业扩张放缓，装备制造较稳',trend:'截至2026年12月23日：11月全球制造业PMI为52.4，连续16个月高于50但增速放缓；中国装备制造业PMI为50.3%、专用设备生产与订单指数高于54%，表现优于整体制造业。美国12月制造业产出转弱，海外订单仍需留意。',chat:'「全球制造业仍在扩张，但美国需求近日转弱，您公司的海外订单与交货期近况如何？」',rm:'订单周期长、金额大且分期收款：以分段定期存款配合收款与付款时间，预留营运资金。',src:'https://xinray.tech/news/chinas-november-pmi-at-49-4-why-equipment-manufacturing-kept-expanding/',srcN:'中国11月PMI分析（11月30日数据）'},
 {h:'日用消费品',st:'flat',s:'旺季备货后增速放缓，周转仍快',trend:'截至2026年12月23日：11月五大类非耐用消费品出口同比增长8.6%，较9至10月明显放缓，反映「黑五」与圣诞旺季提前备货后补库需求下降；内地11月社会消费品零售同比增长0.5%，需求平稳但未见强劲复苏，量大而毛利较薄的格局未变。',chat:'「圣诞旺季备货过后，近来补库订单是否放缓？您公司周转与收款还顺畅吗？」',rm:'以结算效率与账户利率切入；周转快的资金以活期加短期定期存款组合，兼顾流动性与利息。',src:'https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcqznp5989204.shtml',srcN:'11月出口数据分析（12月10日）'}
@@ -967,6 +973,7 @@ function renderGoods(){
 /* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
 var HISTORY={
 hant:[
+{d:'2026年12月23日',t:'利率與市況更新，欄目顯示最後更新時間',p:'市場報價更新至12月23日港股／A股收市（恒生指數22,593點、升1.63%；滬深300收報3,929.45點、跌0.69%），標普500與金價維持12月22日收市；關鍵利率經核實維持不變（1 個月 HIBOR 4.152%）。今日晨會、市場報價與關鍵利率三個欄目新增「最後更新」日期與時間（香港時間），每日自動更新時同步改為該欄目數據的實際更新時間。繁簡同步。'},
 {d:'2026年12月23日',t:'關鍵利率可逐項展開過往紀錄',p:'「關鍵利率」四項（聯邦基金利率、金管局基本利率、1 個月 HIBOR、內地 LPR）預設摺埋，點按每項即可展開過往幾次紀錄：聯邦基金利率列近幾次 FOMC 決定、金管局基本利率列近幾次調整、HIBOR 列近幾日定價、LPR 列近幾個月公佈，均附日期、利率與升跌。繁簡同步，紀錄每逢星期一至五早上隨關鍵利率一併維護。'},
 {d:'2026年12月23日',t:'主打產品次序加入升跌標示與排行理由',p:'今日晨會「今日主打次序」與「近期主打產品」每樣產品加入升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平），代表與上一日排行比較的變化，並加一句為何排這個位置：存款持平第一（美港剛加息、年末 HIBOR 高位，鎖息窗口最緊迫）、儲蓄保險升上第二（年末盤點帶動長線家庭與傳承配置）、SIP 跌至第三（假期前交投偏靜、匯率方向未明，客戶多先觀望）。繁簡同步，標示與理由每逢星期一至五早上按當日市況更新。'},
 {d:'2026年12月23日',t:'加入「關鍵利率」欄目',p:'市場報價之後新增關鍵利率：美國聯邦基金利率目標區間、香港金管局基本利率、1 個月 HIBOR、內地 LPR（1 年期及 5 年期以上），每項標明日期、變動與來源連結，並附存款定價／鎖息時機的 RM 切入。繁簡同步，每逢星期一至五早上隨市場報價一併刷新。'},
@@ -983,6 +990,7 @@ hant:[
 {d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
+{d:'2026年12月23日',t:'利率与市况更新，栏目显示最后更新时间',p:'市场报价更新至12月23日港股／A股收盘（恒生指数22,593点、升1.63%；沪深300收报3,929.45点、跌0.69%），标普500与金价维持12月22日收盘；关键利率经核实维持不变（1 个月 HIBOR 4.152%）。今日晨会、市场报价与关键利率三个栏目新增「最后更新」日期与时间（香港时间），每日自动更新时同步改为该栏目数据的实际更新时间。繁简同步。'},
 {d:'2026年12月23日',t:'关键利率可逐项展开过往记录',p:'「关键利率」四项（联邦基金利率、金管局基本利率、1 个月 HIBOR、内地 LPR）预设折叠，点按每项即可展开过往几次记录：联邦基金利率列近几次 FOMC 决定、金管局基本利率列近几次调整、HIBOR 列近几日定价、LPR 列近几个月公布，均附日期、利率与涨跌。繁简同步，记录每周一至五早上随关键利率一并维护。'},
 {d:'2026年12月23日',t:'主打产品次序加入涨跌标示与排行理由',p:'今日晨会「今日主打次序」与「近期主打产品」每样产品加入涨跌标示（▲ 上升／▼ 下跌／— 持平，固定绿升、红跌、金持平），代表与上一日排行比较的变化，并加一句为何排这个位置：存款持平第一（美港刚加息、年末 HIBOR 高位，锁息窗口最紧迫）、储蓄保险升上第二（年尾盘点带动长线家庭与传承配置）、SIP 跌至第三（假期前交投偏静、汇率方向未明，客户多先观望）。繁简同步，标示与理由每周一至五早上按当日市况更新。'},
 {d:'2026年12月23日',t:'加入「关键利率」栏目',p:'市场报价之后新增关键利率：美国联邦基金利率目标区间、香港金管局基本利率、1 个月 HIBOR、内地 LPR（1 年期及 5 年期以上），每项标明日期、变动与来源链接，并附存款定价／锁息时机的 RM 切入。繁简同步，每周一至五早上随市场报价一并刷新。'},
