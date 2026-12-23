@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>大中華區 Liabilities RM 策略（分享版）</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#14232e;--mut:#5b6d7a;--line:#d7e0e7;--navy:#0d2f45;--teal:#0e7c7b;--gold:#b8862b;--up:#c0392b;--dn:#1e7d46;--chip:#e3edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#0c141b;--card:#15222d;--ink:#e8f0f5;--mut:#9db2c0;--line:#273a48;--navy:#123c58;--teal:#2bb3b1;--gold:#d9a94f;--up:#ff7a6b;--dn:#4cc38a;--chip:#1d303f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 40px}
+header{background:linear-gradient(135deg,var(--navy),#0e5a6d);color:#fff;margin:0 -14px;padding:22px 18px 18px}
+header h1{font-size:21px;margin:0 0 6px;line-height:1.3}
+header p{margin:0;opacity:.88;font-size:13px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+nav a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;min-height:36px;display:inline-flex;align-items:center}
+h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--teal)}
+.sub{color:var(--mut);font-size:13px;margin:-4px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q .n{color:var(--mut);font-size:13px}.q .v{font-size:21px;font-weight:700;margin:2px 0}
+.up{color:var(--up)}.dn{color:var(--dn)}.src{font-size:12px;color:var(--mut);margin-top:8px}
+.src a{color:var(--teal)}
+.rank{display:flex;flex-direction:column;gap:10px}
+.r{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.r:nth-child(2) .no{background:var(--gold)}.r:nth-child(3) .no{background:var(--navy)}
+.r h3{margin:2px 0 4px;font-size:16px}.r p{margin:0;color:var(--mut);font-size:13.5px}
+.r b{color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details p,details li{color:var(--mut);font-size:14px}
+details p b,details li b{color:var(--ink)}
+.script{background:var(--chip);border-radius:10px;padding:12px 14px;color:var(--ink)!important;font-size:15px!important}
+button{min-height:40px;border:0;border-radius:10px;background:var(--teal);color:#fff;padding:8px 16px;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal);min-height:36px;padding:6px 12px;font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 12px;font-size:16px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{margin-top:14px;background:var(--chip);border-radius:12px;padding:14px}
+.out .big{font-size:22px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--teal);font-weight:600}
+.warn{border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--card);font-size:13.5px;color:var(--mut)}
+.warn b{color:var(--ink)}
+footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">分享版 · 內容更新：2026年12月23日</span>
+<h1>大中華區 Liabilities RM 策略</h1>
+<p>俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。</p>
+</header>
+
+<nav>
+<a href="#market">市場報價</a><a href="#push">呢排主打</a><a href="#talk">30 秒話術</a><a href="#segment">客群打法</a><a href="#goods">貿易貨品</a><a href="#calc">計算工具</a><a href="#compliance">合規提醒</a>
+</nav>
+
+<h2 id="market">市場報價</h2>
+<p class="sub">2026年12月22日收市（最新完整交易日）</p>
+<div class="grid">
+<div class="card q"><div class="n">恒生指數</div><div class="v">22,230</div><div class="up">▲ +15（+0.07%）</div></div>
+<div class="card q"><div class="n">中國大盤（滬深300）</div><div class="v">3,956.55</div><div class="dn">▼ −0.78%</div></div>
+<div class="card q"><div class="n">標普500</div><div class="v">7,318.07</div><div class="dn">▼ −31.09（−0.42%）</div></div>
+<div class="card q"><div class="n">金價（美元／安士）</div><div class="v">3,615.50</div><div class="dn">▼ −0.56%</div></div>
+</div>
+<p class="src">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。</p>
+
+<h2 id="push">呢排主打產品</h2>
+<p class="sub">按而家市況排序：存款 → 儲蓄保險 → SIP</p>
+<div class="rank">
+<div class="r"><div class="no">1</div><div><h3>存款（結算戶口＋定存）</h3><p><b>一句：</b>閒錢唔好瞓喺活期，鎖定存先有息收。<b>點解而家：</b>美元息率仍處高位，假期前資金停泊需求大。<b>適合：</b>所有新開戶、貿易結算客。<b>下一步：</b>問清三個月內要用幾多錢，其餘分段定存。</p></div></div>
+<div class="r"><div class="no">2</div><div><h3>儲蓄保險</h3><p><b>一句：</b>公司賺到錢，留一筆俾屋企同傳承，唔受生意波動影響。<b>點解而家：</b>年尾老闆盤點資產，係傾長線安排嘅好時機。<b>適合：</b>現金流穩定、有家庭傳承需要嘅老闆。<b>下一步：</b>先傾年期同流動性，再睇計劃文件。</p></div></div>
+<div class="r"><div class="no">3</div><div><h3>SIP（結構性投資產品）</h3><p><b>一句：</b>接受到市場波動嘅閒錢，可以用結構換取票息機會，但唔保本。<b>點解而家：</b>指數回調後入場位較佳，但波動未完。<b>適合：</b>已有存款打底、明白敲入／自動贖回風險嘅客。<b>下一步：</b>先做情景試算，再睇產品條款。</p></div></div>
+</div>
+<p class="src">LC（信用證）只係少數貿易客嘅需要：有真實貿易單先跟進，唔做主打、唔硬推。本頁唔涉及貸款產品。</p>
+
+<h2 id="talk">30 秒話術（結論行先）</h2>
+<details open><summary>存款</summary>
+<p class="script">「老闆，結論先講：你戶口啲閒錢放活期，息近乎零。留返日常周轉嗰部分，其餘做定存，息率鎖定、到期自動返戶口，唔影響你做生意。我幫你計下分幾段最啱你嘅用錢時間。」</p>
+<button class="ghost" data-copy>複製話術</button></details>
+<details><summary>儲蓄保險</summary>
+<p class="script">「生意嘅錢同屋企嘅錢，最好分開。儲蓄保險係用一筆你短期唔用嘅錢，換長線累積同保障，唔使日日睇市。年期同金額我哋慢慢傾，最緊要唔影響公司現金流。」</p>
+<button class="ghost" data-copy>複製話術</button></details>
+<details><summary>SIP</summary>
+<p class="script">「呢個係結構性產品，唔係存款、唔保本。市況平穩就有票息機會，跌穿敲入價就可能要接貨蝕本金。所以只用你三五年唔用、蝕得起嘅閒錢，我先同你逐個情景計清楚再決定。」</p>
+<button class="ghost" data-copy>複製話術</button></details>
+<details><summary>新客開戶（大陸老闆來港）</summary>
+<p class="script">「開戶之後最重要係三樣：收付款順唔順、匯率點計、閒錢有冇息收。我先幫你搞掂結算同存款安排，生意行順咗，再傾長線嘅嘢，唔使一次過決定晒。」</p>
+<button class="ghost" data-copy>複製話術</button></details>
+
+<h2 id="segment">客群打法</h2>
+<div class="grid grid3">
+<div class="card"><h3 style="margin:0 0 6px">大陸老闆來港開公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px">先解決開戶、結算、匯率同閒錢停泊；講嘢短、結論行先，唔好一次過塞太多產品。信任建立咗，先傾保險同 SIP。</p></div>
+<div class="card"><h3 style="margin:0 0 6px">香港老闆</h3><p style="color:var(--mut);margin:0;font-size:13.5px">熟市場、重效率：直接俾息率同到期安排，定存分段配合出糧、交租、報稅時間表。</p></div>
+<div class="card"><h3 style="margin:0 0 6px">貿易客（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px">以結算存款同匯率為主；有真實貿易需要先提 LC，文件同條款按正式審批為準。</p></div>
+</div>
+
+<h2 id="goods">國際貿易貨品現況</h2>
+<p class="sub">傾生意時嘅切入話題，唔係投資建議</p>
+<div style="overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px 14px">
+<table>
+<tr><th>貨品</th><th>現況</th><th>RM 切入</th></tr>
+<tr><td><b>IC／半導體</b></td><td>出口管制消息令晶片股受壓，訂單同價格波動大 <span class="tag">留意</span></td><td>問庫存同收款期，閒錢唔好綁太長</td></tr>
+<tr><td><b>衣物／紡織</b></td><td>傳統訂單穩定，毛利受匯率同運費影響</td><td>結算貨幣同匯率安排</td></tr>
+<tr><td><b>消費電子</b></td><td>新品周期帶動出貨，年尾旺季後回落</td><td>旺季收款停泊定存</td></tr>
+<tr><td><b>新能源</b></td><td>光伏、電池、電動車鏈競爭激烈，價格戰持續</td><td>現金流保守，存款打底</td></tr>
+<tr><td><b>機械設備</b></td><td>訂單周期長、金額大，收款分期</td><td>分段定存配合收款時間</td></tr>
+<tr><td><b>日用消費品</b></td><td>需求平穩、周轉快，量大毛利薄</td><td>結算效率同戶口息率</td></tr>
+</table>
+</div>
+
+<h2 id="calc">計算工具（純前端試算）</h2>
+<details open><summary>定存試算</summary>
+<div class="frow">
+<div><label>本金</label><input id="dAmt" type="number" inputmode="decimal" value="1000000" min="0"></div>
+<div><label>年利率 %</label><input id="dRate" type="number" inputmode="decimal" value="3.5" step="0.01" min="0"></div>
+<div><label>年期（月）</label><input id="dMon" type="number" inputmode="numeric" value="6" min="1" max="60"></div>
+<div><label>貨幣</label><select id="dCcy"><option>HKD</option><option>USD</option><option>CNY</option></select></div>
+</div>
+<div class="out" id="dOut"></div>
+<p class="src">簡單利息估算，未計手續費、稅項同提早贖回條款；實際息率以銀行正式報價為準。</p>
+</details>
+
+<details><summary>SIP 情景試算</summary>
+<div class="frow">
+<div><label>本金</label><input id="sAmt" type="number" inputmode="decimal" value="500000" min="0"></div>
+<div><label>年期（月）</label><input id="sMon" type="number" inputmode="numeric" value="12" min="1" max="60"></div>
+<div><label>票息 %（年率，假設全期派足）</label><input id="sCoupon" type="number" inputmode="decimal" value="8" step="0.1" min="0"></div>
+<div><label>敲入價（% of 初始價）</label><input id="sBarrier" type="number" inputmode="decimal" value="70" min="1" max="100"></div>
+<div><label>行使價（% of 初始價）</label><input id="sStrike" type="number" inputmode="decimal" value="85" min="1" max="100"></div>
+<div><label>假設到期掛鈎資產跌幅 %</label><input id="sDrop" type="number" inputmode="decimal" value="30" min="0" max="100"></div>
+</div>
+<div class="out" id="sOut"></div>
+<p class="src">簡化情景估算，唔係產品條款：實際派息、自動贖回、敲入觀察、實物交收同發行人信用風險，以正式產品文件為準。SIP 唔保本，最差可損失全部本金。</p>
+</details>
+
+<h2 id="compliance">合規提醒</h2>
+<div class="warn">
+<p style="margin:0 0 8px"><b>講清楚先好賣：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險係長線承諾，提早退保可能蝕本金，非保證回報唔好當保證講；SIP 唔保本、有發行人信用同流動性風險，只適合明白條款、承受得起損失嘅客戶。</p>
+<p style="margin:0">唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。</p>
+</div>
+
+<footer>
+本頁為分享版策略摘要，內容更新日期：2026年12月23日。市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，唔構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
+</footer>
+</div>
+<script>
+var fmt=function(n){return n.toLocaleString('zh-HK',{maximumFractionDigits:0})};
+function dep(){
+ var a=+document.getElementById('dAmt').value||0,r=+document.getElementById('dRate').value||0,m=+document.getElementById('dMon').value||0,c=document.getElementById('dCcy').value;
+ var i=a*r/100*m/12;
+ document.getElementById('dOut').innerHTML='<div>預計利息</div><div class="big">'+c+' '+fmt(i)+'</div><div>到期本利合計：<b>'+c+' '+fmt(a+i)+'</b>（'+m+' 個月，年利率 '+r+'%）</div>';
+}
+function sip(){
+ var a=+document.getElementById('sAmt').value||0,m=+document.getElementById('sMon').value||0,cp=+document.getElementById('sCoupon').value||0,
+ b=+document.getElementById('sBarrier').value||0,k=+document.getElementById('sStrike').value||0,d=+document.getElementById('sDrop').value||0;
+ var coupon=a*cp/100*m/12, final=100-d, knocked=final<b;
+ var principalBack,note;
+ if(!knocked||final>=k){principalBack=a;note=knocked?'曾敲入但到期回到行使價或以上：本金全數返還（簡化假設）。':'未敲入：本金全數返還。';}
+ else{principalBack=a*final/k;note='敲入而且到期低於行使價：按比例接貨／現金結算，本金受損。';}
+ var total=principalBack+coupon, pnl=total-a;
+ document.getElementById('sOut').innerHTML='<table><tr><th>項目</th><th>金額</th></tr>'+
+ '<tr><td>假設票息合計</td><td>'+fmt(coupon)+'</td></tr>'+
+ '<tr><td>到期本金返還</td><td>'+fmt(principalBack)+'</td></tr>'+
+ '<tr><td><b>合計／盈虧</b></td><td><b>'+fmt(total)+'（'+(pnl>=0?'+':'')+fmt(pnl)+'）</b></td></tr></table><p style="margin:8px 0 0;font-size:13px">'+note+'</p>';
+}
+['dAmt','dRate','dMon','dCcy'].forEach(function(id){document.getElementById(id).addEventListener('input',dep)});
+['sAmt','sMon','sCoupon','sBarrier','sStrike','sDrop'].forEach(function(id){document.getElementById(id).addEventListener('input',sip)});
+dep();sip();
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  var t=btn.parentElement.querySelector('.script').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){btn.textContent='已複製 ✓';setTimeout(function(){btn.textContent='複製話術'},1500)});}
+ });
+});
+</script>
+</body>
+</html>
