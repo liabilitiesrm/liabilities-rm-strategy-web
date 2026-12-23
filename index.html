@@ -92,6 +92,11 @@ th{color:var(--mut);font-weight:600}
 .headrow{display:flex;gap:14px;align-items:center}
 .brandlogo{flex:0 0 56px;width:56px;height:56px}
 .brandlogo svg{width:56px;height:56px;display:block;border-radius:14px}
+.briefhead button{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;text-align:left;padding:0;cursor:pointer}
+.briefhead button:hover{background:transparent;color:var(--gold)}
+.briefchev{flex:0 0 auto;color:var(--gold);font-size:20px;line-height:1;transition:transform .2s}
+.briefhead button[aria-expanded="false"] .briefchev{transform:rotate(-90deg)}
+@media(prefers-reduced-motion:reduce){.briefchev{transition:none}}
 .brief{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .brief .headline{font-size:19px;font-weight:700;line-height:1.4;margin:8px 0 6px}
 .brief .detail{color:var(--mut);font-size:13.5px;margin:0}
@@ -177,6 +182,16 @@ html.locked body{overflow:hidden}
 .lockforgot{display:block;margin:12px auto 0;background:transparent;border:0;color:var(--gold);font-size:13.5px;font-weight:600;min-height:44px;padding:8px 14px}
 .lockforgot:hover{background:var(--chip);color:var(--gold)}
 .lockerr{margin:12px 0 0;color:var(--red);font-size:13.5px;font-weight:600}
+.biounlock{width:100%;margin-top:18px;min-height:52px;font-size:16px;font-weight:700;background:var(--goldbright);color:#111;border-color:var(--goldbright);display:flex;align-items:center;justify-content:center;gap:10px}
+.biounlock:hover{background:#111;color:#e6c877}
+.biounlock:disabled{opacity:.55;cursor:wait}
+.biodivider{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:var(--mut);font-size:12.5px}
+.biodivider::before,.biodivider::after{content:"";flex:1;height:1px;background:var(--line)}
+.bioprompt{background:var(--card);border:1px solid var(--goldbright);border-radius:16px;padding:16px;margin:14px 0 4px}
+.bioprompt h3{margin:0 0 6px;font-size:16px}
+.bioprompt p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.65}
+.biomsg{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--green)}
+.biomsg.err{color:var(--red)}
 .locknote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.65}
 .resetpanel{margin-top:14px;border:1px solid var(--red);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--red) 6%,transparent)}
 .resetpanel h3{margin:0 0 6px;font-size:15px;color:var(--red)}
@@ -257,6 +272,8 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 <p class="locktitle" id="lockTitle" data-l2="lockTitle"></p>
 <p class="locksub" id="lockSub"></p>
+<button type="button" class="biounlock" id="bioUnlockBtn" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9 10h.01M15 10h.01M12 10v3h-1"/><path d="M9.5 16.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/></svg><span data-l2="bioUnlockBtn"></span></button>
+<p class="biodivider" id="bioDivider" hidden><span data-l2="bioOrPw"></span></p>
 <form id="lockForm" autocomplete="off">
 <label for="pwInput" data-l2="pwLabel"></label>
 <input id="pwInput" type="password" autocomplete="current-password">
@@ -304,7 +321,18 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
-<h2 id="brief" data-i18n="briefH">今日晨會</h2>
+<div class="bioprompt" id="bioPrompt" hidden>
+<h3 data-l2="bioEnableTitle"></h3>
+<p data-l2="bioEnableDesc"></p>
+<p class="biomsg" id="bioPromptMsg" role="status" aria-live="polite" hidden></p>
+<div class="ftpbtns">
+<button type="button" id="bioPromptEnableBtn" data-l2="bioEnableBtn"></button>
+<button type="button" class="ghost" id="bioPromptLaterBtn" data-l2="bioLater"></button>
+</div>
+</div>
+
+<h2 id="brief" class="briefhead"><button type="button" id="briefToggle" aria-expanded="false" aria-controls="briefBody"><span data-i18n="briefH">今日晨會</span><span class="briefchev" aria-hidden="true">▾</span></button></h2>
+<div id="briefBody" hidden>
 <p class="sub" data-i18n="briefSub">2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準</p>
 <div class="brief">
 <span class="tag" data-i18n="briefTag">今日 headline</span>
@@ -327,6 +355,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div>
 <p class="script" data-i18n="briefScript">「早上好，年末將至，您與家人都好嗎？公司假期前的人手與收款安排是否順利？市況方面，假期前交投偏靜，恒生指數微升，美股與金價回落，無須為短期波動牽掛。若您賬戶內的閒置資金在未來三個月無須動用，可考慮今日把部分資金存放定期存款，鎖定利率；假期前辦理妥當，您便可安心陪伴家人過節，無須待明年再檢視。我會按您實際用錢時間協助計算分段安排，是否辦理，完全由您決定。」</p>
 <button class="ghost" data-copy data-i18n="copyBrief">複製開場白</button>
+</div>
 </div>
 </div>
 
@@ -509,6 +538,15 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 <div class="ftpimportpanel" id="ftpImportPanel" hidden></div>
 <p class="ftpbackupstatus" id="ftpBackupStatus" role="status" aria-live="polite" hidden></p>
+</div>
+<div class="ftpbox" id="bioSettingsBox" hidden>
+<p class="ftpformtitle" data-l2="bioSettingsTitle"></p>
+<p class="ftpbackupdesc" id="bioSettingsDesc"></p>
+<p class="biomsg" id="bioSettingsMsg" role="status" aria-live="polite" hidden></p>
+<div class="ftpbtns">
+<button type="button" id="bioEnableBtn" data-l2="bioEnableBtn"></button>
+<button type="button" class="ghost" id="bioDisableBtn" data-l2="bioDisableBtn"></button>
+</div>
 </div>
 <p class="src" data-l2="ftpNote"></p>
 <div class="ftpbtns">
@@ -745,6 +783,7 @@ function renderGoods(){
 /* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
 var HISTORY={
 hant:[
+{d:'2026年12月23日',t:'Face ID／生物認證解鎖',p:'支援的裝置可啟用 Face ID／指紋等生物認證解鎖本頁，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定該部裝置，登記資料只存於本機、不會上傳，換機後須重新啟用。'},
 {d:'2026年12月23日',t:'FTP 記錄匯出／匯入備份',p:'FTP／Revenue 本機版加入「匯出備份」與「匯入備份」：備份只包含 FTP 記錄、不包含密碼，檔案只下載至用戶裝置、不會上傳；匯入時可選擇覆蓋或合併現有記錄。換機或重設密碼前，請先備份。'},
 {d:'2026年12月23日',t:'每部機自訂密碼與 FTP／Revenue 本機版',p:'首次開啟可為該部裝置設定專屬密碼，之後每次開啟或重新整理均須輸入；新增 FTP／Revenue 本機版，記錄只存於該部裝置，不會上傳。'},
 {d:'2026年12月23日',t:'指數升跌顏色切換與貨品狀態標籤',p:'市場報價可切換紅升綠跌／綠升紅跌並記住選擇；貿易貨品名稱旁加入有利／受挫／中性標籤，隨每日走勢更新。'},
@@ -756,6 +795,7 @@ hant:[
 {d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
+{d:'2026年12月23日',t:'Face ID／生物认证解锁',p:'支持的设备可启用 Face ID／指纹等生物认证解锁本页，无须每次输入密码；本机密码保留作后备。生物认证只绑定该台设备，登记资料只存于本机、不会上传，换机后须重新启用。'},
 {d:'2026年12月23日',t:'FTP 记录导出／导入备份',p:'FTP／Revenue 本机版加入「导出备份」与「导入备份」：备份只包含 FTP 记录、不包含密码，文件只下载至用户设备、不会上传；导入时可选择覆盖或合并现有记录。换机或重设密码前，请先备份。'},
 {d:'2026年12月23日',t:'每台设备自定义密码与 FTP／Revenue 本机版',p:'首次打开可为该台设备设定专属密码，之后每次打开或刷新均须输入；新增 FTP／Revenue 本机版，记录只存于该台设备，不会上传。'},
 {d:'2026年12月23日',t:'指数涨跌颜色切换与货品状态标签',p:'市场报价可切换红涨绿跌／绿涨红跌并记住选择；贸易货品名称旁加入有利／受挫／中性标签，随每日走势更新。'},
@@ -877,10 +917,19 @@ var L2={
 hant:{
 lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：請為這部裝置設定專屬密碼。',lockUnlockSub:'請輸入這部裝置的密碼以繼續。',
 pwLabel:'密碼',pw2Label:'再次輸入密碼確認',setupBtn:'設定密碼並進入',unlockBtn:'解鎖進入',forgotBtn:'忘記密碼／重設',
-resetTitle:'重設本機密碼？',resetWarn:'重設會清除這部裝置儲存的密碼及全部 FTP 本機記錄，之後須重新設定密碼。此操作無法復原。如仍記得密碼，請先取消並解鎖，在 FTP／Revenue 匯出備份後再重設。',
+resetTitle:'重設本機密碼？',resetWarn:'重設會清除這部裝置儲存的密碼、生物認證登記及全部 FTP 本機記錄，之後須重新設定密碼。此操作無法復原。如仍記得密碼，請先取消並解鎖，在 FTP／Revenue 匯出備份後再重設。',
 resetConfirm:'確認清除並重設',resetCancel:'取消',pwTooShort:'密碼最少 4 個字元。',pwMismatch:'兩次輸入的密碼不一致，請再試一次。',
-pwWrong:'密碼不正確，請再試一次。',resetDone:'已清除本機密碼與 FTP 記錄，請設定新密碼。',lockNow:'鎖定',
-lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除本機 FTP 記錄。',
+pwWrong:'密碼不正確，請再試一次。',resetDone:'已清除本機密碼、生物認證登記與 FTP 記錄，請設定新密碼。',lockNow:'鎖定',
+lockUnlockBioSub:'請使用 Face ID／生物認證，或輸入這部裝置的密碼以繼續。',bioUnlockBtn:'用 Face ID／生物認證解鎖',bioOrPw:'或輸入密碼',
+bioFailed:'生物認證未完成或已取消，請再試一次，或輸入密碼解鎖。',
+bioSettingsTitle:'解鎖設定',bioEnableTitle:'啟用 Face ID／生物認證解鎖',
+bioEnableDesc:'啟用後，開啟本頁可使用這部裝置的 Face ID、指紋或裝置密碼解鎖，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定這部裝置，換機或清除瀏覽器資料後須重新啟用；登記資料只存於本機，不會上傳雲端，亦不會分享予創作者。',
+bioEnabledDesc:'這部裝置已啟用 Face ID／生物認證解鎖；本機密碼保留作後備。生物認證只綁定這部裝置，換機後須重新啟用，登記資料不會上傳。',
+bioEnableBtn:'啟用生物認證',bioDisableBtn:'停用生物認證',bioLater:'稍後',
+bioEnrollDone:'已啟用生物認證，下次開啟本頁即可使用 Face ID／生物認證解鎖。',
+bioEnrollFailed:'未能啟用生物認證。請確認這部裝置已設定 Face ID／指紋並再試一次；密碼解鎖不受影響。',
+bioDisabledDone:'已停用這部裝置的生物認證解鎖，之後請輸入密碼；可隨時重新啟用。',
+lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除生物認證登記與本機 FTP 記錄。生物認證（如已啟用）只綁定這部裝置，登記資料只存於本機、不會上傳。',
 ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵的 FTP 與客戶利率，即時計算港幣 Revenue。記錄只存於這部裝置，不會上傳；FTP 不應向客戶展示。',
 ftpDate:'記錄日期',ftpToday:'今日',ftpHistory:'歷史日期',ftpPickDate:'選擇日期…',
 ftpCopyPrev:'複製 {date} 記錄',ftpCopyConfirm:'確認複製 {date}？',ftpCopyConfirmExisting:'此日已有 {n} 行，仍要加入？',ftpCopiedDay:'已由 {from} 複製 {n} 行至 {to}，修改有變動的數字即可。',
@@ -900,7 +949,7 @@ ftpAdd:'加入此日',ftpSaveEdit:'儲存修改',ftpCancelEdit:'取消編輯',
 ftpEmpty:'{date} 尚無記錄。請按公司電郵輸入 FTP 與客戶利率',ftpEmptyCopy:'，或複製 {date} 的記錄再修改',ftpEmptyEnd:'。',
 ftpEdit:'編輯',ftpCopyRow:'複製一行',ftpDelete:'刪除',ftpConfirmDelete:'確認刪除？',
 ftpNote:'FTP 與 Revenue 為內部估算，不應向客戶展示；實際以公司電郵、FTP 規則、結餘計算方法（平均／每日結餘等）及財務確認為準。活期 Revenue 按所選估算日數計算，不代表實際入賬。',
-ftpClearAll:'清除全部本機數據（密碼＋FTP 記錄）',ftpClearConfirm:'確認清除？清除後須重新設定密碼',
+ftpClearAll:'清除全部本機數據（密碼＋生物認證登記＋FTP 記錄）',ftpClearConfirm:'確認清除？清除後須重新設定密碼',
 ftpBackupTitle:'備份 FTP 記錄',
 ftpBackupDesc:'「匯出備份」會下載一個 JSON 檔案至這部裝置，只包含 FTP 記錄，不包含密碼，檔案不會上傳至任何地方。換機、清除瀏覽器資料或重設密碼前，請先匯出備份；之後可在新裝置以「匯入備份」還原。備份檔案載有內部 FTP 數字，請妥善保管，不要向客戶展示。',
 ftpExport:'匯出備份',ftpImport:'匯入備份',
@@ -924,10 +973,19 @@ casaWord:'活期',tdWord:'定期',amountWord:'金額',clientWord:'客戶',market
 hans:{
 lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：请为这台设备设定专属密码。',lockUnlockSub:'请输入这台设备的密码以继续。',
 pwLabel:'密码',pw2Label:'再次输入密码确认',setupBtn:'设定密码并进入',unlockBtn:'解锁进入',forgotBtn:'忘记密码／重设',
-resetTitle:'重设本机密码？',resetWarn:'重设会清除这台设备储存的密码及全部 FTP 本机记录，之后须重新设定密码。此操作无法复原。如仍记得密码，请先取消并解锁，在 FTP／Revenue 导出备份后再重设。',
+resetTitle:'重设本机密码？',resetWarn:'重设会清除这台设备储存的密码、生物认证登记及全部 FTP 本机记录，之后须重新设定密码。此操作无法复原。如仍记得密码，请先取消并解锁，在 FTP／Revenue 导出备份后再重设。',
 resetConfirm:'确认清除并重设',resetCancel:'取消',pwTooShort:'密码最少 4 个字元。',pwMismatch:'两次输入的密码不一致，请再试一次。',
-pwWrong:'密码不正确，请再试一次。',resetDone:'已清除本机密码与 FTP 记录，请设定新密码。',lockNow:'锁定',
-lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除本机 FTP 记录。',
+pwWrong:'密码不正确，请再试一次。',resetDone:'已清除本机密码、生物认证登记与 FTP 记录，请设定新密码。',lockNow:'锁定',
+lockUnlockBioSub:'请使用 Face ID／生物认证，或输入这台设备的密码以继续。',bioUnlockBtn:'用 Face ID／生物认证解锁',bioOrPw:'或输入密码',
+bioFailed:'生物认证未完成或已取消，请再试一次，或输入密码解锁。',
+bioSettingsTitle:'解锁设定',bioEnableTitle:'启用 Face ID／生物认证解锁',
+bioEnableDesc:'启用后，打开本页可使用这台设备的 Face ID、指纹或设备密码解锁，无须每次输入密码；本机密码保留作后备。生物认证只绑定这台设备，换机或清除浏览器资料后须重新启用；登记资料只存于本机，不会上传云端，也不会分享予创作者。',
+bioEnabledDesc:'这台设备已启用 Face ID／生物认证解锁；本机密码保留作后备。生物认证只绑定这台设备，换机后须重新启用，登记资料不会上传。',
+bioEnableBtn:'启用生物认证',bioDisableBtn:'停用生物认证',bioLater:'稍后',
+bioEnrollDone:'已启用生物认证，下次打开本页即可使用 Face ID／生物认证解锁。',
+bioEnrollFailed:'未能启用生物认证。请确认这台设备已设定 Face ID／指纹并再试一次；密码解锁不受影响。',
+bioDisabledDone:'已停用这台设备的生物认证解锁，之后请输入密码；可随时重新启用。',
+lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除生物认证登记与本机 FTP 记录。生物认证（如已启用）只绑定这台设备，登记资料只存于本机、不会上传。',
 ftpH:'FTP／Revenue（本机版）',ftpSub:'输入公司电邮的 FTP 与客户利率，即时计算港币 Revenue。记录只存于这台设备，不会上传；FTP 不应向客户展示。',
 ftpDate:'记录日期',ftpToday:'今日',ftpHistory:'历史日期',ftpPickDate:'选择日期…',
 ftpCopyPrev:'复制 {date} 记录',ftpCopyConfirm:'确认复制 {date}？',ftpCopyConfirmExisting:'此日已有 {n} 行，仍要加入？',ftpCopiedDay:'已由 {from} 复制 {n} 行至 {to}，修改有变动的数字即可。',
@@ -947,7 +1005,7 @@ ftpAdd:'加入此日',ftpSaveEdit:'储存修改',ftpCancelEdit:'取消编辑',
 ftpEmpty:'{date} 尚无记录。请按公司电邮输入 FTP 与客户利率',ftpEmptyCopy:'，或复制 {date} 的记录再修改',ftpEmptyEnd:'。',
 ftpEdit:'编辑',ftpCopyRow:'复制一行',ftpDelete:'删除',ftpConfirmDelete:'确认删除？',
 ftpNote:'FTP 与 Revenue 为内部估算，不应向客户展示；实际以公司电邮、FTP 规则、结余计算方法（平均／每日结余等）及财务确认为准。活期 Revenue 按所选估算天数计算，不代表实际入账。',
-ftpClearAll:'清除全部本机数据（密码＋FTP 记录）',ftpClearConfirm:'确认清除？清除后须重新设定密码',
+ftpClearAll:'清除全部本机数据（密码＋生物认证登记＋FTP 记录）',ftpClearConfirm:'确认清除？清除后须重新设定密码',
 ftpBackupTitle:'备份 FTP 记录',
 ftpBackupDesc:'「导出备份」会下载一个 JSON 文件至这台设备，只包含 FTP 记录，不包含密码，文件不会上传至任何地方。换机、清除浏览器资料或重设密码前，请先导出备份；之后可在新设备以「导入备份」还原。备份文件载有内部 FTP 数字，请妥善保管，不要向客户展示。',
 ftpExport:'导出备份',ftpImport:'导入备份',
@@ -975,10 +1033,91 @@ function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return f
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 
 /* ---- 密碼門 ---- */
-var PW_KEY='rm-pw-hash',FTP_KEY='rm-ftp-entries';
+var PW_KEY='rm-pw-hash',FTP_KEY='rm-ftp-entries',BIO_KEY='rm-bio-cred',BIO_DISMISS_KEY='rm-bio-dismissed';
 var memPw=null;
 function getPwRecord(){var raw=lsGet(PW_KEY);if(raw){try{var o=JSON.parse(raw);if(o&&o.salt&&o.hash)return o;}catch(e){}}return memPw;}
 var lockMode=getPwRecord()?'unlock':'setup';
+/* ---- Face ID／生物認證（WebAuthn，只綁這部裝置，登記只存本機） ---- */
+var bioSupported=false,bioBusy=false,bioMsgKey='',bioMsgErr=false;
+function getBioRecord(){var raw=lsGet(BIO_KEY);if(!raw)return null;try{var o=JSON.parse(raw);if(o&&o.id)return o;}catch(e){}return null;}
+function randBytes(n){var a=new Uint8Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<n;i++)a[i]=Math.floor(Math.random()*256);return a;}
+function bufToB64url(buf){var bytes=new Uint8Array(buf),bin='';for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64urlToBuf(str){var b64=String(str).replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';var bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes.buffer;}
+function setBioMsg(key,err){bioMsgKey=key||'';bioMsgErr=!!err;}
+function renderBio(){
+ var enrolled=!!getBioRecord();
+ var locked=document.documentElement.classList.contains('locked');
+ var showUnlock=bioSupported&&enrolled&&lockMode==='unlock';
+ document.getElementById('bioUnlockBtn').hidden=!showUnlock;
+ document.getElementById('bioDivider').hidden=!showUnlock;
+ document.getElementById('bioUnlockBtn').disabled=bioBusy;
+ var dismissed=lsGet(BIO_DISMISS_KEY)==='1';
+ document.getElementById('bioPrompt').hidden=!(bioSupported&&!enrolled&&!dismissed&&!locked&&!!getPwRecord());
+ document.getElementById('bioSettingsBox').hidden=!bioSupported;
+ document.getElementById('bioSettingsDesc').textContent=enrolled?L('bioEnabledDesc'):L('bioEnableDesc');
+ document.getElementById('bioEnableBtn').hidden=enrolled;
+ document.getElementById('bioDisableBtn').hidden=!enrolled;
+ ['bioPromptEnableBtn','bioEnableBtn','bioDisableBtn'].forEach(function(id){document.getElementById(id).disabled=bioBusy;});
+ ['bioPromptMsg','bioSettingsMsg'].forEach(function(id){
+  var el=document.getElementById(id);
+  el.hidden=!bioMsgKey;
+  el.textContent=bioMsgKey?L(bioMsgKey):'';
+  el.className='biomsg'+(bioMsgErr?' err':'');
+ });
+}
+function checkBioSupport(){
+ if(window.isSecureContext===false||!window.PublicKeyCredential||!navigator.credentials||!navigator.credentials.create||!navigator.credentials.get||typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable!=='function')return;
+ try{
+  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(ok){
+   bioSupported=!!ok;if(bioSupported)renderLock();
+  }).catch(function(){});
+ }catch(e){}
+}
+function enrollBio(){
+ if(!bioSupported||bioBusy)return;
+ bioBusy=true;setBioMsg('');renderBio();
+ var opts={publicKey:{
+  challenge:randBytes(32),
+  rp:{name:'Liabilities RM'},
+  user:{id:randBytes(16),name:'liabilities-rm',displayName:'Liabilities RM'},
+  pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged',requireResidentKey:false},
+  attestation:'none',timeout:60000
+ }};
+ navigator.credentials.create(opts).then(function(cred){
+  bioBusy=false;
+  if(cred&&cred.rawId&&lsSet(BIO_KEY,JSON.stringify({v:1,id:bufToB64url(cred.rawId),createdAt:new Date().toISOString()}))){
+   setBioMsg('bioEnrollDone',false);
+  }else{
+   lsDel(BIO_KEY);setBioMsg('bioEnrollFailed',true);
+  }
+  renderBio();
+ },function(){
+  bioBusy=false;setBioMsg('bioEnrollFailed',true);renderBio();
+ });
+}
+function unlockWithBio(){
+ var rec=getBioRecord();
+ if(!bioSupported||!rec||bioBusy)return;
+ var credId;
+ try{credId=b64urlToBuf(rec.id);}catch(e){lockError(L('bioFailed'));return;}
+ bioBusy=true;lockError('');renderBio();
+ navigator.credentials.get({publicKey:{
+  challenge:randBytes(32),
+  allowCredentials:[{id:credId,type:'public-key',transports:['internal']}],
+  userVerification:'required',timeout:60000
+ }}).then(function(assertion){
+  bioBusy=false;
+  if(assertion&&assertion.rawId&&bufToB64url(assertion.rawId)===rec.id){closeLock();}
+  else{renderBio();lockError(L('bioFailed'));}
+ },function(){
+  bioBusy=false;renderBio();lockError(L('bioFailed'));
+ });
+}
+function disableBio(){
+ lsDel(BIO_KEY);lsSet(BIO_DISMISS_KEY,'1');setBioMsg('bioDisabledDone',false);renderBio();
+}
+
 function randSalt(){var a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
 function hashPw(salt,pw){
  var text=salt+':'+pw;
@@ -1000,12 +1139,13 @@ function renderLock(){
   var v=L2[lang][el.getAttribute('data-l2')];if(v!=null)el.innerHTML=v;
  });
  var setup=lockMode==='setup';
- document.getElementById('lockSub').textContent=setup?L('lockSetupSub'):L('lockUnlockSub');
+ document.getElementById('lockSub').textContent=setup?L('lockSetupSub'):((bioSupported&&getBioRecord())?L('lockUnlockBioSub'):L('lockUnlockSub'));
  document.getElementById('pw2Wrap').hidden=!setup;
  document.getElementById('lockSubmit').textContent=setup?L('setupBtn'):L('unlockBtn');
  document.getElementById('forgotBtn').hidden=setup;
  document.getElementById('pwInput').setAttribute('autocomplete',setup?'new-password':'current-password');
  var lb=document.getElementById('lockNowBtn');lb.setAttribute('aria-label',L('lockNow'));lb.title=L('lockNow');
+ renderBio();
 }
 function openLock(mode){
  lockMode=mode||(getPwRecord()?'unlock':'setup');
@@ -1021,10 +1161,10 @@ function closeLock(){
  document.documentElement.classList.remove('locked');
  document.getElementById('lockOverlay').hidden=true;
  document.getElementById('pwInput').value='';document.getElementById('pw2Input').value='';
- lockError('');
+ lockError('');renderBio();
 }
 function clearLocalData(){
- lsDel(PW_KEY);lsDel(FTP_KEY);memPw=null;
+ lsDel(PW_KEY);lsDel(FTP_KEY);lsDel(BIO_KEY);lsDel(BIO_DISMISS_KEY);memPw=null;setBioMsg('');
  ftpEntries=[];ftpEditingId=null;ftpConfirmDeleteId=null;ftpConfirmCopy=false;ftpConfirmClear=false;
  ftpPendingImport=null;ftpBackupMsgKey='';ftpBackupMsgVars=null;ftpBackupMsgErr=false;
  var bf=document.getElementById('ftpImportFile');if(bf)bf.value='';
@@ -1060,6 +1200,21 @@ document.getElementById('resetConfirmBtn').addEventListener('click',function(){
  clearLocalData();renderFtpAll();openLock('setup');lockError(L('resetDone'));
 });
 document.getElementById('lockNowBtn').addEventListener('click',function(){openLock('unlock');});
+document.getElementById('bioUnlockBtn').addEventListener('click',unlockWithBio);
+document.getElementById('bioPromptEnableBtn').addEventListener('click',enrollBio);
+document.getElementById('bioEnableBtn').addEventListener('click',enrollBio);
+document.getElementById('bioDisableBtn').addEventListener('click',disableBio);
+document.getElementById('bioPromptLaterBtn').addEventListener('click',function(){lsSet(BIO_DISMISS_KEY,'1');setBioMsg('');renderBio();});
+/* ---- 今日晨會摺疊（預設收起，記住選擇） ---- */
+function setBriefOpen(open,save){
+ document.getElementById('briefBody').hidden=!open;
+ document.getElementById('briefToggle').setAttribute('aria-expanded',open?'true':'false');
+ if(save)lsSet('rm-brief-open',open?'1':'0');
+}
+setBriefOpen(lsGet('rm-brief-open')==='1',false);
+document.getElementById('briefToggle').addEventListener('click',function(){
+ setBriefOpen(document.getElementById('briefBody').hidden,true);
+});
 
 /* ---- FTP／Revenue 本機版（公式與私人空間一致） ---- */
 var DBS_CASA_RATE='0.001',DBS_CASA_SOURCE='DBS 香港中小企 Standard Savings Interest Rates',DBS_CASA_EFFECTIVE='2026-01-01';
@@ -1457,6 +1612,7 @@ syncFtpForm();
 
 applyUpdown(updown);
 applyLang(lang);
+checkBioSupport();
 openLock(lockMode);
 document.querySelectorAll('[data-copy]').forEach(function(btn){
  btn.addEventListener('click',function(){
