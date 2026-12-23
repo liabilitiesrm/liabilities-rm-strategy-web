@@ -202,6 +202,10 @@ html.locked body{overflow:hidden}
 .biomsg{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--green)}
 .biomsg.err{color:var(--red)}
 .locknote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.65}
+.internalnotice{display:flex;align-items:center;gap:9px;color:var(--red);font-weight:700;line-height:1.5}
+.internalnotice::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.locknotice{margin:14px 0 0;padding:11px 13px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--red) 7%,transparent);font-size:15px}
+.footnotice{margin-top:12px;font-size:13.5px}
 .resetpanel{margin-top:14px;border:1px solid var(--red);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--red) 6%,transparent)}
 .resetpanel h3{margin:0 0 6px;font-size:15px;color:var(--red)}
 .resetpanel p{margin:0;color:var(--mut);font-size:13.5px}
@@ -312,6 +316,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 <p class="locktitle" id="lockTitle" data-l2="lockTitle"></p>
 <p class="locksub" id="lockSub"></p>
+<p class="internalnotice locknotice" data-l2="internalOnly">本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。</p>
 <button type="button" class="biounlock" id="bioUnlockBtn" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9 10h.01M15 10h.01M12 10v3h-1"/><path d="M9.5 16.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/></svg><span data-l2="bioUnlockBtn"></span></button>
 <p class="biodivider" id="bioDivider" hidden><span data-l2="bioOrPw"></span></p>
 <form id="lockForm" autocomplete="off">
@@ -601,6 +606,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 
 <footer>
 <p data-i18n="footer">本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術與貿易貨品走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
+<p class="internalnotice footnotice" data-l2="internalOnly">本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。</p>
 <button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
@@ -1002,6 +1008,7 @@ a2hsTitle:'加入主畫面，一按即開',a2hsIntro:'請在 Safari 開啟本頁
 a2hsStep1:'按 Safari 底部的「分享」按鈕（iPad 在右上角）',a2hsStep2:'在選單中向下滑，選擇「加入主畫面」',a2hsStep3:'按右上角「加入」完成',
 a2hsDone:'完成後，主畫面會出現左邊這個 Liabilities RM 的 logo 圖示，按它即可開啟本頁。',
 a2hsNever:'以後不用提示',a2hsNeverNote:'勾選後，這部裝置不會再顯示此提示（已加入主畫面的用戶請勾選）。',a2hsOk:'知道了',a2hsClose:'關閉',
+internalOnly:'本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。',
 lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除生物認證登記與本機 FTP 記錄。生物認證（如已啟用）只綁定這部裝置，登記資料只存於本機、不會上傳。',
 ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵的 FTP 與客戶利率，即時計算港幣 Revenue。記錄只存於這部裝置，不會上傳；FTP 不應向客戶展示。',
 ftpDate:'記錄日期',ftpToday:'今日',ftpHistory:'歷史日期',ftpPickDate:'選擇日期…',
@@ -1064,6 +1071,7 @@ a2hsTitle:'加入主画面，一按即开',a2hsIntro:'请在 Safari 打开本页
 a2hsStep1:'按 Safari 底部的「分享」按钮（iPad 在右上角）',a2hsStep2:'在菜单中向下滑，选择「加入主画面」',a2hsStep3:'按右上角「加入」完成',
 a2hsDone:'完成后，主画面会出现左边这个 Liabilities RM 的 logo 图示，按它即可打开本页。',
 a2hsNever:'以后不用提示',a2hsNeverNote:'勾选后，这台设备不会再显示此提示（已加入主画面的用户请勾选）。',a2hsOk:'知道了',a2hsClose:'关闭',
+internalOnly:'本页仅供内部人员使用，内容严禁向客户披露或外传。',
 lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除生物认证登记与本机 FTP 记录。生物认证（如已启用）只绑定这台设备，登记资料只存于本机、不会上传。',
 ftpH:'FTP／Revenue（本机版）',ftpSub:'输入公司电邮的 FTP 与客户利率，即时计算港币 Revenue。记录只存于这台设备，不会上传；FTP 不应向客户展示。',
 ftpDate:'记录日期',ftpToday:'今日',ftpHistory:'历史日期',ftpPickDate:'选择日期…',
