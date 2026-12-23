@@ -191,6 +191,29 @@ footer p{margin:0}
 .badgebtn.footbadge:hover{background:var(--chip);border-color:var(--goldbright);color:var(--ink)}
 .card,.r,details,.brief,.ice{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 
+
+/* 主要貨幣走勢圖 */
+.fxcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fxreadout{min-height:48px;display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;align-content:center;font-size:12.5px;color:var(--mut);padding:0 2px 8px;font-variant-numeric:tabular-nums}
+.fxreadout .fxdate{font-weight:700;color:var(--ink);font-size:13.5px}
+.fxreadout .fxri{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.fxreadout .fxrd{width:14px;height:4px;border-radius:2px;display:inline-block}
+.fxreadout b{color:var(--ink)}
+.fxchart{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
+.fxchart text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.fxchart .fxgrid{stroke:var(--line);stroke-width:1}
+.fxchart .fxbase{stroke:var(--goldbright);stroke-width:1;stroke-dasharray:5 4;opacity:.75}
+.fxchart .fxguide{stroke:var(--gold);stroke-width:1;opacity:.65}
+.fxlegend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:640px){.fxlegend{grid-template-columns:repeat(4,1fr)}}
+.fxchip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 9px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-height:54px;color:var(--ink);font:inherit}
+.fxchip:hover{border-color:var(--goldbright);background:var(--bg);color:var(--ink)}
+.fxchip[aria-pressed="true"]{border-color:var(--goldbright);box-shadow:inset 0 0 0 1px var(--goldbright);background:var(--chip)}
+.fxdot{flex:0 0 auto;width:20px;height:4px;border-radius:2px;margin-top:8px}
+.fxchip .fxname{font-weight:700;font-size:14px;line-height:1.35}
+.fxchip .fxpair{flex:0 0 100%;padding-left:29px;color:var(--mut);font-size:11.5px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fxchip .fxchg{margin-left:auto;text-align:right;font-weight:700;font-size:14px;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fxchip .fxchg small{display:block;color:var(--mut);font-weight:400;font-size:11px}
 /* 本機密碼門 */
 html.locked .wrap,html.locked .totop{display:none}
 [hidden]{display:none!important}
@@ -387,7 +410,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </header>
 
 <nav>
-<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
+<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#fx" data-i18n="navFx">貨幣走勢</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
 <div class="bioprompt" id="bioPrompt" hidden>
@@ -459,6 +482,20 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 <div class="marketbox" style="margin-top:12px"><span class="tag" data-i18n="krRmTag">RM 切入 · 存款定價／鎖息時機</span><p data-i18n="krRm">美港政策利率剛上調、年末 HIBOR 處於高位，港元與美元定期存款定價有支持：假期前以分段定期存款鎖定利率，短年期把握年末較高利率，較長年期鎖定加息後的水平；HIBOR 年末升幅或於年初回落，不宜只等待更高利率。內地 LPR 長期不變，人民幣資金宜按結算需要與匯率風險安排停泊年期，不應只比較利率。實際存款利率以銀行正式報價為準。</p></div>
 <p class="src" data-i18n="ratesSrc">來源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美國聯儲局 FOMC 聲明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公佈（12月10日）</a>、<a href="https://www.etnet.com.hk/www/tc/forex/news-article/20261223590/%E3%80%8A%E6%B8%AF%E5%85%83%E5%88%A9%E7%8E%87%E3%80%8B%E6%B8%AF%E5%85%83%E6%8B%86%E6%81%AF%E5%9B%9E%E8%90%BD%EF%BC%8C%E4%B8%80%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B14.15%E5%8E%98%EF%BC%8C%E4%B8%89%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B13.78%E5%8E%98" target="_blank" rel="noopener">經濟通 HIBOR 報道（12月23日定價）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">東方財富 LPR 報道（12月21日公佈）</a>。</p>
+
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價／關鍵利率一併刷新）：「主要貨幣走勢圖」顯示過去三個月（滾動窗口）歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣兌美元指數化走勢（窗口起點＝100，美元為基準線）。數據用歐洲央行每日參考匯率（ECB euro reference rates，可經 Frankfurter api.frankfurter.dev 取得，須與歐洲央行公佈核對）：更新下方 JS 的 FXDATES（'MM-DD'，跨年時改為完整日期並同步改 renderFx 的年份處理）與 FXRATES（以歐元為基準的每日參考匯率，GBP/AUD/NZD/USD/CAD/HKD/CNY），並同步更新 fxSub 的日期範圍、fxSrc 的最新匯率日期與 fxUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步（fxSub／fxSrc／fxUpdated 兩版）。指數、圖例升跌與 RM 切入的最強／最弱貨幣由程式按 FXRATES 自動計算，不可手填或估計匯率；歐洲央行參考匯率於香港時間約晚上11時公佈當日數據，早上更新時最新通常為前一工作日，須如實標明。欄目可展開摺疊、預設展開（不記住摺疊狀態，每次開啟均展開）。 -->
+<h2 id="fx" class="briefhead"><button type="button" id="fxToggle" aria-expanded="true" aria-controls="fxBody"><span data-i18n="fxH">主要貨幣走勢圖</span><span class="briefchevwrap"><span class="brieflabel" id="fxToggleLabel">收起</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
+<p class="lastupd" data-i18n="fxUpdated">最後更新：2026年12月23日 22:34（香港時間）</p>
+<div id="fxBody">
+<p class="sub" data-i18n="fxSub">2026年9月23日至12月22日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 點按圖例突出單一貨幣，拖動圖表查看逐日指數</p>
+<div class="fxcard">
+<div class="fxreadout" id="fxReadout"></div>
+<div id="fxChart"></div>
+<div class="fxlegend" id="fxLegend"></div>
+</div>
+<div class="marketbox" style="margin-top:12px"><span class="tag" data-i18n="fxRmTag">RM 切入 · 貨幣選擇</span><p id="fxRm"></p></div>
+<p class="src" data-i18n="fxSrc">來源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">歐洲央行每日參考匯率</a>（經 Frankfurter 取得，並與歐洲央行公佈數據逐日核對）；最新為2026年12月22日參考匯率，12月23日匯率於香港時間今晚稍後公佈。指數按各貨幣兌美元匯率計算，並以2026年9月23日為100。資料只供參考，並不構成投資建議，實際兌換價以銀行正式報價為準。</p>
+</div>
 
 <!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「近期主打產品」排行升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平，不跟指數升跌顏色切換）代表與上一日排行比較的變化：名次上升用 ▲、下跌用 ▼、不變用 —。今日晨會「今日主打次序」與本節三張卡的標示必須一致，繁簡兩版同步修改（briefO1–O3、r1H–r3H 的 gstatus span）。每樣產品的「為何排第X」理由（r1Why–r3Why，晨會 briefO1–O3 括號內短句）須按當日市況更新：寫清推動名次的因素（如利率／HIBOR 水平與鎖息時機、年末盤點與傳承需求、匯率方向與客戶觀望程度），只用當日已核實的市況，不作假數字、不承諾回報；SIP 理由須保留回報有上限、不可提早贖回等限制。 -->
 <h2 id="push" data-i18n="pushH">近期主打產品</h2>
@@ -665,9 +702,9 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 
 <footer>
-<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月23日 17:51（香港時間）。「今日晨會」、話術、貿易貨品走勢與關鍵利率每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日港股／A股收市、12月22日美股收市數據，關鍵利率截至2026年12月23日，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
+<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月23日 22:34（香港時間）。「今日晨會」、話術、貿易貨品走勢、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日港股／A股收市、12月22日美股收市數據，關鍵利率截至2026年12月23日，主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月22日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
 <p class="internalnotice footnotice" data-l2="internalOnly">本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。</p>
-<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日 17:51（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
+<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日 22:34（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
 <button type="button" class="totop" id="toTopBtn" aria-label="返回頁頂" title="返回頁頂"><span aria-hidden="true">↑</span></button>
@@ -710,11 +747,11 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
-badge:'分享版 · 內容更新：2026年12月23日 17:51（香港時間）',
+badge:'分享版 · 內容更新：2026年12月23日 22:34（香港時間）',
 histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'重新整理',topLabel:'返回頁頂',
 h1:'大中華區 Liabilities RM 策略',
 intro:'面向來港開設公司的內地企業主，以及香港企業主的商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
-navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
+navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navFx:'貨幣走勢',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
 briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月23日港股／A股收市、12月22日美股收市為準',briefUpdated:'最後更新：2026年12月23日 17:51（香港時間）',
 briefTag:'今日重點',briefHeadline:'港股假期前反彈1.63%，先鎖定利率、後作部署',
 briefDetail:'恒生指數上升1.63%至22,593，滬深300下跌0.69%；標普500下跌0.42%、金價下跌0.56%（12月22日收市）。假期前無須追逐市況：先鎖定利率，再作部署。',
@@ -745,6 +782,12 @@ krLprHist:'<ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1
 krRmTag:'RM 切入 · 存款定價／鎖息時機',
 krRm:'美港政策利率剛上調、年末 HIBOR 處於高位，港元與美元定期存款定價有支持：假期前以分段定期存款鎖定利率，短年期把握年末較高利率，較長年期鎖定加息後的水平；HIBOR 年末升幅或於年初回落，不宜只等待更高利率。內地 LPR 長期不變，人民幣資金宜按結算需要與匯率風險安排停泊年期，不應只比較利率。實際存款利率以銀行正式報價為準。',
 ratesSrc:'來源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美國聯儲局 FOMC 聲明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公佈（12月10日）</a>、<a href="https://www.etnet.com.hk/www/tc/forex/news-article/20261223590/%E3%80%8A%E6%B8%AF%E5%85%83%E5%88%A9%E7%8E%87%E3%80%8B%E6%B8%AF%E5%85%83%E6%8B%86%E6%81%AF%E5%9B%9E%E8%90%BD%EF%BC%8C%E4%B8%80%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B14.15%E5%8E%98%EF%BC%8C%E4%B8%89%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B13.78%E5%8E%98" target="_blank" rel="noopener">經濟通 HIBOR 報道（12月23日定價）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">東方財富 LPR 報道（12月21日公佈）</a>。',
+fxH:'主要貨幣走勢圖',fxUpdated:'最後更新：2026年12月23日 22:34（香港時間）',
+fxSub:'2026年9月23日至12月22日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 點按圖例突出單一貨幣，拖動圖表查看逐日指數',
+fxRmTag:'RM 切入 · 貨幣選擇',fxChgLabel:'三個月',fxBaseLabel:'USD · 基準線',
+fxRmTpl:'過去三個月兌美元最強為{s}（{sp}），最弱為{w}（{wp}）；美元為100基準線，港元因聯繫匯率貼近美元。',
+fxRmTail:'與客戶商討存款貨幣或貨幣掛鈎 SIP 時，利率與匯率須一併考慮：匯率變動可以抵銷甚至超過息差。先確認客戶的結算貨幣與用錢時間，再談貨幣選擇與匯率觀點；SIP 回報有上限、不可提早贖回，風險須先說明。',
+fxSrc:'來源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">歐洲央行每日參考匯率</a>（經 Frankfurter 取得，並與歐洲央行公佈數據逐日核對）；最新為2026年12月22日參考匯率，12月23日匯率於香港時間今晚稍後公佈。指數按各貨幣兌美元匯率計算，並以2026年9月23日為100。資料只供參考，並不構成投資建議，實際兌換價以銀行正式報價為準。',
 pushH:'近期主打產品',pushSub:'按照目前市況排序：存款 → 儲蓄保險 → SIP（升跌為與上一日排行的比較）',
 r1H:'存款<span class="gstatus flat">— 持平</span>',
 r1P:'閒置資金分段存放定期存款以鎖定利率，不應停留在活期賬戶。先確認未來三個月所需金額，其餘即時停泊。',
@@ -790,7 +833,7 @@ sipNote:'簡化情景估算，並非產品條款：利息按年率 × 年期估�
 compH:'合規提醒',
 comp1:'<b>先說明清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則有平盤損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。',
 comp2:'不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。',
-footer:'本頁為分享版策略摘要，內容更新時間：2026年12月23日 17:51（香港時間）。「今日晨會」、話術、貿易貨品走勢與關鍵利率每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日港股／A股收市、12月22日美股收市數據，關鍵利率截至2026年12月23日，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+footer:'本頁為分享版策略摘要，內容更新時間：2026年12月23日 22:34（香港時間）。「今日晨會」、話術、貿易貨品走勢、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日港股／A股收市、12月22日美股收市數據，關鍵利率截至2026年12月23日，主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月22日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
 talkSub:'每逢星期一至五早上按金融市場更新',talkMarketTag:'今日市場切入 · 2026年12月23日',
 talkMarket:'恒生指數今日反彈1.63%，滬深300、美股與金價回落；美元利率仍處高位，1 個月 HIBOR 報4.152%。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。',
 goodsTrendH:'國際市場走勢',goodsChatH:'寒暄開場白',goodsRmH:'RM 切入角度',
@@ -810,11 +853,11 @@ sipSc5b:'情景：Double No Touch，觀察期內匯率曾穿出區間，獲低�
 },
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
-badge:'分享版 · 内容更新：2026年12月23日 17:51（香港时间）',
+badge:'分享版 · 内容更新：2026年12月23日 22:34（香港时间）',
 histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',refreshLabel:'重新整理',topLabel:'返回页顶',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
-navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
+navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navFx:'货币走势',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
 briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月23日港股／A股收盘、12月22日美股收盘为准',briefUpdated:'最后更新：2026年12月23日 17:51（香港时间）',
 briefTag:'今日 headline',briefHeadline:'港股假期前反弹1.63%，先锁定利息、后部署',
 briefDetail:'恒生指数升1.63%至22,593，沪深300跌0.69%；标普500跌0.42%、金价跌0.56%（12月22日收盘）。假期前不用追市：先锁定利息、再部署。',
@@ -845,6 +888,12 @@ krLprHist:'<ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1
 krRmTag:'RM 切入 · 存款定价／锁息时机',
 krRm:'美港政策利率刚上调、年末 HIBOR 抽高，港元与美元定期存款定价有支持：假期前以分段定期存款锁定利率，短期限捕捉年末较高息口，较长期限锁定加息后的水平；HIBOR 年末升幅或于年初回落，不宜只等更高息口。内地 LPR 长期不变，人民币资金宜按结算需要与汇率风险安排停泊期限，不应只比较利率。实际存款利率以银行正式报价为准。',
 ratesSrc:'来源：<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">美国联储局 FOMC 声明（12月9日）</a>、<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">香港金管局基本利率公布（12月10日）</a>、<a href="https://www.etnet.com.hk/www/tc/forex/news-article/20261223590/%E3%80%8A%E6%B8%AF%E5%85%83%E5%88%A9%E7%8E%87%E3%80%8B%E6%B8%AF%E5%85%83%E6%8B%86%E6%81%AF%E5%9B%9E%E8%90%BD%EF%BC%8C%E4%B8%80%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B14.15%E5%8E%98%EF%BC%8C%E4%B8%89%E5%80%8B%E6%9C%88%E6%8B%86%E6%81%AF%E5%A0%B13.78%E5%8E%98" target="_blank" rel="noopener">经济通 HIBOR 报道（12月23日定价）</a>、<a href="https://finance.eastmoney.com/a/202612213960348946.html" target="_blank" rel="noopener">东方财富 LPR 报道（12月21日公布）</a>。',
+fxH:'主要货币走势图',fxUpdated:'最后更新：2026年12月23日 22:34（香港时间）',
+fxSub:'2026年9月23日至12月22日（过去三个月）· 以美元为基准指数化，起点＝100，线上升代表该货币兑美元升值 · 点按图例突出单一货币，拖动图表查看逐日指数',
+fxRmTag:'RM 切入 · 货币选择',fxChgLabel:'三个月',fxBaseLabel:'USD · 基准线',
+fxRmTpl:'过去三个月兑美元最强为{s}（{sp}），最弱为{w}（{wp}）；美元为100基准线，港元因联系汇率贴近美元。',
+fxRmTail:'与客户商讨存款货币或货币挂钩 SIP 时，利率与汇率须一并考虑：汇率变动可以抵销甚至超过息差。先确认客户的结算货币与用钱时间，再谈货币选择与汇率观点；SIP 回报有上限、不可提早赎回，风险须先说明。',
+fxSrc:'来源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行每日参考汇率</a>（经 Frankfurter 取得，并与欧洲央行公布数据逐日核对）；最新为2026年12月22日参考汇率，12月23日汇率于香港时间今晚稍后公布。指数按各货币兑美元汇率计算，并以2026年9月23日为100。资料只供参考，不构成投资建议，实际兑换价以银行正式报价为准。',
 pushH:'近期主打产品',pushSub:'按当前市况排序：存款 → 储蓄保险 → SIP（涨跌与上一日排行比较）',
 r1H:'存款<span class="gstatus flat">— 持平</span>',
 r1P:'闲置资金分段放定期存款锁定利率，不要停在活期。先确认未来三个月要用多少，其余即时停泊。',
@@ -890,7 +939,7 @@ sipNote:'简化情景估算，不是产品条款：利息按年率 × 期限估�
 compH:'合规提醒',
 comp1:'<b>先讲清楚再卖：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险属长期承诺：非保证终期红利及定期非保证收入不要当保证讲，提前退保可能损失本金，灵活提取、货币转换、更改受保人、指定危疾／精神疾病预支及身故赔偿均附条件，以正式计划文件为准；货币挂钩 SIP 并非存款：回报有上限、不可提前赎回或终止（否则有平盘损失），涉及银行信用风险（最严重可损失全部本金）、汇率风险及人民币替代货币／强制赎回风险，报价受市场波动影响，只适合明白条款、接受汇率观点的客户，一切以交易条款书（Termsheet）为准。',
 comp2:'不要承诺回报、不要用「稳赚」字眼；所有产品以正式产品文件、条款细则和适当性评估为准。',
-footer:'本页为分享版策略摘要，内容更新时间：2026年12月23日 17:51（香港时间）。「今日晨会」、话术、贸易货品走势与关键利率每周一至五早上按金融市场更新；市场报价为2026年12月23日港股／A股收盘、12月22日美股收盘数据，关键利率截至2026年12月23日，来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+footer:'本页为分享版策略摘要，内容更新时间：2026年12月23日 22:34（香港时间）。「今日晨会」、话术、贸易货品走势、关键利率与主要货币走势每周一至五早上按金融市场更新；市场报价为2026年12月23日港股／A股收盘、12月22日美股收盘数据，关键利率截至2026年12月23日，主要货币走势为过去三个月兑美元指数（欧洲央行参考汇率，最新12月22日），来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
 talkSub:'每周一至五早上按金融市场更新',talkMarketTag:'今日市场切入 · 2026年12月23日',
 talkMarket:'恒生指数今日反弹1.63%，沪深300、美股与金价回落；美元利率仍处高位，1 个月 HIBOR 报4.152%。今日表达重点：不必追逐短期波动，先锁定定期存款利率，假期后再检视部署。',
 goodsTrendH:'国际市场走势',goodsChatH:'寒暄开场白',goodsRmH:'RM 切入角度',
@@ -970,9 +1019,137 @@ function renderGoods(){
  }).join('');
 }
 
+/* 主要貨幣走勢圖：歐洲央行每日參考匯率（以歐元為基準），2026-09-23 至 2026-12-22。
+   指數化：各貨幣兌美元匯率以窗口首日為100（美元為基準線）。每日更新維護方式見欄目上方 HTML 註解。 */
+var FXDATES=['09-23','09-24','09-25','09-28','09-29','09-30','10-01','10-02','10-05','10-06','10-07','10-08','10-09','10-12','10-13','10-14','10-15','10-16','10-19','10-20','10-21','10-22','10-23','10-26','10-27','10-28','10-29','10-30','11-02','11-03','11-04','11-05','11-06','11-09','11-10','11-11','11-12','11-13','11-16','11-17','11-18','11-19','11-20','11-23','11-24','11-25','11-26','11-27','11-30','12-01','12-02','12-03','12-04','12-07','12-08','12-09','12-10','12-11','12-14','12-15','12-16','12-17','12-18','12-21','12-22'];
+var FXRATES={
+GBP:[0.8595,0.85986,0.86045,0.85785,0.85718,0.85463,0.85373,0.85033,0.8472,0.8488,0.84645,0.84698,0.84763,0.84478,0.8446,0.84385,0.8461,0.84385,0.84205,0.84028,0.83825,0.8377,0.83728,0.8382,0.83658,0.83785,0.83578,0.8338,0.8358,0.83358,0.8346,0.83393,0.83415,0.8343,0.83545,0.83618,0.83595,0.83559,0.8345,0.83305,0.8329,0.83581,0.83735,0.83673,0.837,0.8373,0.83755,0.83504,0.8349,0.83543,0.83385,0.834,0.83413,0.8367,0.8349,0.8339,0.83418,0.83505,0.83538,0.83685,0.83885,0.83848,0.83648,0.83743,0.83609],
+AUD:[1.6146,1.6177,1.622,1.6199,1.6211,1.6297,1.6255,1.6176,1.6097,1.614,1.6079,1.611,1.6052,1.6032,1.6033,1.5971,1.6218,1.6171,1.6068,1.6056,1.5971,1.598,1.5939,1.5927,1.5856,1.583,1.5842,1.5904,1.6004,1.6007,1.6061,1.6033,1.625,1.6236,1.6244,1.6222,1.6246,1.6288,1.6301,1.6316,1.6294,1.6378,1.6487,1.6532,1.6507,1.6644,1.654,1.6431,1.6479,1.6403,1.6386,1.6363,1.6444,1.6482,1.6488,1.6507,1.6486,1.6561,1.6583,1.6661,1.6723,1.6631,1.6548,1.6517,1.6458],
+NZD:[2.0049,2.0049,2.0108,2.0071,2.0076,2.0115,2.0121,2.0002,2.0038,2.0061,1.9977,2.0014,1.9961,1.9968,1.9931,1.9941,2.0012,1.9868,1.9792,1.9748,1.9735,1.9724,1.9682,1.9695,1.9552,1.9833,1.9817,1.9823,1.9934,1.9876,1.9988,1.9966,2.0141,1.9941,1.9925,1.9928,1.9942,1.9978,1.9971,1.9985,1.9951,1.989,1.9968,2.0079,2.0038,2.0046,2.0033,1.999,2.007,2.0037,2.0022,2.0041,2.0117,2.0119,2.0072,2.0037,2.0067,2.0065,2.0043,2.0054,2.0058,2.0071,1.9989,1.9953,1.987],
+USD:[1.1411,1.1367,1.1403,1.1378,1.1355,1.1355,1.1298,1.1225,1.1204,1.1269,1.1177,1.1186,1.1206,1.1181,1.1188,1.1195,1.1208,1.1253,1.1225,1.1215,1.1234,1.1205,1.1193,1.1188,1.115,1.1133,1.113,1.1172,1.1216,1.1179,1.1267,1.1224,1.1165,1.1193,1.1214,1.1127,1.1081,1.1052,1.1014,1.0989,1.0968,1.0992,1.099,1.0939,1.0963,1.0935,1.0975,1.0957,1.0894,1.0907,1.0856,1.0827,1.0801,1.0865,1.0846,1.088,1.0855,1.082,1.0754,1.0733,1.0704,1.0711,1.0704,1.0707,1.069],
+CAD:[1.6077,1.6047,1.6127,1.6118,1.6101,1.6105,1.6095,1.5984,1.5969,1.6058,1.5931,1.5953,1.5942,1.5946,1.5933,1.5918,1.5923,1.5935,1.5798,1.5758,1.5779,1.5725,1.5665,1.5695,1.5636,1.5638,1.5577,1.5606,1.5673,1.5623,1.5701,1.5675,1.5705,1.5785,1.5852,1.5839,1.5789,1.5758,1.5734,1.5704,1.569,1.5719,1.5723,1.5711,1.5707,1.5591,1.5617,1.5608,1.5554,1.555,1.5477,1.5439,1.5412,1.5447,1.5469,1.5491,1.553,1.5524,1.5507,1.549,1.5461,1.5465,1.5453,1.5431,1.5345],
+HKD:[8.9506,8.9148,8.9445,8.9258,8.9091,8.9095,8.8658,8.8084,8.7925,8.8438,8.7722,8.7783,8.794,8.7743,8.7802,8.7859,8.7953,8.8316,8.8097,8.8023,8.8155,8.7845,8.7793,8.7768,8.7466,8.7339,8.733,8.7652,8.8002,8.771,8.8399,8.8055,8.7505,8.7772,8.7973,8.7298,8.6928,8.6714,8.6427,8.6221,8.6063,8.6239,8.615,8.5772,8.597,8.5709,8.6015,8.5774,8.5326,8.5486,8.5072,8.4807,8.4613,8.5116,8.4939,8.5164,8.5007,8.4751,8.4236,8.408,8.3858,8.3904,8.3868,8.384,8.3749],
+CNY:[7.6538,7.6302,7.6551,7.6352,7.6117,7.613,7.5748,7.5259,7.5118,7.5554,7.4937,7.4972,7.4992,7.4832,7.489,7.4925,7.4993,7.524,7.4991,7.4894,7.4999,7.4786,7.466,7.4603,7.4343,7.4217,7.4144,7.4326,7.4567,7.459,7.5177,7.4846,7.4485,7.4689,7.4801,7.4225,7.3891,7.3738,7.3425,7.3254,7.3126,7.328,7.3388,7.2905,7.3063,7.2999,7.3096,7.2912,7.2472,7.2691,7.2306,7.2094,7.2049,7.2423,7.2381,7.2617,7.2427,7.2284,7.1966,7.1896,7.1843,7.1818,7.1757,7.1782,7.1692]};
+var FXCCY=[
+{code:'EUR',hant:'歐元',hans:'欧元',color:'#c19a2e',pair:'EUR/USD',inv:false},
+{code:'GBP',hant:'英鎊',hans:'英镑',color:'#6c5bb5',pair:'GBP/USD',inv:false},
+{code:'AUD',hant:'澳元',hans:'澳元',color:'#57a639',pair:'AUD/USD',inv:false},
+{code:'NZD',hant:'紐元',hans:'纽元',color:'#0e9594',pair:'NZD/USD',inv:false},
+{code:'USD',hant:'美元',hans:'美元',color:'var(--ink)',pair:'',inv:false,dash:true},
+{code:'CAD',hant:'加元',hans:'加元',color:'#e07a2f',pair:'USD/CAD',inv:true},
+{code:'HKD',hant:'港元',hans:'港元',color:'#98938a',pair:'USD/HKD',inv:true,dash:true},
+{code:'CNY',hant:'人民幣',hans:'人民币',color:'#c0392b',pair:'USD/CNY',inv:true}
+];
+var fxFocus=null,fxSeries=null;
+function fxUsdValue(code,i){
+ if(code==='USD')return 1;
+ if(code==='EUR')return FXRATES.USD[i];
+ return FXRATES.USD[i]/FXRATES[code][i];
+}
+function fxPct(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';}
+function renderFx(){
+ var t=T[lang],n=FXDATES.length,last=n-1;
+ fxSeries=FXCCY.map(function(c){
+  var base=fxUsdValue(c.code,0),idx=[],i;
+  for(i=0;i<n;i++)idx.push(fxUsdValue(c.code,i)/base*100);
+  var quote=c.code==='USD'?null:(c.inv?FXRATES[c.code][last]/FXRATES.USD[last]:(c.code==='EUR'?FXRATES.USD[last]:FXRATES.USD[last]/FXRATES[c.code][last]));
+  return {c:c,idx:idx,chg:idx[last]-100,quote:quote};
+ });
+ var mn=100,mx=100;
+ fxSeries.forEach(function(s){s.idx.forEach(function(v){if(v<mn)mn=v;if(v>mx)mx=v;});});
+ mn-=0.7;mx+=0.7;
+ var W=720,H=340,L=46,R=16,Tp=14,B=32,pw=W-L-R,ph=H-Tp-B;
+ var times=FXDATES.map(function(d){return Date.UTC(2026,+d.slice(0,2)-1,+d.slice(3,5));});
+ var t0=times[0],t1=times[last];
+ function X(i){return L+pw*(times[i]-t0)/(t1-t0);}
+ function Y(v){return Tp+ph*(mx-v)/(mx-mn);}
+ var steps=[0.5,1,2,2.5,5,10],step=5;
+ for(var si=0;si<steps.length;si++){if((mx-mn)/steps[si]<=6){step=steps[si];break;}}
+ var g='';
+ for(var tv=Math.ceil(mn/step)*step;tv<=mx;tv+=step){
+  g+='<line class="fxgrid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(tv).toFixed(1)+'" y2="'+Y(tv).toFixed(1)+'"/>';
+  g+='<text x="'+(L-7)+'" y="'+(Y(tv)+4).toFixed(1)+'" text-anchor="end">'+(Math.round(tv*10)/10)+'</text>';
+ }
+ g+='<line class="fxbase" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(100).toFixed(1)+'" y2="'+Y(100).toFixed(1)+'"/>';
+ var xticks=6;
+ for(var xi=0;xi<xticks;xi++){
+  var ii=Math.round(last*xi/(xticks-1)),dd=FXDATES[ii];
+  g+='<text x="'+X(ii).toFixed(1)+'" y="'+(H-10)+'" text-anchor="'+(xi===0?'start':(xi===xticks-1?'end':'middle'))+'">'+(+dd.slice(0,2))+'/'+(+dd.slice(3,5))+'</text>';
+ }
+ var lines=fxSeries.map(function(s){
+  var pts=s.idx.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');
+  var dim=(fxFocus&&fxFocus!==s.c.code)?' opacity="0.13"':'';
+  var dash=s.c.dash?' stroke-dasharray="6 4"':'';
+  var wdt=(fxFocus===s.c.code)?3.2:2.2;
+  return '<g data-fxline="'+s.c.code+'"'+dim+'><polyline fill="none" style="stroke:'+s.c.color+'" stroke-width="'+wdt+'" stroke-linejoin="round" stroke-linecap="round"'+dash+' points="'+pts+'"/>'+
+   '<circle cx="'+X(last).toFixed(1)+'" cy="'+Y(s.idx[last]).toFixed(1)+'" r="3.4" style="fill:'+s.c.color+'"/></g>';
+ }).join('');
+ var dots=fxSeries.map(function(s){
+  return '<circle id="fxDot-'+s.c.code+'" r="4" style="fill:'+s.c.color+';stroke:var(--card);stroke-width:1.6" cx="-10" cy="-10" visibility="hidden"/>';
+ }).join('');
+ var names=FXCCY.map(function(c){return c[lang];}).join('、');
+ document.getElementById('fxChart').innerHTML=
+  '<svg class="fxchart" id="fxSvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+t.fxH+'：'+names+'">'+g+lines+
+  '<line id="fxGuide" class="fxguide" y1="'+Tp+'" y2="'+(H-B)+'" x1="-10" x2="-10" visibility="hidden"/>'+dots+'</svg>';
+ document.getElementById('fxLegend').innerHTML=fxSeries.map(function(s){
+  var pairTxt=s.c.code==='USD'?t.fxBaseLabel:(s.c.pair+' '+s.quote.toFixed(4));
+  var cls=s.chg>0.005?'up':(s.chg<-0.005?'dn':'');
+  var arrow=s.chg>0.005?'▲ ':(s.chg<-0.005?'▼ ':'— ');
+  return '<button type="button" class="fxchip" data-fxcode="'+s.c.code+'" aria-pressed="'+(fxFocus===s.c.code)+'">'+
+   '<span class="fxdot" style="background:'+s.c.color+'"></span>'+
+   '<span class="fxname">'+s.c[lang]+' '+s.c.code+'</span>'+
+   '<span class="fxchg '+cls+'">'+arrow+fxPct(s.chg)+'<small>'+t.fxChgLabel+'</small></span>'+
+   '<span class="fxpair">'+pairTxt+'</span></button>';
+ }).join('');
+ document.querySelectorAll('[data-fxcode]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var code=btn.getAttribute('data-fxcode');
+   fxFocus=(fxFocus===code)?null:code;
+   renderFx();
+  });
+ });
+ var others=fxSeries.filter(function(s){return s.c.code!=='USD';});
+ var strong=others.reduce(function(a,b){return b.chg>a.chg?b:a;});
+ var weak=others.reduce(function(a,b){return b.chg<a.chg?b:a;});
+ document.getElementById('fxRm').textContent=t.fxRmTpl
+  .replace('{s}',strong.c[lang]).replace('{sp}',fxPct(strong.chg))
+  .replace('{w}',weak.c[lang]).replace('{wp}',fxPct(weak.chg))+' '+t.fxRmTail;
+ function readout(i){
+  var dd=FXDATES[i];
+  var html='<span class="fxdate">2026年'+(+dd.slice(0,2))+'月'+(+dd.slice(3,5))+'日</span>';
+  fxSeries.forEach(function(s){
+   html+='<span class="fxri"><span class="fxrd" style="background:'+s.c.color+'"></span>'+s.c.code+' <b>'+s.idx[i].toFixed(1)+'</b></span>';
+  });
+  document.getElementById('fxReadout').innerHTML=html;
+ }
+ readout(last);
+ var svg=document.getElementById('fxSvg'),guide=document.getElementById('fxGuide');
+ function scrub(ev){
+  var r=svg.getBoundingClientRect();
+  var vx=(ev.clientX-r.left)/r.width*W;
+  var best=0,bd=1e18;
+  for(var i=0;i<n;i++){var dd2=Math.abs(X(i)-vx);if(dd2<bd){bd=dd2;best=i;}}
+  guide.setAttribute('x1',X(best));guide.setAttribute('x2',X(best));guide.setAttribute('visibility','visible');
+  fxSeries.forEach(function(s){
+   var dot=document.getElementById('fxDot-'+s.c.code);
+   dot.setAttribute('cx',X(best));dot.setAttribute('cy',Y(s.idx[best]));dot.setAttribute('visibility','visible');
+  });
+  readout(best);
+ }
+ function scrubEnd(){
+  guide.setAttribute('visibility','hidden');
+  fxSeries.forEach(function(s){document.getElementById('fxDot-'+s.c.code).setAttribute('visibility','hidden');});
+  readout(last);
+ }
+ svg.addEventListener('pointermove',scrub);
+ svg.addEventListener('pointerdown',scrub);
+ svg.addEventListener('pointerleave',scrubEnd);
+}
+
 /* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
 var HISTORY={
 hant:[
+{d:'2026年12月23日',t:'加入「主要貨幣走勢圖」欄目',p:'關鍵利率之後新增主要貨幣走勢圖，可展開摺疊、預設展開：歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣八種貨幣放在同一幅圖，顯示過去三個月（2026年9月23日至12月22日）兌美元指數化走勢（起點＝100，美元為基準線，港元因聯繫匯率貼近美元）。圖例列明每種貨幣最新匯率與三個月升跌，點按圖例可突出單一貨幣，拖動圖表可查看逐日指數；附貨幣選擇的 RM 切入。數據為歐洲央行每日參考匯率並經核對，繁簡同步，每逢星期一至五早上隨市場報價一併刷新滾動三個月窗口。'},
 {d:'2026年12月23日',t:'利率與市況更新，欄目顯示最後更新時間',p:'市場報價更新至12月23日港股／A股收市（恒生指數22,593點、升1.63%；滬深300收報3,929.45點、跌0.69%），標普500與金價維持12月22日收市；關鍵利率經核實維持不變（1 個月 HIBOR 4.152%）。今日晨會、市場報價與關鍵利率三個欄目新增「最後更新」日期與時間（香港時間），每日自動更新時同步改為該欄目數據的實際更新時間。繁簡同步。'},
 {d:'2026年12月23日',t:'關鍵利率可逐項展開過往紀錄',p:'「關鍵利率」四項（聯邦基金利率、金管局基本利率、1 個月 HIBOR、內地 LPR）預設摺埋，點按每項即可展開過往幾次紀錄：聯邦基金利率列近幾次 FOMC 決定、金管局基本利率列近幾次調整、HIBOR 列近幾日定價、LPR 列近幾個月公佈，均附日期、利率與升跌。繁簡同步，紀錄每逢星期一至五早上隨關鍵利率一併維護。'},
 {d:'2026年12月23日',t:'主打產品次序加入升跌標示與排行理由',p:'今日晨會「今日主打次序」與「近期主打產品」每樣產品加入升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平），代表與上一日排行比較的變化，並加一句為何排這個位置：存款持平第一（美港剛加息、年末 HIBOR 高位，鎖息窗口最緊迫）、儲蓄保險升上第二（年末盤點帶動長線家庭與傳承配置）、SIP 跌至第三（假期前交投偏靜、匯率方向未明，客戶多先觀望）。繁簡同步，標示與理由每逢星期一至五早上按當日市況更新。'},
@@ -990,6 +1167,7 @@ hant:[
 {d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
+{d:'2026年12月23日',t:'加入「主要货币走势图」栏目',p:'关键利率之后新增主要货币走势图，可展开折叠、预设展开：欧元、英镑、澳元、纽元、美元、加元、港元、人民币八种货币放在同一幅图，显示过去三个月（2026年9月23日至12月22日）兑美元指数化走势（起点＝100，美元为基准线，港元因联系汇率贴近美元）。图例列明每种货币最新汇率与三个月涨跌，点按图例可突出单一货币，拖动图表可查看逐日指数；附货币选择的 RM 切入。数据为欧洲央行每日参考汇率并经核对，繁简同步，每周一至五早上随市场报价一并刷新滚动三个月窗口。'},
 {d:'2026年12月23日',t:'利率与市况更新，栏目显示最后更新时间',p:'市场报价更新至12月23日港股／A股收盘（恒生指数22,593点、升1.63%；沪深300收报3,929.45点、跌0.69%），标普500与金价维持12月22日收盘；关键利率经核实维持不变（1 个月 HIBOR 4.152%）。今日晨会、市场报价与关键利率三个栏目新增「最后更新」日期与时间（香港时间），每日自动更新时同步改为该栏目数据的实际更新时间。繁简同步。'},
 {d:'2026年12月23日',t:'关键利率可逐项展开过往记录',p:'「关键利率」四项（联邦基金利率、金管局基本利率、1 个月 HIBOR、内地 LPR）预设折叠，点按每项即可展开过往几次记录：联邦基金利率列近几次 FOMC 决定、金管局基本利率列近几次调整、HIBOR 列近几日定价、LPR 列近几个月公布，均附日期、利率与涨跌。繁简同步，记录每周一至五早上随关键利率一并维护。'},
 {d:'2026年12月23日',t:'主打产品次序加入涨跌标示与排行理由',p:'今日晨会「今日主打次序」与「近期主打产品」每样产品加入涨跌标示（▲ 上升／▼ 下跌／— 持平，固定绿升、红跌、金持平），代表与上一日排行比较的变化，并加一句为何排这个位置：存款持平第一（美港刚加息、年末 HIBOR 高位，锁息窗口最紧迫）、储蓄保险升上第二（年尾盘点带动长线家庭与传承配置）、SIP 跌至第三（假期前交投偏静、汇率方向未明，客户多先观望）。繁简同步，标示与理由每周一至五早上按当日市况更新。'},
@@ -1088,7 +1266,7 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
  var rb=document.getElementById('refreshBtn');rb.setAttribute('aria-label',t.refreshLabel);rb.title=t.refreshLabel;
  var tb=document.getElementById('toTopBtn');tb.setAttribute('aria-label',t.topLabel);tb.title=t.topLabel;
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();renderIce();renderGoods();renderHistory();renderLock();renderFtpAll();
+ dep();sip();renderIce();renderGoods();renderHistory();renderLock();renderFtpAll();renderFx();setFxOpen(!document.getElementById('fxBody').hidden);
  setBriefOpen(!document.getElementById('briefBody').hidden,false);
 }
 var histOverlay=document.getElementById('histOverlay'),histBtn=document.getElementById('histBtn');
@@ -1511,6 +1689,15 @@ function setBriefOpen(open,save){
 setBriefOpen(lsGet('rm-brief-open')==='1',false);
 document.getElementById('briefToggle').addEventListener('click',function(){
  setBriefOpen(document.getElementById('briefBody').hidden,true);
+});
+/* ---- 主要貨幣走勢圖摺疊（預設展開，不記住摺疊狀態） ---- */
+function setFxOpen(open){
+ document.getElementById('fxBody').hidden=!open;
+ document.getElementById('fxToggle').setAttribute('aria-expanded',open?'true':'false');
+ document.getElementById('fxToggleLabel').textContent=open?T[lang].briefCollapse:T[lang].briefExpand;
+}
+document.getElementById('fxToggle').addEventListener('click',function(){
+ setFxOpen(document.getElementById('fxBody').hidden);
 });
 
 /* ---- FTP／Revenue 本機版（公式與私人空間一致） ---- */
