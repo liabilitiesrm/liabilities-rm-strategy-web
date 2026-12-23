@@ -87,6 +87,17 @@ th{color:var(--mut);font-weight:600}
 .icenext{background:var(--chip);border-radius:12px;padding:12px 14px;margin:10px 0}
 .icenext h3{margin:0 0 4px;font-size:14px}
 .icenext p{margin:0;color:var(--mut);font-size:13.5px}
+.good summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}
+.good summary::-webkit-details-marker{display:none}
+.good summary .gt{font-size:16px}
+.good summary .gs{color:var(--mut);font-weight:400;font-size:13px;display:block;margin-top:2px}
+.good summary .chev{flex:0 0 auto;color:var(--teal);font-size:20px;transition:transform .2s}
+.good[open] summary .chev{transform:rotate(180deg)}
+.goodbody{border-top:1px solid var(--line);padding:6px 0 12px}
+.goodbody h4{margin:12px 0 4px;font-size:13px;color:var(--teal)}
+.goodbody p{margin:0}
+.marketbox{background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.marketbox p{margin:4px 0 0;color:var(--mut);font-size:14px}
 footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </style>
 </head>
@@ -159,8 +170,10 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <p class="src" data-i18n="lcNote">LC（信用證）只屬少數貿易客戶的需要：如有真實貿易交易才跟進，不列為主打，亦不強行推介。本頁不涉及貸款產品。</p>
 
 <h2 id="talk" data-i18n="talkH">30 秒話術（結論先行）</h2>
+<p class="sub" data-i18n="talkSub">每逢星期一至五早上按金融市場更新</p>
+<div class="marketbox"><span class="tag" data-i18n="talkMarketTag">今日市場切入 · 2026年12月23日</span><p data-i18n="talkMarket">假期前交投偏靜，恒生指數微升，美股與金價回落；美元利率仍處高位。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。</p></div>
 <details open><summary data-i18n="t1H">存款</summary>
-<p class="script" data-i18n="t1P">「先關心一下：您公司近來的收款與周轉是否順利？若一切安穩，我們再看看賬戶安排。閒置資金存放於活期，利息接近零；預留日常周轉與家人所需部分後，其餘可考慮定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我會按您用錢時間協助計算分段安排，您看過覺得合適，再決定也不遲。」</p>
+<p class="script" data-i18n="t1P">「先關心一下：您公司近來的收款與周轉是否順利？若一切安穩，我們再看看賬戶安排。假期前市況偏靜、利率仍處高位，閒置資金存放於活期，利息接近零；預留日常周轉與家人所需部分後，其餘可考慮定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我會按您用錢時間協助計算分段安排，您看過覺得合適，再決定也不遲。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary data-i18n="t2H">儲蓄保險</summary>
 <p class="script" data-i18n="t2P">「您為公司與家人付出許多，也值得為家人預留一份安心。業務資金與家庭資金宜分開管理：儲蓄保險是運用一筆短期無須動用的資金，作長期累積與保障，無須每日關注市場。需要說明的是，非保證回報並非保證，提早退保可能損失本金。年期與金額我們慢慢商討，最重要是不影響公司現金流與家人生活。」</p>
@@ -200,9 +213,10 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </div>
 <div class="iceresult">
 <span class="tag" id="iceAngle"></span>
+<div class="marketbox" style="margin:10px 0 0"><span class="tag" id="iceMarketTag"></span><p id="iceMarket"></p></div>
 <div>
 <p class="script" id="iceScript"></p>
-<button class="ghost" data-copy data-i18n="copyIce">複製話術</button>
+<button class="ghost" data-copy data-copy-market="1" data-i18n="copyIce">複製話術</button>
 </div>
 <div class="icenext"><h3 data-i18n="iceNextH">下一步如何接續</h3><p id="iceNext"></p></div>
 <p class="src" data-i18n="iceNote">話術為切入建議，利率與產品條款以正式報價及產品文件為準；SIP 並不保本。</p>
@@ -217,18 +231,9 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </div>
 
 <h2 id="goods" data-i18n="goodsH">國際貿易貨品現況</h2>
-<p class="sub" data-i18n="goodsSub">商談業務時的切入話題，並非投資建議</p>
-<div style="overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px 14px">
-<table>
-<tr><th data-i18n="gCol1">貨品</th><th data-i18n="gCol2">現況</th><th data-i18n="gCol3">RM 切入</th></tr>
-<tr><td><b data-i18n="g1H">IC／半導體</b></td><td data-i18n="g1P">出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span></td><td data-i18n="g1R">詢問庫存與收款期，閒置資金不宜鎖定過長</td></tr>
-<tr><td><b data-i18n="g2H">衣物／紡織</b></td><td data-i18n="g2P">傳統訂單穩定，毛利受匯率與運費影響</td><td data-i18n="g2R">結算貨幣與匯率安排</td></tr>
-<tr><td><b data-i18n="g3H">消費電子</b></td><td data-i18n="g3P">新產品周期帶動出貨，年末旺季後回落</td><td data-i18n="g3R">旺季收款停泊於定期存款</td></tr>
-<tr><td><b data-i18n="g4H">新能源</b></td><td data-i18n="g4P">光伏、電池、電動車產業鏈競爭激烈，價格戰持續</td><td data-i18n="g4R">現金流保持保守，以存款為基礎</td></tr>
-<tr><td><b data-i18n="g5H">機械設備</b></td><td data-i18n="g5P">訂單周期長、金額大，分期收款</td><td data-i18n="g5R">分段定期存款配合收款時間</td></tr>
-<tr><td><b data-i18n="g6H">日用消費品</b></td><td data-i18n="g6P">需求平穩、周轉快速，量大而毛利較薄</td><td data-i18n="g6R">結算效率與賬戶利率</td></tr>
-</table>
-</div>
+<p class="sub" data-i18n="goodsSub">點按貨品展開國際市場走勢與寒暄開場白 · 每逢星期一至五早上更新</p>
+<div id="goodsList"></div>
+<p class="src" data-i18n="goodsSrc">走勢更新：2026年12月23日，綜合公開行業數據與報道；每逢星期一至五早上隨晨會一併更新。資料只供寒暄參考，並非投資建議。</p>
 
 <h2 id="calc" data-i18n="calcH">計算工具（前端試算）</h2>
 <details open><summary data-i18n="depH">定期存款試算</summary>
@@ -262,7 +267,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </div>
 
 <footer data-i18n="footer">
-本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」每逢星期一至五早上更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
+本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術與貿易貨品走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
 </footer>
 </div>
 <script>
@@ -298,11 +303,11 @@ r3H:'SIP（結構性投資產品）',
 r3P:'<b>一句：</b>能夠接受市場波動的閒置資金，可透過產品結構爭取票息機會，但並不保本。<b>為何現在：</b>指數回調後入市位置較佳，但波動尚未結束。<b>適合：</b>已有存款基礎、理解敲入及自動贖回風險的客戶。<b>下一步：</b>先進行情景試算，再檢視產品條款。',
 lcNote:'LC（信用證）只屬少數貿易客戶的需要：如有真實貿易交易才跟進，不列為主打，亦不強行推介。本頁不涉及貸款產品。',
 talkH:'30 秒話術（結論先行）',t1H:'存款',t2H:'儲蓄保險',t4H:'新客戶開戶（內地企業主來港）',copy:'複製話術',copied:'已複製 ✓',
-t1P:'「先關心一下：您公司近來的收款與周轉是否順利？若一切安穩，我們再看看賬戶安排。閒置資金存放於活期，利息接近零；預留日常周轉與家人所需部分後，其餘可考慮定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我會按您用錢時間協助計算分段安排，您看過覺得合適，再決定也不遲。」',
+t1P:'「先關心一下：您公司近來的收款與周轉是否順利？若一切安穩，我們再看看賬戶安排。假期前市況偏靜、利率仍處高位，閒置資金存放於活期，利息接近零；預留日常周轉與家人所需部分後，其餘可考慮定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我會按您用錢時間協助計算分段安排，您看過覺得合適，再決定也不遲。」',
 t2P:'「您為公司與家人付出許多，也值得為家人預留一份安心。業務資金與家庭資金宜分開管理：儲蓄保險是運用一筆短期無須動用的資金，作長期累積與保障，無須每日關注市場。需要說明的是，非保證回報並非保證，提早退保可能損失本金。年期與金額我們慢慢商討，最重要是不影響公司現金流與家人生活。」',
 t3P:'「在介紹之前，先說清楚保障您的部分：這是結構性產品，並非存款，亦不保本。市況平穩時有機會獲得票息；如跌穿敲入價，則可能需要接貨並損失本金。因此只應考慮三至五年無須動用、即使波動亦不影響公司與家人生活的閒置資金。我會先陪您逐個情景計算清楚，您完全理解並感到安心，再作決定；不適合也沒有關係。」',
 t4P:'「歡迎您來港開展業務，初到新環境，事務繁多，辛苦了。開戶之後，我會先陪您把三方面安頓好：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。先處理結算與存款安排，待業務運作順暢、您與家人都適應下來，再慢慢商討長期配置，無須一次決定所有事項。」',
-iceH:'新客戶破冰話術',iceSub:'選擇客戶類型，即時生成切入話術建議',
+iceH:'新客戶破冰話術',iceSub:'選擇客戶類型，即時生成切入話術建議 · 每逢星期一至五早上按金融市場更新',
 iceQ1:'客戶風格',iceG:'貼地',iceGd:'日常生意例子',iceV:'離地',iceVd:'宏觀格局角度',
 iceQ2:'決策偏好',iceN:'喜歡看數字',iceNd:'具體利率與金額',iceF:'看感覺',iceFd:'安心、傳承與關係',
 iceQ3:'產品方向',iceS:'短線產品',iceSd:'定期存款／SIP 方向',iceL:'長線產品',iceLd:'儲蓄保險方向',
@@ -312,7 +317,7 @@ segH:'客群打法',s1H:'內地企業主來港開設公司',
 s1P:'先處理開戶、結算、匯率與閒置資金停泊；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討保險與 SIP。',
 s2H:'香港企業主',s2P:'熟悉市場、重視效率：直接提供利率與到期安排，定期存款分段配合發薪、租金及報稅時間表。',
 s3H:'貿易客戶（少數）',s3P:'以結算存款與匯率安排為主；如有真實貿易需要才提及 LC，文件與條款以正式審批為準。',
-goodsH:'國際貿易貨品現況',goodsSub:'商談業務時的切入話題，並非投資建議',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
+goodsH:'國際貿易貨品現況',goodsSub:'點按貨品展開國際市場走勢與寒暄開場白 · 每逢星期一至五早上更新',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
 g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span>',g1R:'詢問庫存與收款期，閒置資金不宜鎖定過長',
 g2H:'衣物／紡織',g2P:'傳統訂單穩定，毛利受匯率與運費影響',g2R:'結算貨幣與匯率安排',
 g3H:'消費電子',g3P:'新產品周期帶動出貨，年末旺季後回落',g3R:'旺季收款停泊於定期存款',
@@ -326,7 +331,11 @@ sipNote:'簡化情景估算，並非產品條款：實際派息、自動贖回�
 compH:'合規提醒',
 comp1:'<b>先講清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾，提早退保可能損失本金，非保證回報不應表述為保證；SIP 並不保本，並涉及發行人信用及流動性風險，只適合理解條款、能夠承受損失的客戶。',
 comp2:'不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。',
-footer:'本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」每逢星期一至五早上更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+footer:'本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術與貿易貨品走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+talkSub:'每逢星期一至五早上按金融市場更新',talkMarketTag:'今日市場切入 · 2026年12月23日',
+talkMarket:'假期前交投偏靜，恒生指數微升，美股與金價回落；美元利率仍處高位。今日表達重點：無須追逐短期波動，先鎖定定期存款利率，假期後再檢視部署。',
+goodsTrendH:'國際市場走勢',goodsChatH:'寒暄開場白',goodsRmH:'RM 切入角度',
+goodsSrc:'走勢更新：2026年12月23日，綜合公開行業數據與報道；每逢星期一至五早上隨晨會一併更新。資料只供寒暄參考，並非投資建議。',
 depInterest:'預計利息',depTotal:'到期本利合計：',months:'個月',annualRateWord:'年利率',
 sipItem:'項目',sipAmount:'金額',sipCoupon:'假設票息合計',sipPrincipalBack:'到期本金返還',sipTotalPnl:'合計／盈虧',
 sipNoteKnockedBack:'曾敲入但到期時回升至行使價或以上：本金全數返還（簡化假設）。',
@@ -364,11 +373,11 @@ r3H:'SIP（结构性投资产品）',
 r3P:'<b>一句：</b>能接受市场波动的闲钱，可以用结构换取票息机会，但不保本。<b>为什么现在：</b>指数回调后入场位置较好，但波动未完。<b>适合：</b>已有存款打底、明白敲入／自动赎回风险的客户。<b>下一步：</b>先做情景测算，再看产品条款。',
 lcNote:'LC（信用证）只是少数贸易客户的需要：有真实贸易单据才跟进，不做主打、不硬推。本页不涉及贷款产品。',
 talkH:'30 秒话术（结论先行）',t1H:'存款',t2H:'储蓄保险',t4H:'新客开户（内地老板来港）',copy:'复制话术',copied:'已复制 ✓',
-t1P:'「先关心一下：您公司近来的收款和周转是否顺利？如果一切安稳，我们再看看账户安排。闲置资金放在活期，利息接近零；预留日常周转和家人所需部分后，其余可以考虑定期存款，利率可以锁定，到期自动回到账户，不影响业务运作。我会按您用钱时间帮您计算分段安排，您看过觉得合适，再决定也不迟。」',
+t1P:'「先关心一下：您公司近来的收款和周转是否顺利？如果一切安稳，我们再看看账户安排。假期前市况偏静、利率仍处高位，闲置资金放在活期，利息接近零；预留日常周转和家人所需部分后，其余可以考虑定期存款，利率可以锁定，到期自动回到账户，不影响业务运作。我会按您用钱时间帮您计算分段安排，您看过觉得合适，再决定也不迟。」',
 t2P:'「您为公司和家人付出许多，也值得为家人预留一份安心。业务资金和家庭资金宜分开管理：储蓄保险是运用一笔短期用不上的资金，作长期积累与保障，不必每天关注市场。需要说明的是，非保证回报并非保证，提前退保可能损失本金。期限和金额我们慢慢商讨，最重要是不影响公司现金流和家人生活。」',
 t3P:'「在介绍之前，先说清楚保障您的部分：这是结构性产品，并非存款，也不保本。市况平稳时有机会获得票息；如果跌穿敲入价，则可能需要接货并损失本金。因此只应考虑三至五年用不上、即使波动也不影响公司和家人生活的闲置资金。我会先陪您逐个情景计算清楚，您完全理解并感到安心，再作决定；不适合也没有关系。」',
 t4P:'「欢迎您来港开展业务，初到新环境，事务繁多，辛苦了。开户之后，我会先陪您把三方面安顿好：收付款是否顺畅、汇率如何计算、闲置资金能否获得利息。先处理结算和存款安排，等业务运作顺畅、您和家人都适应下来，再慢慢商讨长期配置，不必一次决定所有事项。」',
-iceH:'新客户破冰话术',iceSub:'选择客户类型，即时生成切入话术建议',
+iceH:'新客户破冰话术',iceSub:'选择客户类型，即时生成切入话术建议 · 每周一至五早上按金融市场更新',
 iceQ1:'客户风格',iceG:'贴地',iceGd:'日常生意例子',iceV:'离地',iceVd:'宏观格局角度',
 iceQ2:'决策偏好',iceN:'喜欢看数字',iceNd:'具体利率与金额',iceF:'看感觉',iceFd:'安心、传承与关系',
 iceQ3:'产品方向',iceS:'短线产品',iceSd:'定期存款／SIP 方向',iceL:'长线产品',iceLd:'储蓄保险方向',
@@ -378,7 +387,7 @@ segH:'客群打法',s1H:'内地老板来港开公司',
 s1P:'先解决开户、结算、汇率和闲钱停泊；说话简短、结论先行，不要一次塞太多产品。信任建立后，再谈保险和 SIP。',
 s2H:'香港老板',s2P:'熟悉市场、重效率：直接给利率和到期安排，定存分段配合发薪、交租、报税时间表。',
 s3H:'贸易客户（少数）',s3P:'以结算存款和汇率为主；有真实贸易需要才提 LC，文件和条款以正式审批为准。',
-goodsH:'国际贸易货品现状',goodsSub:'谈生意时的切入话题，不是投资建议',gCol1:'货品',gCol2:'现状',gCol3:'RM 切入',
+goodsH:'国际贸易货品现状',goodsSub:'点按货品展开国际市场走势与寒暄开场白 · 每周一至五早上更新',gCol1:'货品',gCol2:'现状',gCol3:'RM 切入',
 g1H:'IC／半导体',g1P:'出口管制消息令芯片股受压，订单和价格波动大 <span class="tag">留意</span>',g1R:'问库存和收款期，闲钱不要绑太长',
 g2H:'衣物／纺织',g2P:'传统订单稳定，毛利受汇率和运费影响',g2R:'结算货币和汇率安排',
 g3H:'消费电子',g3P:'新品周期带动出货，年尾旺季后回落',g3R:'旺季收款停泊定存',
@@ -392,13 +401,22 @@ sipNote:'简化情景估算，不是产品条款：实际派息、自动赎回�
 compH:'合规提醒',
 comp1:'<b>先讲清楚再卖：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险是长期承诺，提前退保可能亏本金，非保证回报不要当保证讲；SIP 不保本、有发行人信用和流动性风险，只适合明白条款、承受得起损失的客户。',
 comp2:'不要承诺回报、不要用「稳赚」字眼；所有产品以正式产品文件、条款细则和适当性评估为准。',
-footer:'本页为分享版策略摘要，内容更新日期：2026年12月23日。「今日晨会」每周一至五早上更新；市场报价为2026年12月22日收盘数据，来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+footer:'本页为分享版策略摘要，内容更新日期：2026年12月23日。「今日晨会」、话术与贸易货品走势每周一至五早上按金融市场更新；市场报价为2026年12月22日收盘数据，来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+talkSub:'每周一至五早上按金融市场更新',talkMarketTag:'今日市场切入 · 2026年12月23日',
+talkMarket:'假期前交投偏静，恒生指数微升，美股与金价回落；美元利率仍处高位。今日表达重点：不必追逐短期波动，先锁定定期存款利率，假期后再检视部署。',
+goodsTrendH:'国际市场走势',goodsChatH:'寒暄开场白',goodsRmH:'RM 切入角度',
+goodsSrc:'走势更新：2026年12月23日，综合公开行业数据与报道；每周一至五早上随晨会一并更新。资料只供寒暄参考，并非投资建议。',
 depInterest:'预计利息',depTotal:'到期本利合计：',months:'个月',annualRateWord:'年利率',
 sipItem:'项目',sipAmount:'金额',sipCoupon:'假设票息合计',sipPrincipalBack:'到期本金返还',sipTotalPnl:'合计／盈亏',
 sipNoteKnockedBack:'曾敲入但到期回到行使价或以上：本金全数返还（简化假设）。',
 sipNoteNoKnock:'未敲入：本金全数返还。',
 sipNoteLoss:'敲入而且到期低于行使价：按比例接货／现金结算，本金受损。'
 }};
+/* 每日排程更新：破冰話術「今日市場切入」只需替換此處繁簡標籤日期及各一句，八種組合共用 */
+var ICE_MARKET={
+hant:{tag:'今日市場切入 · 2026年12月23日',s:'「今日市況方面，假期前交投偏靜，恒生指數微升、美股與金價回落，美元利率仍處高位；先向您問候一聲，公司與家人近來都好嗎，今日無須追逐短期波動，先把資金安排穩妥，便可安心過節。」'},
+hans:{tag:'今日市场切入 · 2026年12月23日',s:'「今日市况方面，假期前交投偏静，恒生指数微升、美股与金价回落，美元利率仍处高位；先向您问候一声，公司与家人近来都好吗，今日不必追逐短期波动，先把资金安排稳妥，便可安心过节。」'}
+};
 var ICE={
 hant:{
 'gns':{a:'切入角度：貼地 · 看數字 · 短線',s:'「您好，很高興認識您。先了解一下，您公司近來業務是否順利？每月收付款大約多少，賬戶內通常保留多少閒置資金？舉例而言，100萬港元如三個月無須動用，存放活期利息接近零；改為定期存款，按年利率3.5%計算，三個月約有8,750港元利息（實際利率以正式報價為準）。我可按您的收款、付款與家人需要計算分段安排，數字清楚後，您再慢慢決定。」',n:'先關心未來三個月公司與家庭的最大支出及日期，再現場以定期存款試算展示分段到期安排，讓客戶無壓力地比較。'},
@@ -420,12 +438,43 @@ hans:{
 'vfs':{a:'切入角度：离地 · 看感觉 · 短线',s:'「您好，市场消息每天变化，您最需要的或许是一份确定与安心。与其追逐市况，不如先把闲置资金安排妥当：定期存款锁定利率、到期时间配合业务与家庭需要，让您在波动环境中保持主动，也多留时间陪伴家人。待市况明朗，再研究其他部署，节奏由您掌握。」',n:'先完成定期存款分段安排，约定下一次检视市况的时间，保持联系而不施加压力。'},
 'vfl':{a:'切入角度：离地 · 看感觉 · 长线',s:'「您好，企业规模扩大之后，思考的不只是今年盈利，而是家人生活如何安稳、财富如何延续至下一代。香港作为国际金融中心，优势在于制度稳定与产品选择多元。储蓄保险正是为长期传承而设：把部分财富与生意风险分隔，让家人安排不受生意周期影响；同时要清楚，非保证回报并非保证，提前退保可能损失本金。这方面值得提早规划，慢慢商讨。」',n:'邀约深入交流传承目标与家族安排，再按需要介绍储蓄保险计划文件，预留时间让家人共同参与。'}
 }};
+
+var GOODS={
+hant:[
+{h:'IC／半導體',s:'出口管制趨嚴，記憶體價格分化',trend:'截至2026年12月23日：美國背面供電技術出口管制於12月15日生效，設計軟件與製程配方須取得許可，晶片本身不在管制範圍；對華半導體管制維持不變。價格方面，DRAM合約價仍高企，NAND與DDR現貨價近日回落，AI相關需求強、消費需求偏弱，訂單與價格波動較大。',chat:'「近來晶片管制消息較多，您公司的訂單與交貨期有否受影響？庫存安排是否需要調整？」',rm:'詢問庫存與收款期；閒置資金不宜鎖定過長，先以短期定期存款分段停泊，保留應付價格與訂單變化的彈性。',src:'https://www.vlsi.kr/zh-tw/daily-silicon-2026-12-15-zh-tw/',srcN:'行業報道（12月15日）'},
+{h:'衣物／紡織',s:'外需有韌性，訂單小批量、快翻單',trend:'截至2026年12月23日：11月紡織服裝出口按年增長8.9%，外需仍有韌性；惟國際棉價高位震盪，內地紗線庫存偏高、織布開機率偏低，買家傾向小批量、快翻單，毛利同時受匯率與運費影響。',chat:'「近來海外訂單是否以小批量、快翻單為主？棉價與匯率對毛利的影響大嗎？」',rm:'由結算貨幣與匯率安排切入；收款後預留採購資金，其餘閒置資金分段存放定期存款。',src:'http://ctc.webtex.cn/info/2026-12-22@736396.htm',srcN:'第一紡織網（12月22日）'},
+{h:'消費電子',s:'手機、PC出貨回落，AI伺服器強勁',trend:'截至2026年12月23日：機構預測2026年全球智能手機與PC出貨均錄得雙位數跌幅，記憶體成本上升推高售價，低端機型受壓最明顯；相反AI伺服器出貨大幅增長，帶動零部件與組裝收入。年末旺季後，傳統消費電子出貨預計回落。',chat:'「今年手機與電腦需求偏弱，但AI伺服器很旺，您公司的產品組合有否跟隨轉變？旺季收款情況如何？」',rm:'旺季收款先停泊於定期存款；如客戶涉及AI供應鏈，詢問擴產與收款安排，再商討資金分段。',src:'https://www.xueqiu.com/6920840727/420066484',srcN:'IDC預測整理（12月2日）'},
+{h:'新能源',s:'光伏價格戰持續，電池價格止跌回升',trend:'截至2026年12月23日：光伏主產業鏈價格仍在下行、成交僵持，行業推動「反內卷」與高功率組件；電池方面，2026年全球電池組均價按年上升5%至每kWh 117美元，儲能需求強勁，中國仍為全球價格最低市場。電動車銷量保持增長但增速放緩。',chat:'「光伏價格戰仍未結束，儲能需求卻很旺，您公司近來是偏向守毛利，還是搶訂單？收款期有否拉長？」',rm:'現金流保持保守，以存款為基礎；收款期拉長時，定期存款年期宜短、分段到期，避免資金被鎖定。',src:'https://www.inside.com.tw/article/43071-ev-battery-prices-increase-bnef-report',srcN:'BNEF電池價格調查（12月1日）'},
+{h:'機械設備',s:'全球製造業擴張放緩，裝備製造較穩',trend:'截至2026年12月23日：11月全球製造業PMI為52.4，連續16個月高於50但增速放緩；中國裝備製造業PMI為50.3%、專用設備生產與訂單指數高於54%，表現優於整體製造業。美國12月製造業產出轉弱，海外訂單仍需留意。',chat:'「全球製造業仍在擴張，但美國需求近日轉弱，您公司的海外訂單與交貨期近況如何？」',rm:'訂單周期長、金額大且分期收款：以分段定期存款配合收款與付款時間，預留營運資金。',src:'https://xinray.tech/news/chinas-november-pmi-at-49-4-why-equipment-manufacturing-kept-expanding/',srcN:'中國11月PMI分析（11月30日數據）'},
+{h:'日用消費品',s:'旺季備貨後增速放緩，周轉仍快',trend:'截至2026年12月23日：11月五大類非耐用消費品出口按年增長8.6%，較9至10月明顯放緩，反映「黑五」與聖誕旺季提前備貨後補庫需求下降；內地11月社會消費品零售按年增長0.5%，需求平穩但未見強勁復甦，量大而毛利較薄的格局未變。',chat:'「聖誕旺季備貨過後，近來補庫訂單是否放緩？您公司周轉與收款還順暢嗎？」',rm:'以結算效率與賬戶利率切入；周轉快的資金以活期加短期定期存款組合，兼顧流動性與利息。',src:'https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcqznp5989204.shtml',srcN:'11月出口數據分析（12月10日）'}
+],
+hans:[
+{h:'IC／半导体',s:'出口管制趋严，存储价格分化',trend:'截至2026年12月23日：美国背面供电技术出口管制于12月15日生效，设计软件与制程配方须取得许可，芯片本身不在管制范围；对华半导体管制维持不变。价格方面，DRAM合约价仍高企，NAND与DDR现货价近日回落，AI相关需求强、消费需求偏弱，订单与价格波动较大。',chat:'「近来芯片管制消息较多，您公司的订单与交货期有否受影响？库存安排是否需要调整？」',rm:'询问库存与收款期；闲置资金不宜锁定过长，先以短期定期存款分段停泊，保留应付价格与订单变化的弹性。',src:'https://www.vlsi.kr/zh-tw/daily-silicon-2026-12-15-zh-tw/',srcN:'行业报道（12月15日）'},
+{h:'衣物／纺织',s:'外需有韧性，订单小批量、快翻单',trend:'截至2026年12月23日：11月纺织服装出口同比增长8.9%，外需仍有韧性；惟国际棉价高位震荡，内地纱线库存偏高、织布开机率偏低，买家倾向小批量、快翻单，毛利同时受汇率与运费影响。',chat:'「近来海外订单是否以小批量、快翻单为主？棉价与汇率对毛利的影响大吗？」',rm:'由结算货币与汇率安排切入；收款后预留采购资金，其余闲置资金分段存放定期存款。',src:'http://ctc.webtex.cn/info/2026-12-22@736396.htm',srcN:'第一纺织网（12月22日）'},
+{h:'消费电子',s:'手机、PC出货回落，AI服务器强劲',trend:'截至2026年12月23日：机构预测2026年全球智能手机与PC出货均录得双位数跌幅，存储成本上升推高售价，低端机型受压最明显；相反AI服务器出货大幅增长，带动零部件与组装收入。年尾旺季后，传统消费电子出货预计回落。',chat:'「今年手机与电脑需求偏弱，但AI服务器很旺，您公司的产品组合有否跟随转变？旺季收款情况如何？」',rm:'旺季收款先停泊于定期存款；如客户涉及AI供应链，询问扩产与收款安排，再商讨资金分段。',src:'https://www.xueqiu.com/6920840727/420066484',srcN:'IDC预测整理（12月2日）'},
+{h:'新能源',s:'光伏价格战持续，电池价格止跌回升',trend:'截至2026年12月23日：光伏主产业链价格仍在下行、成交僵持，行业推动「反内卷」与高功率组件；电池方面，2026年全球电池组均价同比上升5%至每kWh 117美元，储能需求强劲，中国仍为全球价格最低市场。电动车销量保持增长但增速放缓。',chat:'「光伏价格战仍未结束，储能需求却很旺，您公司近来是偏向守毛利，还是抢订单？收款期有否拉长？」',rm:'现金流保持保守，以存款为基础；收款期拉长时，定期存款期限宜短、分段到期，避免资金被锁定。',src:'https://www.inside.com.tw/article/43071-ev-battery-prices-increase-bnef-report',srcN:'BNEF电池价格调查（12月1日）'},
+{h:'机械设备',s:'全球制造业扩张放缓，装备制造较稳',trend:'截至2026年12月23日：11月全球制造业PMI为52.4，连续16个月高于50但增速放缓；中国装备制造业PMI为50.3%、专用设备生产与订单指数高于54%，表现优于整体制造业。美国12月制造业产出转弱，海外订单仍需留意。',chat:'「全球制造业仍在扩张，但美国需求近日转弱，您公司的海外订单与交货期近况如何？」',rm:'订单周期长、金额大且分期收款：以分段定期存款配合收款与付款时间，预留营运资金。',src:'https://xinray.tech/news/chinas-november-pmi-at-49-4-why-equipment-manufacturing-kept-expanding/',srcN:'中国11月PMI分析（11月30日数据）'},
+{h:'日用消费品',s:'旺季备货后增速放缓，周转仍快',trend:'截至2026年12月23日：11月五大类非耐用消费品出口同比增长8.6%，较9至10月明显放缓，反映「黑五」与圣诞旺季提前备货后补库需求下降；内地11月社会消费品零售同比增长0.5%，需求平稳但未见强劲复苏，量大而毛利较薄的格局未变。',chat:'「圣诞旺季备货过后，近来补库订单是否放缓？您公司周转与收款还顺畅吗？」',rm:'以结算效率与账户利率切入；周转快的资金以活期加短期定期存款组合，兼顾流动性与利息。',src:'https://finance.sina.com.cn/stock/stockzmt/2026-12-10/doc-inkcqznp5989204.shtml',srcN:'11月出口数据分析（12月10日）'}
+]};
+function renderGoods(){
+ var t=T[lang];
+ document.getElementById('goodsList').innerHTML=GOODS[lang].map(function(g){
+  return '<details class="good"><summary><span><span class="gt">'+g.h+'</span><span class="gs">'+g.s+'</span></span><span class="chev">▾</span></summary>'+
+  '<div class="goodbody"><h4>'+t.goodsTrendH+'</h4><p>'+g.trend+'</p>'+
+  '<h4>'+t.goodsChatH+'</h4><p class="script">'+g.chat+'</p>'+
+  '<h4>'+t.goodsRmH+'</h4><p>'+g.rm+'</p>'+
+  '<p class="src"><a href="'+g.src+'" target="_blank" rel="noopener">'+g.srcN+'</a></p></div></details>';
+ }).join('');
+}
+
 var lang='hant';
 try{var saved=localStorage.getItem('rm-lang');if(saved==='hans'||saved==='hant')lang=saved;}catch(e){}
 var ice={style:'g',pref:'n',horizon:'s'};
 function renderIce(){
  var item=ICE[lang][ice.style+ice.pref+ice.horizon];
  document.getElementById('iceAngle').textContent=item.a;
+ document.getElementById('iceMarketTag').textContent=ICE_MARKET[lang].tag;
+ document.getElementById('iceMarket').textContent=ICE_MARKET[lang].s;
  document.getElementById('iceScript').textContent=item.s;
  document.getElementById('iceNext').textContent=item.n;
  document.querySelectorAll('[data-ice]').forEach(function(btn){
@@ -466,7 +515,7 @@ function applyLang(next){
   btn.setAttribute('aria-pressed',btn.getAttribute('data-lang')===lang?'true':'false');
  });
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();renderIce();
+ dep();sip();renderIce();renderGoods();
 }
 document.querySelectorAll('[data-lang]').forEach(function(btn){
  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
@@ -480,6 +529,7 @@ applyLang(lang);
 document.querySelectorAll('[data-copy]').forEach(function(btn){
  btn.addEventListener('click',function(){
   var txt=btn.parentElement.querySelector('.script').textContent;
+  if(btn.getAttribute('data-copy-market'))txt=ICE_MARKET[lang].s+'\n'+txt;
   if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){btn.textContent=T[lang].copied;setTimeout(function(){btn.textContent=T[lang][btn.getAttribute('data-i18n')]||T[lang].copy},1500)});}
  });
 });
