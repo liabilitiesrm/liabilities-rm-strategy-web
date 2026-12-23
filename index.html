@@ -92,11 +92,17 @@ th{color:var(--mut);font-weight:600}
 .headrow{display:flex;gap:14px;align-items:center}
 .brandlogo{flex:0 0 56px;width:56px;height:56px}
 .brandlogo svg{width:56px;height:56px;display:block;border-radius:14px}
-.briefhead button{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;text-align:left;padding:0;cursor:pointer}
-.briefhead button:hover{background:transparent;color:var(--gold)}
-.briefchev{flex:0 0 auto;color:var(--gold);font-size:20px;line-height:1;transition:transform .2s}
-.briefhead button[aria-expanded="false"] .briefchev{transform:rotate(-90deg)}
-@media(prefers-reduced-motion:reduce){.briefchev{transition:none}}
+.briefhead button{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;border-radius:12px;color:inherit;font:inherit;font-weight:700;text-align:left;padding:6px 4px;cursor:pointer}
+.briefhead button:hover{background:var(--chip);color:var(--gold)}
+.briefhead button:active{background:var(--chip)}
+.briefchevwrap{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px}
+.brieflabel{font-size:13.5px;font-weight:700;color:var(--gold)}
+.briefchev{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#111;border:1.5px solid var(--goldbright);color:#e6c877;display:inline-flex;align-items:center;justify-content:center}
+.briefchevicon{display:block;font-size:30px;line-height:1;padding-bottom:5px;transition:transform .2s}
+.briefhead button:hover .briefchev{background:var(--goldbright);color:#111}
+.briefhead button[aria-expanded="true"] .briefchev{background:var(--goldbright);color:#111}
+.briefhead button[aria-expanded="false"] .briefchevicon{transform:rotate(-90deg)}
+@media(prefers-reduced-motion:reduce){.briefchevicon{transition:none}}
 .brief{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .brief .headline{font-size:19px;font-weight:700;line-height:1.4;margin:8px 0 6px}
 .brief .detail{color:var(--mut);font-size:13.5px;margin:0}
@@ -187,9 +193,12 @@ html.locked body{overflow:hidden}
 .biounlock:disabled{opacity:.55;cursor:wait}
 .biodivider{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:var(--mut);font-size:12.5px}
 .biodivider::before,.biodivider::after{content:"";flex:1;height:1px;background:var(--line)}
-.bioprompt{background:var(--card);border:1px solid var(--goldbright);border-radius:16px;padding:16px;margin:14px 0 4px}
-.bioprompt h3{margin:0 0 6px;font-size:16px}
+.bioprompt{background:var(--card);border:1.5px solid var(--goldbright);border-radius:16px;padding:16px;margin:14px 0 4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.bioprompt h3{margin:0 0 6px;font-size:17px}
 .bioprompt p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.65}
+#bioPromptEnableBtn,#bioEnableBtn{background:var(--goldbright);color:#111;border-color:var(--goldbright);font-weight:700;min-height:50px;padding:10px 22px;font-size:15.5px;display:inline-flex;align-items:center;gap:9px}
+#bioPromptEnableBtn:hover,#bioEnableBtn:hover{background:#111;color:#e6c877}
+#bioPromptEnableBtn:disabled,#bioEnableBtn:disabled{opacity:.55;cursor:wait}
 .biomsg{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--green)}
 .biomsg.err{color:var(--red)}
 .locknote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.65}
@@ -322,16 +331,16 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </nav>
 
 <div class="bioprompt" id="bioPrompt" hidden>
-<h3 data-l2="bioEnableTitle"></h3>
-<p data-l2="bioEnableDesc"></p>
+<h3 id="bioPromptTitle" data-l2="bioEnableTitle"></h3>
+<p id="bioPromptDesc" data-l2="bioEnableDesc"></p>
 <p class="biomsg" id="bioPromptMsg" role="status" aria-live="polite" hidden></p>
 <div class="ftpbtns">
-<button type="button" id="bioPromptEnableBtn" data-l2="bioEnableBtn"></button>
+<button type="button" id="bioPromptEnableBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9 10h.01M15 10h.01M12 10v3h-1"/><path d="M9.5 16.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/></svg><span data-l2="bioEnableBtn"></span></button>
 <button type="button" class="ghost" id="bioPromptLaterBtn" data-l2="bioLater"></button>
 </div>
 </div>
 
-<h2 id="brief" class="briefhead"><button type="button" id="briefToggle" aria-expanded="false" aria-controls="briefBody"><span data-i18n="briefH">今日晨會</span><span class="briefchev" aria-hidden="true">▾</span></button></h2>
+<h2 id="brief" class="briefhead"><button type="button" id="briefToggle" aria-expanded="false" aria-controls="briefBody"><span data-i18n="briefH">今日晨會</span><span class="briefchevwrap"><span class="brieflabel" id="briefToggleLabel">展開</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
 <div id="briefBody" hidden>
 <p class="sub" data-i18n="briefSub">2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準</p>
 <div class="brief">
@@ -544,7 +553,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <p class="ftpbackupdesc" id="bioSettingsDesc"></p>
 <p class="biomsg" id="bioSettingsMsg" role="status" aria-live="polite" hidden></p>
 <div class="ftpbtns">
-<button type="button" id="bioEnableBtn" data-l2="bioEnableBtn"></button>
+<button type="button" id="bioEnableBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9 10h.01M15 10h.01M12 10v3h-1"/><path d="M9.5 16.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9"/></svg><span data-l2="bioEnableBtn"></span></button>
 <button type="button" class="ghost" id="bioDisableBtn" data-l2="bioDisableBtn"></button>
 </div>
 </div>
@@ -583,7 +592,7 @@ histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本�
 h1:'大中華區 Liabilities RM 策略',
 intro:'面向來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
 navBrief:'今日晨會',navMarket:'市場報價',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
-briefH:'今日晨會',briefSub:'2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準',
+briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準',
 briefTag:'今日 headline',briefHeadline:'假期前市況偏靜，今日先鎖定利率、後作部署',
 briefDetail:'恒生指數微升0.07%至22,230，滬深300下跌0.78%、標普500下跌0.42%、金價下跌0.56%。假期前市況偏靜，無須追逐市況：先鎖定利率，再作部署。',
 briefOrderH:'今日主打次序',
@@ -656,7 +665,7 @@ histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本�
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
 navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
-briefH:'今日晨会',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月22日收盘为准',
+briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月22日收盘为准',
 briefTag:'今日 headline',briefHeadline:'假期前市况偏静，今天先锁定利息、后部署',
 briefDetail:'恒指微升0.07%至22,230，沪深300跌0.78%、标普500跌0.42%、金价跌0.56%。假期前市况偏静，不用追市：先锁定利息、再部署。',
 briefOrderH:'今日主打次序',
@@ -873,6 +882,7 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
  var tb=document.getElementById('toTopBtn');tb.setAttribute('aria-label',t.topLabel);tb.title=t.topLabel;
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
  dep();sip();renderIce();renderGoods();renderHistory();renderLock();renderFtpAll();
+ setBriefOpen(!document.getElementById('briefBody').hidden,false);
 }
 var histOverlay=document.getElementById('histOverlay'),histBtn=document.getElementById('histBtn');
 function setHistory(open){
@@ -925,9 +935,11 @@ bioFailed:'生物認證未完成或已取消，請再試一次，或輸入密碼
 bioSettingsTitle:'解鎖設定',bioEnableTitle:'啟用 Face ID／生物認證解鎖',
 bioEnableDesc:'啟用後，開啟本頁可使用這部裝置的 Face ID、指紋或裝置密碼解鎖，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定這部裝置，換機或清除瀏覽器資料後須重新啟用；登記資料只存於本機，不會上傳雲端，亦不會分享予創作者。',
 bioEnabledDesc:'這部裝置已啟用 Face ID／生物認證解鎖；本機密碼保留作後備。生物認證只綁定這部裝置，換機後須重新啟用，登記資料不會上傳。',
-bioEnableBtn:'啟用生物認證',bioDisableBtn:'停用生物認證',bioLater:'稍後',
+bioEnableBtn:'啟用生物認證',bioDisableBtn:'停用生物認證',bioLater:'稍後',bioClose:'知道了',
+bioEnabledTitle:'已啟用 Face ID／生物認證解鎖',
+bioUnsupported:'此瀏覽器不支援生物認證。請使用 iPhone Safari（或已加入主畫面的版本）開啟本頁再啟用；密碼解鎖不受影響。',
 bioEnrollDone:'已啟用生物認證，下次開啟本頁即可使用 Face ID／生物認證解鎖。',
-bioEnrollFailed:'未能啟用生物認證。請確認這部裝置已設定 Face ID／指紋並再試一次；密碼解鎖不受影響。',
+bioEnrollFailed:'未能啟用生物認證。請確認已在 iPhone Safari（或已加入主畫面的版本）開啟本頁、裝置已設定 Face ID／指紋，然後再試一次；密碼解鎖不受影響。',
 bioDisabledDone:'已停用這部裝置的生物認證解鎖，之後請輸入密碼；可隨時重新啟用。',
 lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除生物認證登記與本機 FTP 記錄。生物認證（如已啟用）只綁定這部裝置，登記資料只存於本機、不會上傳。',
 ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵的 FTP 與客戶利率，即時計算港幣 Revenue。記錄只存於這部裝置，不會上傳；FTP 不應向客戶展示。',
@@ -981,9 +993,11 @@ bioFailed:'生物认证未完成或已取消，请再试一次，或输入密码
 bioSettingsTitle:'解锁设定',bioEnableTitle:'启用 Face ID／生物认证解锁',
 bioEnableDesc:'启用后，打开本页可使用这台设备的 Face ID、指纹或设备密码解锁，无须每次输入密码；本机密码保留作后备。生物认证只绑定这台设备，换机或清除浏览器资料后须重新启用；登记资料只存于本机，不会上传云端，也不会分享予创作者。',
 bioEnabledDesc:'这台设备已启用 Face ID／生物认证解锁；本机密码保留作后备。生物认证只绑定这台设备，换机后须重新启用，登记资料不会上传。',
-bioEnableBtn:'启用生物认证',bioDisableBtn:'停用生物认证',bioLater:'稍后',
+bioEnableBtn:'启用生物认证',bioDisableBtn:'停用生物认证',bioLater:'稍后',bioClose:'知道了',
+bioEnabledTitle:'已启用 Face ID／生物认证解锁',
+bioUnsupported:'此浏览器不支持生物认证。请使用 iPhone Safari（或已加入主画面的版本）打开本页再启用；密码解锁不受影响。',
 bioEnrollDone:'已启用生物认证，下次打开本页即可使用 Face ID／生物认证解锁。',
-bioEnrollFailed:'未能启用生物认证。请确认这台设备已设定 Face ID／指纹并再试一次；密码解锁不受影响。',
+bioEnrollFailed:'未能启用生物认证。请确认已在 iPhone Safari（或已加入主画面的版本）打开本页、设备已设定 Face ID／指纹，然后再试一次；密码解锁不受影响。',
 bioDisabledDone:'已停用这台设备的生物认证解锁，之后请输入密码；可随时重新启用。',
 lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除生物认证登记与本机 FTP 记录。生物认证（如已启用）只绑定这台设备，登记资料只存于本机、不会上传。',
 ftpH:'FTP／Revenue（本机版）',ftpSub:'输入公司电邮的 FTP 与客户利率，即时计算港币 Revenue。记录只存于这台设备，不会上传；FTP 不应向客户展示。',
@@ -1038,22 +1052,39 @@ var memPw=null;
 function getPwRecord(){var raw=lsGet(PW_KEY);if(raw){try{var o=JSON.parse(raw);if(o&&o.salt&&o.hash)return o;}catch(e){}}return memPw;}
 var lockMode=getPwRecord()?'unlock':'setup';
 /* ---- Face ID／生物認證（WebAuthn，只綁這部裝置，登記只存本機） ---- */
-var bioSupported=false,bioBusy=false,bioMsgKey='',bioMsgErr=false;
+var bioBusy=false,bioMsgKey='',bioMsgErr=false,bioPromptDismissed=false;
+/* 只看 WebAuthn API 是否存在便提供入口：iPhone Safari／主畫面版本上
+   isUserVerifyingPlatformAuthenticatorAvailable() 可能誤報 false，
+   不以它收起入口；真的不能用時，按啟用會顯示提示，不會靜默消失。 */
+function bioApiAvailable(){
+ return window.isSecureContext!==false&&!!window.PublicKeyCredential&&!!navigator.credentials&&!!navigator.credentials.create&&!!navigator.credentials.get;
+}
+var bioSupported=bioApiAvailable();
 function getBioRecord(){var raw=lsGet(BIO_KEY);if(!raw)return null;try{var o=JSON.parse(raw);if(o&&o.id)return o;}catch(e){}return null;}
 function randBytes(n){var a=new Uint8Array(n);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<n;i++)a[i]=Math.floor(Math.random()*256);return a;}
 function bufToB64url(buf){var bytes=new Uint8Array(buf),bin='';for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function b64urlToBuf(str){var b64=String(str).replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';var bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes.buffer;}
 function setBioMsg(key,err){bioMsgKey=key||'';bioMsgErr=!!err;}
 function renderBio(){
+ bioSupported=bioApiAvailable();
  var enrolled=!!getBioRecord();
  var locked=document.documentElement.classList.contains('locked');
- var showUnlock=bioSupported&&enrolled&&lockMode==='unlock';
+ /* 已啟用就一定在密碼畫面顯示 Face ID 解鎖掣，不受支援偵測影響 */
+ var showUnlock=enrolled&&lockMode==='unlock';
  document.getElementById('bioUnlockBtn').hidden=!showUnlock;
  document.getElementById('bioDivider').hidden=!showUnlock;
  document.getElementById('bioUnlockBtn').disabled=bioBusy;
- var dismissed=lsGet(BIO_DISMISS_KEY)==='1';
- document.getElementById('bioPrompt').hidden=!(bioSupported&&!enrolled&&!dismissed&&!locked&&!!getPwRecord());
- document.getElementById('bioSettingsBox').hidden=!bioSupported;
+ /* 已 set 密碼但未啟用：解鎖後頁頂一定有啟用入口（不論是否首次 set 密碼，
+    亦不受舊版「稍後」記錄影響；「稍後」只收起今次開啟）。啟用成功後
+    入口短暫保留顯示成功訊息，按「知道了」收起。 */
+ var showPrompt=!locked&&!!getPwRecord()&&!bioPromptDismissed&&((!enrolled&&bioSupported)||bioMsgKey==='bioEnrollDone');
+ document.getElementById('bioPrompt').hidden=!showPrompt;
+ document.getElementById('bioPromptTitle').textContent=enrolled?L('bioEnabledTitle'):L('bioEnableTitle');
+ document.getElementById('bioPromptDesc').textContent=enrolled?L('bioEnabledDesc'):L('bioEnableDesc');
+ document.getElementById('bioPromptEnableBtn').hidden=enrolled;
+ document.getElementById('bioPromptLaterBtn').textContent=enrolled?L('bioClose'):L('bioLater');
+ /* 設定區入口永遠顯示；不支援的瀏覽器按啟用會出提示，不會消失 */
+ document.getElementById('bioSettingsBox').hidden=false;
  document.getElementById('bioSettingsDesc').textContent=enrolled?L('bioEnabledDesc'):L('bioEnableDesc');
  document.getElementById('bioEnableBtn').hidden=enrolled;
  document.getElementById('bioDisableBtn').hidden=!enrolled;
@@ -1066,15 +1097,14 @@ function renderBio(){
  });
 }
 function checkBioSupport(){
- if(window.isSecureContext===false||!window.PublicKeyCredential||!navigator.credentials||!navigator.credentials.create||!navigator.credentials.get||typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable!=='function')return;
- try{
-  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(ok){
-   bioSupported=!!ok;if(bioSupported)renderLock();
-  }).catch(function(){});
- }catch(e){}
+ /* 同步判斷，開頁即知：有 PublicKeyCredential 就顯示入口俾用戶試，
+    不等 isUserVerifyingPlatformAuthenticatorAvailable()（iPhone 上會誤判）。 */
+ bioSupported=bioApiAvailable();
+ renderLock();
 }
 function enrollBio(){
- if(!bioSupported||bioBusy)return;
+ if(bioBusy)return;
+ if(!bioApiAvailable()){setBioMsg('bioUnsupported',true);renderBio();return;}
  bioBusy=true;setBioMsg('');renderBio();
  var opts={publicKey:{
   challenge:randBytes(32),
@@ -1084,9 +1114,14 @@ function enrollBio(){
   authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged',requireResidentKey:false},
   attestation:'none',timeout:60000
  }};
- navigator.credentials.create(opts).then(function(cred){
+ var createPromise;
+ try{createPromise=navigator.credentials.create(opts);}catch(e){
+  bioBusy=false;setBioMsg('bioEnrollFailed',true);renderBio();return;
+ }
+ createPromise.then(function(cred){
   bioBusy=false;
   if(cred&&cred.rawId&&lsSet(BIO_KEY,JSON.stringify({v:1,id:bufToB64url(cred.rawId),createdAt:new Date().toISOString()}))){
+   bioPromptDismissed=false;
    setBioMsg('bioEnrollDone',false);
   }else{
    lsDel(BIO_KEY);setBioMsg('bioEnrollFailed',true);
@@ -1098,15 +1133,22 @@ function enrollBio(){
 }
 function unlockWithBio(){
  var rec=getBioRecord();
- if(!bioSupported||!rec||bioBusy)return;
+ if(!rec||bioBusy)return;
+ if(!bioApiAvailable()){lockError(L('bioFailed'));return;}
  var credId;
  try{credId=b64urlToBuf(rec.id);}catch(e){lockError(L('bioFailed'));return;}
  bioBusy=true;lockError('');renderBio();
- navigator.credentials.get({publicKey:{
-  challenge:randBytes(32),
-  allowCredentials:[{id:credId,type:'public-key',transports:['internal']}],
-  userVerification:'required',timeout:60000
- }}).then(function(assertion){
+ var getPromise;
+ try{
+  getPromise=navigator.credentials.get({publicKey:{
+   challenge:randBytes(32),
+   allowCredentials:[{id:credId,type:'public-key',transports:['internal']}],
+   userVerification:'required',timeout:60000
+  }});
+ }catch(e){
+  bioBusy=false;renderBio();lockError(L('bioFailed'));return;
+ }
+ getPromise.then(function(assertion){
   bioBusy=false;
   if(assertion&&assertion.rawId&&bufToB64url(assertion.rawId)===rec.id){closeLock();}
   else{renderBio();lockError(L('bioFailed'));}
@@ -1115,7 +1157,7 @@ function unlockWithBio(){
  });
 }
 function disableBio(){
- lsDel(BIO_KEY);lsSet(BIO_DISMISS_KEY,'1');setBioMsg('bioDisabledDone',false);renderBio();
+ lsDel(BIO_KEY);bioPromptDismissed=true;setBioMsg('bioDisabledDone',false);renderBio();
 }
 
 function randSalt(){var a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
@@ -1139,7 +1181,7 @@ function renderLock(){
   var v=L2[lang][el.getAttribute('data-l2')];if(v!=null)el.innerHTML=v;
  });
  var setup=lockMode==='setup';
- document.getElementById('lockSub').textContent=setup?L('lockSetupSub'):((bioSupported&&getBioRecord())?L('lockUnlockBioSub'):L('lockUnlockSub'));
+ document.getElementById('lockSub').textContent=setup?L('lockSetupSub'):(getBioRecord()?L('lockUnlockBioSub'):L('lockUnlockSub'));
  document.getElementById('pw2Wrap').hidden=!setup;
  document.getElementById('lockSubmit').textContent=setup?L('setupBtn'):L('unlockBtn');
  document.getElementById('forgotBtn').hidden=setup;
@@ -1164,7 +1206,7 @@ function closeLock(){
  lockError('');renderBio();
 }
 function clearLocalData(){
- lsDel(PW_KEY);lsDel(FTP_KEY);lsDel(BIO_KEY);lsDel(BIO_DISMISS_KEY);memPw=null;setBioMsg('');
+ lsDel(PW_KEY);lsDel(FTP_KEY);lsDel(BIO_KEY);lsDel(BIO_DISMISS_KEY);memPw=null;bioPromptDismissed=false;setBioMsg('');
  ftpEntries=[];ftpEditingId=null;ftpConfirmDeleteId=null;ftpConfirmCopy=false;ftpConfirmClear=false;
  ftpPendingImport=null;ftpBackupMsgKey='';ftpBackupMsgVars=null;ftpBackupMsgErr=false;
  var bf=document.getElementById('ftpImportFile');if(bf)bf.value='';
@@ -1204,11 +1246,13 @@ document.getElementById('bioUnlockBtn').addEventListener('click',unlockWithBio);
 document.getElementById('bioPromptEnableBtn').addEventListener('click',enrollBio);
 document.getElementById('bioEnableBtn').addEventListener('click',enrollBio);
 document.getElementById('bioDisableBtn').addEventListener('click',disableBio);
-document.getElementById('bioPromptLaterBtn').addEventListener('click',function(){lsSet(BIO_DISMISS_KEY,'1');setBioMsg('');renderBio();});
+/* 「稍後」／「知道了」只收起今次開啟，下次解鎖後入口會再出現，直至啟用為止 */
+document.getElementById('bioPromptLaterBtn').addEventListener('click',function(){bioPromptDismissed=true;setBioMsg('');renderBio();});
 /* ---- 今日晨會摺疊（預設收起，記住選擇） ---- */
 function setBriefOpen(open,save){
  document.getElementById('briefBody').hidden=!open;
  document.getElementById('briefToggle').setAttribute('aria-expanded',open?'true':'false');
+ document.getElementById('briefToggleLabel').textContent=open?T[lang].briefCollapse:T[lang].briefExpand;
  if(save)lsSet('rm-brief-open',open?'1':'0');
 }
 setBriefOpen(lsGet('rm-brief-open')==='1',false);
