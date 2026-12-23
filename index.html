@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" id="favicon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%23f4f5f6%22%2F%3E%3Cpolygon%20points%3D%2237%2C17%2068%2C48%2037%2C79%206%2C48%22%20fill%3D%22%23004b7f%22%2F%3E%3Cpolygon%20points%3D%2259%2C25%2090%2C56%2059%2C87%2028%2C56%22%20fill%3D%22%23909090%22%2F%3E%3C%2Fsvg%3E">
 <title>大中華區 Liabilities RM 策略（分享版）</title>
 <style>
 :root{--bg:#eef2f5;--card:#fff;--ink:#14232e;--mut:#5b6d7a;--line:#d7e0e7;--navy:#0d2f45;--teal:#0e7c7b;--gold:#b8862b;--up:#c0392b;--dn:#1e7d46;--chip:#e3edf3}
@@ -54,8 +54,8 @@ th{color:var(--mut);font-weight:600}
 .warn{border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--card);font-size:13.5px;color:var(--mut)}
 .warn b{color:var(--ink)}
 .headrow{display:flex;gap:14px;align-items:center}
-#logoPreview{flex:0 0 56px;width:56px;height:56px}
-#logoPreview svg{width:56px;height:56px;display:block;border-radius:14px}
+.brandlogo{flex:0 0 56px;width:56px;height:56px}
+.brandlogo svg{width:56px;height:56px;display:block;border-radius:14px}
 .brief{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .brief .headline{font-size:19px;font-weight:700;line-height:1.4;margin:8px 0 6px}
 .brief .detail{color:var(--mut);font-size:13.5px;margin:0}
@@ -67,15 +67,6 @@ th{color:var(--mut);font-weight:600}
 .briefbox li{margin:5px 0}
 .briefbox b{color:var(--ink)}
 .brief .script{margin:14px 0 10px}
-.logogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:640px){.logogrid{grid-template-columns:repeat(3,1fr)}}
-.logocard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
-.logocard.selected{border-color:var(--teal)}
-.logocard svg{width:84px;height:84px;display:block;margin:0 auto 10px}
-.logocard h3{margin:0 0 4px;font-size:15px}
-.logocard p{margin:0 0 12px;color:var(--mut);font-size:12.5px;line-height:1.5;min-height:38px}
-.logocard button{width:100%;min-height:44px}
-#logoStatus{color:var(--mut);font-size:13px;margin-top:12px}
 footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </style>
 </head>
@@ -90,7 +81,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </div>
 </div>
 <div class="headrow">
-<div id="logoPreview" aria-hidden="true"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#101418"/><path d="M48 13 L75 23 V48 C75 67 63 78 48 85 C33 78 21 67 21 48 V23 Z" fill="none" stroke="#c9a227" stroke-width="5"/><path d="M38 31 V63 H61" fill="none" stroke="#e8c766" stroke-width="7"/></svg></div>
+<div class="brandlogo" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="Liabilities RM"><rect width="96" height="96" rx="20" fill="#f4f5f6"/><polygon points="37,17 68,48 37,79 6,48" fill="#004b7f"/><polygon points="59,25 90,56 59,87 28,56" fill="#909090"/></svg></div>
 <div>
 <h1 data-i18n="h1">大中華區 Liabilities RM 策略</h1>
 <p data-i18n="intro">俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。</p>
@@ -99,7 +90,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </header>
 
 <nav>
-<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">呢排主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a><a href="#logo" data-i18n="navLogo">Logo 建議</a>
+<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">呢排主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
 <h2 id="brief" data-i18n="briefH">今日晨會</h2>
@@ -213,42 +204,6 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <p style="margin:0" data-i18n="comp2">唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。</p>
 </div>
 
-<h2 id="logo" data-i18n="logoH">App Logo 新建議</h2>
-<p class="sub" data-i18n="logoSub">之前嗰批太柔，呢批行硬朗、簡潔、黑金／深色路線。撳「預覽」可以即刻套用到頁首睇效果，揀好話我知編號就得。</p>
-<div class="logogrid">
-<div class="logocard" data-logo-card>
-<svg viewBox="0 0 96 96" role="img" aria-label="金庫盾"><rect width="96" height="96" rx="20" fill="#101418"/><path d="M48 13 L75 23 V48 C75 67 63 78 48 85 C33 78 21 67 21 48 V23 Z" fill="none" stroke="#c9a227" stroke-width="5"/><path d="M38 31 V63 H61" fill="none" stroke="#e8c766" stroke-width="7"/></svg>
-<h3 data-i18n="logo1H">1 · 金庫盾</h3><p data-i18n="logo1P">黑金盾形加 L 字，守財、穩重，私人銀行感最強。</p>
-<button type="button" class="ghost" aria-pressed="false" data-i18n="logoPreviewBtn">預覽</button>
-</div>
-<div class="logocard" data-logo-card>
-<svg viewBox="0 0 96 96" role="img" aria-label="峻峰"><rect width="96" height="96" rx="20" fill="#0d2f45"/><polygon points="12,76 40,28 55,52 65,38 84,76" fill="#e8f0f5"/><polygon points="40,28 48,42 32,42" fill="#c9a227"/><rect x="12" y="76" width="72" height="4" fill="#c9a227"/></svg>
-<h3 data-i18n="logo2H">2 · 峻峰</h3><p data-i18n="logo2P">深藍底白色山峰，登高、資產向上，簡潔硬朗。</p>
-<button type="button" class="ghost" aria-pressed="false" data-i18n="logoPreviewBtn">預覽</button>
-</div>
-<div class="logocard" data-logo-card>
-<svg viewBox="0 0 96 96" role="img" aria-label="朱印存"><rect width="96" height="96" rx="14" fill="#b3312a"/><rect x="10" y="10" width="76" height="76" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.85"/><text x="48" y="67" text-anchor="middle" font-size="46" font-weight="700" fill="#ffffff" font-family="'Songti TC','STSong','SimSun',serif">存</text></svg>
-<h3 data-i18n="logo3H">3 · 朱印「存」</h3><p data-i18n="logo3P">紅色印章配「存」字，中式權威感，記認度最高。</p>
-<button type="button" class="ghost" aria-pressed="false" data-i18n="logoPreviewBtn">預覽</button>
-</div>
-<div class="logocard" data-logo-card>
-<svg viewBox="0 0 96 96" role="img" aria-label="城垣天際線"><rect width="96" height="96" rx="20" fill="#151a1e"/><g fill="#e8f0f5"><rect x="14" y="50" width="12" height="32"/><rect x="28" y="34" width="14" height="48"/><rect x="44" y="44" width="10" height="38"/><rect x="56" y="26" width="16" height="56"/><rect x="74" y="54" width="10" height="28"/></g><g fill="#e8c766"><rect x="18" y="58" width="3" height="4"/><rect x="32" y="42" width="3" height="4"/><rect x="37" y="52" width="3" height="4"/><rect x="60" y="36" width="3" height="4"/><rect x="65" y="48" width="3" height="4"/><rect x="60" y="60" width="3" height="4"/></g><rect x="12" y="82" width="72" height="3" fill="#c9a227"/></svg>
-<h3 data-i18n="logo4H">4 · 城垣天際線</h3><p data-i18n="logo4P">黑底方塊大廈，香港金融中心感，現代建築風。</p>
-<button type="button" class="ghost" aria-pressed="false" data-i18n="logoPreviewBtn">預覽</button>
-</div>
-<div class="logocard" data-logo-card>
-<svg viewBox="0 0 96 96" role="img" aria-label="北針"><rect width="96" height="96" rx="20" fill="#0b3434"/><circle cx="48" cy="48" r="33" fill="none" stroke="#7fc4bd" stroke-width="3"/><polygon points="70,18 55,55 41,41" fill="#e8c766"/><polygon points="26,78 41,41 55,55" fill="#dfe9ec"/><circle cx="48" cy="48" r="4" fill="#0b3434" stroke="#e8c766" stroke-width="2"/></svg>
-<h3 data-i18n="logo5H">5 · 北針</h3><p data-i18n="logo5P">深青羅盤針，策略導向、指方向，唔花巧。</p>
-<button type="button" class="ghost" aria-pressed="false" data-i18n="logoPreviewBtn">預覽</button>
-</div>
-<div class="logocard" data-logo-card>
-<svg viewBox="0 0 96 96" role="img" aria-label="三階翼"><rect width="96" height="96" rx="20" fill="#241114"/><polyline points="22,36 48,22 74,36" fill="none" stroke="#e8c766" stroke-width="8"/><polyline points="22,54 48,40 74,54" fill="none" stroke="#c9a227" stroke-width="8"/><polyline points="22,72 48,58 74,72" fill="none" stroke="#8a6d1f" stroke-width="8"/></svg>
-<h3 data-i18n="logo6H">6 · 三階翼</h3><p data-i18n="logo6P">黑紅底金色階級紋，進取、有紀律感，似軍階徽章。</p>
-<button type="button" class="ghost" aria-pressed="false" data-i18n="logoPreviewBtn">預覽</button>
-</div>
-</div>
-<p id="logoStatus" aria-live="polite" data-i18n="logoStatusDefault">未揀 — 頁首暫時顯示第 1 款預覽。</p>
-
 <footer data-i18n="footer">
 本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」逢星期一至五朝早更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，唔構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
 </footer>
@@ -260,7 +215,7 @@ title:'大中華區 Liabilities RM 策略（分享版）',
 badge:'分享版 · 內容更新：2026年12月23日',
 h1:'大中華區 Liabilities RM 策略',
 intro:'俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。',
-navBrief:'今日晨會',navMarket:'市場報價',navPush:'呢排主打',navTalk:'30 秒話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',navLogo:'Logo 建議',
+navBrief:'今日晨會',navMarket:'市場報價',navPush:'呢排主打',navTalk:'30 秒話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
 briefH:'今日晨會',briefSub:'2026年12月23日（星期三）· 逢星期一至五朝早更新 · 以12月22日收市為準',
 briefTag:'今日 headline',briefHeadline:'假期前市靜，今日先鎖息、後部署',
 briefDetail:'恒指微升0.07%至22,230，滬深300跌0.78%、標普500跌0.42%、金價跌0.56%。假期前市況偏靜，唔使追市：先鎖息、再部署。',
@@ -274,16 +229,6 @@ briefF2:'<b>人民幣存款客話題：</b>有人民幣收款／閒錢嘅客，�
 briefF3:'<b>年尾保險盤點：</b>老闆年尾盤點資產，約傾儲蓄保險年期、流動性同傳承安排，唔影響公司現金流先講落去。',
 briefScript:'「早晨老闆，講重點：假期前市況偏靜，恒指微升、美股同金價回落，唔使追市。你戶口閒錢如果三個月內唔用，今日鎖定存最穩陣，假期前搞掂，息率唔使等出年再睇。我幫你計分幾段最啱你用錢時間。」',
 copyBrief:'複製開場白',
-logoH:'App Logo 新建議',
-logoSub:'之前嗰批太柔，呢批行硬朗、簡潔、黑金／深色路線。撳「預覽」可以即刻套用到頁首睇效果，揀好話我知編號就得。',
-logo1H:'1 · 金庫盾',logo1P:'黑金盾形加 L 字，守財、穩重，私人銀行感最強。',
-logo2H:'2 · 峻峰',logo2P:'深藍底白色山峰，登高、資產向上，簡潔硬朗。',
-logo3H:'3 · 朱印「存」',logo3P:'紅色印章配「存」字，中式權威感，記認度最高。',
-logo4H:'4 · 城垣天際線',logo4P:'黑底方塊大廈，香港金融中心感，現代建築風。',
-logo5H:'5 · 北針',logo5P:'深青羅盤針，策略導向、指方向，唔花巧。',
-logo6H:'6 · 三階翼',logo6P:'黑紅底金色階級紋，進取、有紀律感，似軍階徽章。',
-logoPreviewBtn:'預覽',logoStatusDefault:'未揀 — 頁首暫時顯示第 1 款預覽。',
-logoStatusPrefix:'已預覽：',logoStatusSuffix:' — 啱嘅話覆我呢個編號。',
 marketH:'市場報價',marketSub:'2026年12月22日收市（最新完整交易日）',
 qHsi:'恒生指數',qCsi:'中國大盤（滬深300）',qSpx:'標普500',qGold:'金價（美元／安士）',
 marketSrc:'來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。',
@@ -330,7 +275,7 @@ title:'大中华区 Liabilities RM 策略（分享版）',
 badge:'分享版 · 内容更新：2026年12月23日',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
-navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',navLogo:'Logo 建议',
+navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
 briefH:'今日晨会',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月22日收盘为准',
 briefTag:'今日 headline',briefHeadline:'假期前市况偏静，今天先锁定利息、后部署',
 briefDetail:'恒指微升0.07%至22,230，沪深300跌0.78%、标普500跌0.42%、金价跌0.56%。假期前市况偏静，不用追市：先锁定利息、再部署。',
@@ -344,16 +289,6 @@ briefF2:'<b>人民币存款客户话题：</b>有人民币收款／闲钱的客�
 briefF3:'<b>年尾保险盘点：</b>老板年尾盘点资产，约谈储蓄保险期限、流动性和传承安排，不影响公司现金流才谈下去。',
 briefScript:'「早上好老板，先说重点：假期前市况偏静，恒指微升、美股和金价回落，不用追市。您账户里的闲钱如果三个月内不用，今天锁定定存最稳妥，假期前办好，利率不用等明年再看。我帮您算一下，分几段最适合您的用钱时间。」',
 copyBrief:'复制开场白',
-logoH:'App Logo 新建议',
-logoSub:'之前那批太柔，这批走硬朗、简洁、黑金／深色路线。点「预览」可以马上套用到页首看效果，选好告诉我编号即可。',
-logo1H:'1 · 金库盾',logo1P:'黑金盾形加 L 字，守财、稳重，私人银行感最强。',
-logo2H:'2 · 峻峰',logo2P:'深蓝底白色山峰，登高、资产向上，简洁硬朗。',
-logo3H:'3 · 朱印「存」',logo3P:'红色印章配「存」字，中式权威感，辨识度最高。',
-logo4H:'4 · 城垣天际线',logo4P:'黑底方块大厦，香港金融中心感，现代建筑风。',
-logo5H:'5 · 北针',logo5P:'深青罗盘针，策略导向、指方向，不花哨。',
-logo6H:'6 · 三阶翼',logo6P:'黑红底金色阶级纹，进取、有纪律感，像军阶徽章。',
-logoPreviewBtn:'预览',logoStatusDefault:'未选 — 页首暂时显示第 1 款预览。',
-logoStatusPrefix:'已预览：',logoStatusSuffix:' — 合适的话回复我这个编号。',
 marketH:'市场报价',marketSub:'2026年12月22日收盘（最新完整交易日）',
 qHsi:'恒生指数',qCsi:'中国大盘（沪深300）',qSpx:'标普500',qGold:'金价（美元／盎司）',
 marketSrc:'来源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城广播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">经济通（沪深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 数据（标普500／金价）</a>。圣诞假期前市况偏静、科技股波动较大，对客说法：不用追市，先锁定利息、再部署。',
@@ -396,11 +331,6 @@ sipNoteNoKnock:'未敲入：本金全数返还。',
 sipNoteLoss:'敲入而且到期低于行使价：按比例接货／现金结算，本金受损。'
 }};
 var lang='hant';
-var selectedLogoCard=null;
-function renderLogoStatus(){
- if(!selectedLogoCard)return;
- document.getElementById('logoStatus').textContent=T[lang].logoStatusPrefix+selectedLogoCard.querySelector('h3').textContent+T[lang].logoStatusSuffix;
-}
 try{var saved=localStorage.getItem('rm-lang');if(saved==='hans'||saved==='hant')lang=saved;}catch(e){}
 var fmt=function(n){return n.toLocaleString(lang==='hans'?'zh-CN':'zh-HK',{maximumFractionDigits:0})};
 function dep(){
@@ -436,7 +366,7 @@ function applyLang(next){
   btn.setAttribute('aria-pressed',btn.getAttribute('data-lang')===lang?'true':'false');
  });
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();renderLogoStatus();
+ dep();sip();
 }
 document.querySelectorAll('[data-lang]').forEach(function(btn){
  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
@@ -444,23 +374,6 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
 ['dAmt','dRate','dMon','dCcy'].forEach(function(id){document.getElementById(id).addEventListener('input',dep)});
 ['sAmt','sMon','sCoupon','sBarrier','sStrike','sDrop'].forEach(function(id){document.getElementById(id).addEventListener('input',sip)});
 applyLang(lang);
-document.querySelectorAll('[data-logo-card]').forEach(function(card){
- card.querySelector('button').addEventListener('click',function(){
-  document.querySelectorAll('[data-logo-card]').forEach(function(c){
-   c.classList.remove('selected');
-   c.querySelector('button').setAttribute('aria-pressed','false');
-  });
-  card.classList.add('selected');
-  this.setAttribute('aria-pressed','true');
-  selectedLogoCard=card;
-  var svg=card.querySelector('svg').cloneNode(true);
-  var slot=document.getElementById('logoPreview');
-  slot.innerHTML='';slot.appendChild(svg);
-  var icon=document.getElementById('favicon');
-  if(icon){try{icon.href='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));}catch(e){}}
-  renderLogoStatus();
- });
-});
 document.querySelectorAll('[data-copy]').forEach(function(btn){
  btn.addEventListener('click',function(){
   var txt=btn.parentElement.querySelector('.script').textContent;
