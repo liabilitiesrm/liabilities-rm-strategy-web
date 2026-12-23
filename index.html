@@ -9,12 +9,16 @@
 <style>
 :root{--bg:#eef2f5;--card:#fff;--ink:#14232e;--mut:#5b6d7a;--line:#d7e0e7;--navy:#0d2f45;--teal:#0e7c7b;--gold:#b8862b;--up:#c0392b;--dn:#1e7d46;--chip:#e3edf3}
 @media(prefers-color-scheme:dark){:root{--bg:#0c141b;--card:#15222d;--ink:#e8f0f5;--mut:#9db2c0;--line:#273a48;--navy:#123c58;--teal:#2bb3b1;--gold:#d9a94f;--up:#ff7a6b;--dn:#4cc38a;--chip:#1d303f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .wrap{max-width:860px;margin:0 auto;padding:0 14px 40px}
 header{background:linear-gradient(135deg,var(--navy),#0e5a6d);color:#fff;margin:0 -14px;padding:22px 18px 18px}
 header h1{font-size:21px;margin:0 0 6px;line-height:1.3}
 header p{margin:0;opacity:.88;font-size:13px}
-.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+.headtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:12px}
+.langtoggle{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px;gap:2px}
+.langtoggle button{min-height:44px;min-width:64px;border:0;border-radius:999px;background:transparent;color:#fff;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.langtoggle button[aria-pressed="true"]{background:#fff;color:var(--navy)}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
 nav a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;min-height:36px;display:inline-flex;align-items:center}
 h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--teal)}
@@ -55,131 +59,254 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <body>
 <div class="wrap">
 <header>
-<span class="badge">分享版 · 內容更新：2026年12月23日</span>
-<h1>大中華區 Liabilities RM 策略</h1>
-<p>俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。</p>
+<div class="headtop">
+<span class="badge" data-i18n="badge">分享版 · 內容更新：2026年12月23日</span>
+<div class="langtoggle" role="group" aria-label="繁體／简体">
+<button type="button" data-lang="hant" aria-pressed="true">繁體</button>
+<button type="button" data-lang="hans" aria-pressed="false">简体</button>
+</div>
+</div>
+<h1 data-i18n="h1">大中華區 Liabilities RM 策略</h1>
+<p data-i18n="intro">俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。</p>
 </header>
 
 <nav>
-<a href="#market">市場報價</a><a href="#push">呢排主打</a><a href="#talk">30 秒話術</a><a href="#segment">客群打法</a><a href="#goods">貿易貨品</a><a href="#calc">計算工具</a><a href="#compliance">合規提醒</a>
+<a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">呢排主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
-<h2 id="market">市場報價</h2>
-<p class="sub">2026年12月22日收市（最新完整交易日）</p>
+<h2 id="market" data-i18n="marketH">市場報價</h2>
+<p class="sub" data-i18n="marketSub">2026年12月22日收市（最新完整交易日）</p>
 <div class="grid">
-<div class="card q"><div class="n">恒生指數</div><div class="v">22,230</div><div class="up">▲ +15（+0.07%）</div></div>
-<div class="card q"><div class="n">中國大盤（滬深300）</div><div class="v">3,956.55</div><div class="dn">▼ −0.78%</div></div>
-<div class="card q"><div class="n">標普500</div><div class="v">7,318.07</div><div class="dn">▼ −31.09（−0.42%）</div></div>
-<div class="card q"><div class="n">金價（美元／安士）</div><div class="v">3,615.50</div><div class="dn">▼ −0.56%</div></div>
+<div class="card q"><div class="n" data-i18n="qHsi">恒生指數</div><div class="v">22,230</div><div class="up">▲ +15（+0.07%）</div></div>
+<div class="card q"><div class="n" data-i18n="qCsi">中國大盤（滬深300）</div><div class="v">3,956.55</div><div class="dn">▼ −0.78%</div></div>
+<div class="card q"><div class="n" data-i18n="qSpx">標普500</div><div class="v">7,318.07</div><div class="dn">▼ −31.09（−0.42%）</div></div>
+<div class="card q"><div class="n" data-i18n="qGold">金價（美元／安士）</div><div class="v">3,615.50</div><div class="dn">▼ −0.56%</div></div>
 </div>
-<p class="src">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。</p>
+<p class="src" data-i18n="marketSrc">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。</p>
 
-<h2 id="push">呢排主打產品</h2>
-<p class="sub">按而家市況排序：存款 → 儲蓄保險 → SIP</p>
+<h2 id="push" data-i18n="pushH">呢排主打產品</h2>
+<p class="sub" data-i18n="pushSub">按而家市況排序：存款 → 儲蓄保險 → SIP</p>
 <div class="rank">
-<div class="r"><div class="no">1</div><div><h3>存款（結算戶口＋定存）</h3><p><b>一句：</b>閒錢唔好瞓喺活期，鎖定存先有息收。<b>點解而家：</b>美元息率仍處高位，假期前資金停泊需求大。<b>適合：</b>所有新開戶、貿易結算客。<b>下一步：</b>問清三個月內要用幾多錢，其餘分段定存。</p></div></div>
-<div class="r"><div class="no">2</div><div><h3>儲蓄保險</h3><p><b>一句：</b>公司賺到錢，留一筆俾屋企同傳承，唔受生意波動影響。<b>點解而家：</b>年尾老闆盤點資產，係傾長線安排嘅好時機。<b>適合：</b>現金流穩定、有家庭傳承需要嘅老闆。<b>下一步：</b>先傾年期同流動性，再睇計劃文件。</p></div></div>
-<div class="r"><div class="no">3</div><div><h3>SIP（結構性投資產品）</h3><p><b>一句：</b>接受到市場波動嘅閒錢，可以用結構換取票息機會，但唔保本。<b>點解而家：</b>指數回調後入場位較佳，但波動未完。<b>適合：</b>已有存款打底、明白敲入／自動贖回風險嘅客。<b>下一步：</b>先做情景試算，再睇產品條款。</p></div></div>
+<div class="r"><div class="no">1</div><div><h3 data-i18n="r1H">存款（結算戶口＋定存）</h3><p data-i18n="r1P"><b>一句：</b>閒錢唔好瞓喺活期，鎖定存先有息收。<b>點解而家：</b>美元息率仍處高位，假期前資金停泊需求大。<b>適合：</b>所有新開戶、貿易結算客。<b>下一步：</b>問清三個月內要用幾多錢，其餘分段定存。</p></div></div>
+<div class="r"><div class="no">2</div><div><h3 data-i18n="r2H">儲蓄保險</h3><p data-i18n="r2P"><b>一句：</b>公司賺到錢，留一筆俾屋企同傳承，唔受生意波動影響。<b>點解而家：</b>年尾老闆盤點資產，係傾長線安排嘅好時機。<b>適合：</b>現金流穩定、有家庭傳承需要嘅老闆。<b>下一步：</b>先傾年期同流動性，再睇計劃文件。</p></div></div>
+<div class="r"><div class="no">3</div><div><h3 data-i18n="r3H">SIP（結構性投資產品）</h3><p data-i18n="r3P"><b>一句：</b>接受到市場波動嘅閒錢，可以用結構換取票息機會，但唔保本。<b>點解而家：</b>指數回調後入場位較佳，但波動未完。<b>適合：</b>已有存款打底、明白敲入／自動贖回風險嘅客。<b>下一步：</b>先做情景試算，再睇產品條款。</p></div></div>
 </div>
-<p class="src">LC（信用證）只係少數貿易客嘅需要：有真實貿易單先跟進，唔做主打、唔硬推。本頁唔涉及貸款產品。</p>
+<p class="src" data-i18n="lcNote">LC（信用證）只係少數貿易客嘅需要：有真實貿易單先跟進，唔做主打、唔硬推。本頁唔涉及貸款產品。</p>
 
-<h2 id="talk">30 秒話術（結論行先）</h2>
-<details open><summary>存款</summary>
-<p class="script">「老闆，結論先講：你戶口啲閒錢放活期，息近乎零。留返日常周轉嗰部分，其餘做定存，息率鎖定、到期自動返戶口，唔影響你做生意。我幫你計下分幾段最啱你嘅用錢時間。」</p>
-<button class="ghost" data-copy>複製話術</button></details>
-<details><summary>儲蓄保險</summary>
-<p class="script">「生意嘅錢同屋企嘅錢，最好分開。儲蓄保險係用一筆你短期唔用嘅錢，換長線累積同保障，唔使日日睇市。年期同金額我哋慢慢傾，最緊要唔影響公司現金流。」</p>
-<button class="ghost" data-copy>複製話術</button></details>
+<h2 id="talk" data-i18n="talkH">30 秒話術（結論行先）</h2>
+<details open><summary data-i18n="t1H">存款</summary>
+<p class="script" data-i18n="t1P">「老闆，結論先講：你戶口啲閒錢放活期，息近乎零。留返日常周轉嗰部分，其餘做定存，息率鎖定、到期自動返戶口，唔影響你做生意。我幫你計下分幾段最啱你嘅用錢時間。」</p>
+<button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
+<details><summary data-i18n="t2H">儲蓄保險</summary>
+<p class="script" data-i18n="t2P">「生意嘅錢同屋企嘅錢，最好分開。儲蓄保險係用一筆你短期唔用嘅錢，換長線累積同保障，唔使日日睇市。年期同金額我哋慢慢傾，最緊要唔影響公司現金流。」</p>
+<button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary>SIP</summary>
-<p class="script">「呢個係結構性產品，唔係存款、唔保本。市況平穩就有票息機會，跌穿敲入價就可能要接貨蝕本金。所以只用你三五年唔用、蝕得起嘅閒錢，我先同你逐個情景計清楚再決定。」</p>
-<button class="ghost" data-copy>複製話術</button></details>
-<details><summary>新客開戶（大陸老闆來港）</summary>
-<p class="script">「開戶之後最重要係三樣：收付款順唔順、匯率點計、閒錢有冇息收。我先幫你搞掂結算同存款安排，生意行順咗，再傾長線嘅嘢，唔使一次過決定晒。」</p>
-<button class="ghost" data-copy>複製話術</button></details>
+<p class="script" data-i18n="t3P">「呢個係結構性產品，唔係存款、唔保本。市況平穩就有票息機會，跌穿敲入價就可能要接貨蝕本金。所以只用你三五年唔用、蝕得起嘅閒錢，我先同你逐個情景計清楚再決定。」</p>
+<button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
+<details><summary data-i18n="t4H">新客開戶（大陸老闆來港）</summary>
+<p class="script" data-i18n="t4P">「開戶之後最重要係三樣：收付款順唔順、匯率點計、閒錢有冇息收。我先幫你搞掂結算同存款安排，生意行順咗，再傾長線嘅嘢，唔使一次過決定晒。」</p>
+<button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 
-<h2 id="segment">客群打法</h2>
+<h2 id="segment" data-i18n="segH">客群打法</h2>
 <div class="grid grid3">
-<div class="card"><h3 style="margin:0 0 6px">大陸老闆來港開公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px">先解決開戶、結算、匯率同閒錢停泊；講嘢短、結論行先，唔好一次過塞太多產品。信任建立咗，先傾保險同 SIP。</p></div>
-<div class="card"><h3 style="margin:0 0 6px">香港老闆</h3><p style="color:var(--mut);margin:0;font-size:13.5px">熟市場、重效率：直接俾息率同到期安排，定存分段配合出糧、交租、報稅時間表。</p></div>
-<div class="card"><h3 style="margin:0 0 6px">貿易客（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px">以結算存款同匯率為主；有真實貿易需要先提 LC，文件同條款按正式審批為準。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s1H">大陸老闆來港開公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s1P">先解決開戶、結算、匯率同閒錢停泊；講嘢短、結論行先，唔好一次過塞太多產品。信任建立咗，先傾保險同 SIP。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s2H">香港老闆</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s2P">熟市場、重效率：直接俾息率同到期安排，定存分段配合出糧、交租、報稅時間表。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s3H">貿易客（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s3P">以結算存款同匯率為主；有真實貿易需要先提 LC，文件同條款按正式審批為準。</p></div>
 </div>
 
-<h2 id="goods">國際貿易貨品現況</h2>
-<p class="sub">傾生意時嘅切入話題，唔係投資建議</p>
+<h2 id="goods" data-i18n="goodsH">國際貿易貨品現況</h2>
+<p class="sub" data-i18n="goodsSub">傾生意時嘅切入話題，唔係投資建議</p>
 <div style="overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px 14px">
 <table>
-<tr><th>貨品</th><th>現況</th><th>RM 切入</th></tr>
-<tr><td><b>IC／半導體</b></td><td>出口管制消息令晶片股受壓，訂單同價格波動大 <span class="tag">留意</span></td><td>問庫存同收款期，閒錢唔好綁太長</td></tr>
-<tr><td><b>衣物／紡織</b></td><td>傳統訂單穩定，毛利受匯率同運費影響</td><td>結算貨幣同匯率安排</td></tr>
-<tr><td><b>消費電子</b></td><td>新品周期帶動出貨，年尾旺季後回落</td><td>旺季收款停泊定存</td></tr>
-<tr><td><b>新能源</b></td><td>光伏、電池、電動車鏈競爭激烈，價格戰持續</td><td>現金流保守，存款打底</td></tr>
-<tr><td><b>機械設備</b></td><td>訂單周期長、金額大，收款分期</td><td>分段定存配合收款時間</td></tr>
-<tr><td><b>日用消費品</b></td><td>需求平穩、周轉快，量大毛利薄</td><td>結算效率同戶口息率</td></tr>
+<tr><th data-i18n="gCol1">貨品</th><th data-i18n="gCol2">現況</th><th data-i18n="gCol3">RM 切入</th></tr>
+<tr><td><b data-i18n="g1H">IC／半導體</b></td><td data-i18n="g1P">出口管制消息令晶片股受壓，訂單同價格波動大 <span class="tag">留意</span></td><td data-i18n="g1R">問庫存同收款期，閒錢唔好綁太長</td></tr>
+<tr><td><b data-i18n="g2H">衣物／紡織</b></td><td data-i18n="g2P">傳統訂單穩定，毛利受匯率同運費影響</td><td data-i18n="g2R">結算貨幣同匯率安排</td></tr>
+<tr><td><b data-i18n="g3H">消費電子</b></td><td data-i18n="g3P">新品周期帶動出貨，年尾旺季後回落</td><td data-i18n="g3R">旺季收款停泊定存</td></tr>
+<tr><td><b data-i18n="g4H">新能源</b></td><td data-i18n="g4P">光伏、電池、電動車鏈競爭激烈，價格戰持續</td><td data-i18n="g4R">現金流保守，存款打底</td></tr>
+<tr><td><b data-i18n="g5H">機械設備</b></td><td data-i18n="g5P">訂單周期長、金額大，收款分期</td><td data-i18n="g5R">分段定存配合收款時間</td></tr>
+<tr><td><b data-i18n="g6H">日用消費品</b></td><td data-i18n="g6P">需求平穩、周轉快，量大毛利薄</td><td data-i18n="g6R">結算效率同戶口息率</td></tr>
 </table>
 </div>
 
-<h2 id="calc">計算工具（純前端試算）</h2>
-<details open><summary>定存試算</summary>
+<h2 id="calc" data-i18n="calcH">計算工具（純前端試算）</h2>
+<details open><summary data-i18n="depH">定存試算</summary>
 <div class="frow">
-<div><label>本金</label><input id="dAmt" type="number" inputmode="decimal" value="1000000" min="0"></div>
-<div><label>年利率 %</label><input id="dRate" type="number" inputmode="decimal" value="3.5" step="0.01" min="0"></div>
-<div><label>年期（月）</label><input id="dMon" type="number" inputmode="numeric" value="6" min="1" max="60"></div>
-<div><label>貨幣</label><select id="dCcy"><option>HKD</option><option>USD</option><option>CNY</option></select></div>
+<div><label data-i18n="principal">本金</label><input id="dAmt" type="number" inputmode="decimal" value="1000000" min="0"></div>
+<div><label data-i18n="annualRate">年利率 %</label><input id="dRate" type="number" inputmode="decimal" value="3.5" step="0.01" min="0"></div>
+<div><label data-i18n="tenor">年期（月）</label><input id="dMon" type="number" inputmode="numeric" value="6" min="1" max="60"></div>
+<div><label data-i18n="currency">貨幣</label><select id="dCcy"><option>HKD</option><option>USD</option><option>CNY</option></select></div>
 </div>
 <div class="out" id="dOut"></div>
-<p class="src">簡單利息估算，未計手續費、稅項同提早贖回條款；實際息率以銀行正式報價為準。</p>
+<p class="src" data-i18n="depNote">簡單利息估算，未計手續費、稅項同提早贖回條款；實際息率以銀行正式報價為準。</p>
 </details>
 
-<details><summary>SIP 情景試算</summary>
+<details><summary data-i18n="sipH">SIP 情景試算</summary>
 <div class="frow">
-<div><label>本金</label><input id="sAmt" type="number" inputmode="decimal" value="500000" min="0"></div>
-<div><label>年期（月）</label><input id="sMon" type="number" inputmode="numeric" value="12" min="1" max="60"></div>
-<div><label>票息 %（年率，假設全期派足）</label><input id="sCoupon" type="number" inputmode="decimal" value="8" step="0.1" min="0"></div>
-<div><label>敲入價（% of 初始價）</label><input id="sBarrier" type="number" inputmode="decimal" value="70" min="1" max="100"></div>
-<div><label>行使價（% of 初始價）</label><input id="sStrike" type="number" inputmode="decimal" value="85" min="1" max="100"></div>
-<div><label>假設到期掛鈎資產跌幅 %</label><input id="sDrop" type="number" inputmode="decimal" value="30" min="0" max="100"></div>
+<div><label data-i18n="principal">本金</label><input id="sAmt" type="number" inputmode="decimal" value="500000" min="0"></div>
+<div><label data-i18n="tenor">年期（月）</label><input id="sMon" type="number" inputmode="numeric" value="12" min="1" max="60"></div>
+<div><label data-i18n="couponLabel">票息 %（年率，假設全期派足）</label><input id="sCoupon" type="number" inputmode="decimal" value="8" step="0.1" min="0"></div>
+<div><label data-i18n="barrierLabel">敲入價（% of 初始價）</label><input id="sBarrier" type="number" inputmode="decimal" value="70" min="1" max="100"></div>
+<div><label data-i18n="strikeLabel">行使價（% of 初始價）</label><input id="sStrike" type="number" inputmode="decimal" value="85" min="1" max="100"></div>
+<div><label data-i18n="dropLabel">假設到期掛鈎資產跌幅 %</label><input id="sDrop" type="number" inputmode="decimal" value="30" min="0" max="100"></div>
 </div>
 <div class="out" id="sOut"></div>
-<p class="src">簡化情景估算，唔係產品條款：實際派息、自動贖回、敲入觀察、實物交收同發行人信用風險，以正式產品文件為準。SIP 唔保本，最差可損失全部本金。</p>
+<p class="src" data-i18n="sipNote">簡化情景估算，唔係產品條款：實際派息、自動贖回、敲入觀察、實物交收同發行人信用風險，以正式產品文件為準。SIP 唔保本，最差可損失全部本金。</p>
 </details>
 
-<h2 id="compliance">合規提醒</h2>
+<h2 id="compliance" data-i18n="compH">合規提醒</h2>
 <div class="warn">
-<p style="margin:0 0 8px"><b>講清楚先好賣：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險係長線承諾，提早退保可能蝕本金，非保證回報唔好當保證講；SIP 唔保本、有發行人信用同流動性風險，只適合明白條款、承受得起損失嘅客戶。</p>
-<p style="margin:0">唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。</p>
+<p style="margin:0 0 8px" data-i18n="comp1"><b>講清楚先好賣：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險係長線承諾，提早退保可能蝕本金，非保證回報唔好當保證講；SIP 唔保本、有發行人信用同流動性風險，只適合明白條款、承受得起損失嘅客戶。</p>
+<p style="margin:0" data-i18n="comp2">唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。</p>
 </div>
 
-<footer>
+<footer data-i18n="footer">
 本頁為分享版策略摘要，內容更新日期：2026年12月23日。市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，唔構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
 </footer>
 </div>
 <script>
-var fmt=function(n){return n.toLocaleString('zh-HK',{maximumFractionDigits:0})};
+var T={
+hant:{
+title:'大中華區 Liabilities RM 策略（分享版）',
+badge:'分享版 · 內容更新：2026年12月23日',
+h1:'大中華區 Liabilities RM 策略',
+intro:'俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。',
+navMarket:'市場報價',navPush:'呢排主打',navTalk:'30 秒話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
+marketH:'市場報價',marketSub:'2026年12月22日收市（最新完整交易日）',
+qHsi:'恒生指數',qCsi:'中國大盤（滬深300）',qSpx:'標普500',qGold:'金價（美元／安士）',
+marketSrc:'來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。',
+pushH:'呢排主打產品',pushSub:'按而家市況排序：存款 → 儲蓄保險 → SIP',
+r1H:'存款（結算戶口＋定存）',
+r1P:'<b>一句：</b>閒錢唔好瞓喺活期，鎖定存先有息收。<b>點解而家：</b>美元息率仍處高位，假期前資金停泊需求大。<b>適合：</b>所有新開戶、貿易結算客。<b>下一步：</b>問清三個月內要用幾多錢，其餘分段定存。',
+r2H:'儲蓄保險',
+r2P:'<b>一句：</b>公司賺到錢，留一筆俾屋企同傳承，唔受生意波動影響。<b>點解而家：</b>年尾老闆盤點資產，係傾長線安排嘅好時機。<b>適合：</b>現金流穩定、有家庭傳承需要嘅老闆。<b>下一步：</b>先傾年期同流動性，再睇計劃文件。',
+r3H:'SIP（結構性投資產品）',
+r3P:'<b>一句：</b>接受到市場波動嘅閒錢，可以用結構換取票息機會，但唔保本。<b>點解而家：</b>指數回調後入場位較佳，但波動未完。<b>適合：</b>已有存款打底、明白敲入／自動贖回風險嘅客。<b>下一步：</b>先做情景試算，再睇產品條款。',
+lcNote:'LC（信用證）只係少數貿易客嘅需要：有真實貿易單先跟進，唔做主打、唔硬推。本頁唔涉及貸款產品。',
+talkH:'30 秒話術（結論行先）',t1H:'存款',t2H:'儲蓄保險',t4H:'新客開戶（大陸老闆來港）',copy:'複製話術',copied:'已複製 ✓',
+t1P:'「老闆，結論先講：你戶口啲閒錢放活期，息近乎零。留返日常周轉嗰部分，其餘做定存，息率鎖定、到期自動返戶口，唔影響你做生意。我幫你計下分幾段最啱你嘅用錢時間。」',
+t2P:'「生意嘅錢同屋企嘅錢，最好分開。儲蓄保險係用一筆你短期唔用嘅錢，換長線累積同保障，唔使日日睇市。年期同金額我哋慢慢傾，最緊要唔影響公司現金流。」',
+t3P:'「呢個係結構性產品，唔係存款、唔保本。市況平穩就有票息機會，跌穿敲入價就可能要接貨蝕本金。所以只用你三五年唔用、蝕得起嘅閒錢，我先同你逐個情景計清楚再決定。」',
+t4P:'「開戶之後最重要係三樣：收付款順唔順、匯率點計、閒錢有冇息收。我先幫你搞掂結算同存款安排，生意行順咗，再傾長線嘅嘢，唔使一次過決定晒。」',
+segH:'客群打法',s1H:'大陸老闆來港開公司',
+s1P:'先解決開戶、結算、匯率同閒錢停泊；講嘢短、結論行先，唔好一次過塞太多產品。信任建立咗，先傾保險同 SIP。',
+s2H:'香港老闆',s2P:'熟市場、重效率：直接俾息率同到期安排，定存分段配合出糧、交租、報稅時間表。',
+s3H:'貿易客（少數）',s3P:'以結算存款同匯率為主；有真實貿易需要先提 LC，文件同條款按正式審批為準。',
+goodsH:'國際貿易貨品現況',goodsSub:'傾生意時嘅切入話題，唔係投資建議',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
+g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單同價格波動大 <span class="tag">留意</span>',g1R:'問庫存同收款期，閒錢唔好綁太長',
+g2H:'衣物／紡織',g2P:'傳統訂單穩定，毛利受匯率同運費影響',g2R:'結算貨幣同匯率安排',
+g3H:'消費電子',g3P:'新品周期帶動出貨，年尾旺季後回落',g3R:'旺季收款停泊定存',
+g4H:'新能源',g4P:'光伏、電池、電動車鏈競爭激烈，價格戰持續',g4R:'現金流保守，存款打底',
+g5H:'機械設備',g5P:'訂單周期長、金額大，收款分期',g5R:'分段定存配合收款時間',
+g6H:'日用消費品',g6P:'需求平穩、周轉快，量大毛利薄',g6R:'結算效率同戶口息率',
+calcH:'計算工具（純前端試算）',depH:'定存試算',principal:'本金',annualRate:'年利率 %',tenor:'年期（月）',currency:'貨幣',
+depNote:'簡單利息估算，未計手續費、稅項同提早贖回條款；實際息率以銀行正式報價為準。',
+sipH:'SIP 情景試算',couponLabel:'票息 %（年率，假設全期派足）',barrierLabel:'敲入價（% of 初始價）',strikeLabel:'行使價（% of 初始價）',dropLabel:'假設到期掛鈎資產跌幅 %',
+sipNote:'簡化情景估算，唔係產品條款：實際派息、自動贖回、敲入觀察、實物交收同發行人信用風險，以正式產品文件為準。SIP 唔保本，最差可損失全部本金。',
+compH:'合規提醒',
+comp1:'<b>講清楚先好賣：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險係長線承諾，提早退保可能蝕本金，非保證回報唔好當保證講；SIP 唔保本、有發行人信用同流動性風險，只適合明白條款、承受得起損失嘅客戶。',
+comp2:'唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。',
+footer:'本頁為分享版策略摘要，內容更新日期：2026年12月23日。市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，唔構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+depInterest:'預計利息',depTotal:'到期本利合計：',months:'個月',annualRateWord:'年利率',
+sipItem:'項目',sipAmount:'金額',sipCoupon:'假設票息合計',sipPrincipalBack:'到期本金返還',sipTotalPnl:'合計／盈虧',
+sipNoteKnockedBack:'曾敲入但到期回到行使價或以上：本金全數返還（簡化假設）。',
+sipNoteNoKnock:'未敲入：本金全數返還。',
+sipNoteLoss:'敲入而且到期低於行使價：按比例接貨／現金結算，本金受損。'
+},
+hans:{
+title:'大中华区 Liabilities RM 策略（分享版）',
+badge:'分享版 · 内容更新：2026年12月23日',
+h1:'大中华区 Liabilities RM 策略',
+intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
+navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
+marketH:'市场报价',marketSub:'2026年12月22日收盘（最新完整交易日）',
+qHsi:'恒生指数',qCsi:'中国大盘（沪深300）',qSpx:'标普500',qGold:'金价（美元／盎司）',
+marketSrc:'来源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城广播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">经济通（沪深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 数据（标普500／金价）</a>。圣诞假期前市况偏静、科技股波动较大，对客说法：不用追市，先锁定利息、再部署。',
+pushH:'近期主打产品',pushSub:'按当前市况排序：存款 → 储蓄保险 → SIP',
+r1H:'存款（结算账户＋定存）',
+r1P:'<b>一句：</b>闲钱不要躺在活期里，锁定定存才有利息。<b>为什么现在：</b>美元利率仍处高位，假期前资金停泊需求大。<b>适合：</b>所有新开户、贸易结算客户。<b>下一步：</b>问清三个月内要用多少钱，其余分段定存。',
+r2H:'储蓄保险',
+r2P:'<b>一句：</b>公司赚到钱，留一笔给家人和传承，不受生意波动影响。<b>为什么现在：</b>年尾老板盘点资产，是谈长期安排的好时机。<b>适合：</b>现金流稳定、有家庭传承需要的老板。<b>下一步：</b>先谈期限和流动性，再看计划文件。',
+r3H:'SIP（结构性投资产品）',
+r3P:'<b>一句：</b>能接受市场波动的闲钱，可以用结构换取票息机会，但不保本。<b>为什么现在：</b>指数回调后入场位置较好，但波动未完。<b>适合：</b>已有存款打底、明白敲入／自动赎回风险的客户。<b>下一步：</b>先做情景测算，再看产品条款。',
+lcNote:'LC（信用证）只是少数贸易客户的需要：有真实贸易单据才跟进，不做主打、不硬推。本页不涉及贷款产品。',
+talkH:'30 秒话术（结论先行）',t1H:'存款',t2H:'储蓄保险',t4H:'新客开户（内地老板来港）',copy:'复制话术',copied:'已复制 ✓',
+t1P:'「老板，先说结论：您账户里的闲钱放在活期，利息几乎为零。留出日常周转的那部分，其余做定存，利率锁定、到期自动回到账户，不影响您做生意。我帮您算一下，分几段最适合您的用钱时间。」',
+t2P:'「生意的钱和家里的钱，最好分开。储蓄保险是用一笔您短期不用的钱，换长期积累和保障，不用天天看市场。期限和金额我们慢慢谈，最重要的是不影响公司现金流。」',
+t3P:'「这是结构性产品，不是存款、不保本。市况平稳就有票息机会，跌穿敲入价就可能要接货、亏本金。所以只用您三五年不用、亏得起的闲钱，我先和您逐个情景算清楚，再决定。」',
+t4P:'「开户之后最重要是三件事：收付款顺不顺、汇率怎么算、闲钱有没有利息。我先帮您处理好结算和存款安排，生意顺了，再谈长期的事，不用一次决定完。」',
+segH:'客群打法',s1H:'内地老板来港开公司',
+s1P:'先解决开户、结算、汇率和闲钱停泊；说话简短、结论先行，不要一次塞太多产品。信任建立后，再谈保险和 SIP。',
+s2H:'香港老板',s2P:'熟悉市场、重效率：直接给利率和到期安排，定存分段配合发薪、交租、报税时间表。',
+s3H:'贸易客户（少数）',s3P:'以结算存款和汇率为主；有真实贸易需要才提 LC，文件和条款以正式审批为准。',
+goodsH:'国际贸易货品现状',goodsSub:'谈生意时的切入话题，不是投资建议',gCol1:'货品',gCol2:'现状',gCol3:'RM 切入',
+g1H:'IC／半导体',g1P:'出口管制消息令芯片股受压，订单和价格波动大 <span class="tag">留意</span>',g1R:'问库存和收款期，闲钱不要绑太长',
+g2H:'衣物／纺织',g2P:'传统订单稳定，毛利受汇率和运费影响',g2R:'结算货币和汇率安排',
+g3H:'消费电子',g3P:'新品周期带动出货，年尾旺季后回落',g3R:'旺季收款停泊定存',
+g4H:'新能源',g4P:'光伏、电池、电动车链竞争激烈，价格战持续',g4R:'现金流保守，存款打底',
+g5H:'机械设备',g5P:'订单周期长、金额大，收款分期',g5R:'分段定存配合收款时间',
+g6H:'日用消费品',g6P:'需求平稳、周转快，量大毛利薄',g6R:'结算效率和账户利率',
+calcH:'计算工具（纯前端测算）',depH:'定存测算',principal:'本金',annualRate:'年利率 %',tenor:'期限（月）',currency:'货币',
+depNote:'简单利息估算，未计手续费、税项和提前赎回条款；实际利率以银行正式报价为准。',
+sipH:'SIP 情景测算',couponLabel:'票息 %（年率，假设全期派足）',barrierLabel:'敲入价（% of 初始价）',strikeLabel:'行使价（% of 初始价）',dropLabel:'假设到期挂钩资产跌幅 %',
+sipNote:'简化情景估算，不是产品条款：实际派息、自动赎回、敲入观察、实物交收和发行人信用风险，以正式产品文件为准。SIP 不保本，最差可损失全部本金。',
+compH:'合规提醒',
+comp1:'<b>先讲清楚再卖：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险是长期承诺，提前退保可能亏本金，非保证回报不要当保证讲；SIP 不保本、有发行人信用和流动性风险，只适合明白条款、承受得起损失的客户。',
+comp2:'不要承诺回报、不要用「稳赚」字眼；所有产品以正式产品文件、条款细则和适当性评估为准。',
+footer:'本页为分享版策略摘要，内容更新日期：2026年12月23日。市场报价为2026年12月22日收盘数据，来源见上文链接；资料只供参考，不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+depInterest:'预计利息',depTotal:'到期本利合计：',months:'个月',annualRateWord:'年利率',
+sipItem:'项目',sipAmount:'金额',sipCoupon:'假设票息合计',sipPrincipalBack:'到期本金返还',sipTotalPnl:'合计／盈亏',
+sipNoteKnockedBack:'曾敲入但到期回到行使价或以上：本金全数返还（简化假设）。',
+sipNoteNoKnock:'未敲入：本金全数返还。',
+sipNoteLoss:'敲入而且到期低于行使价：按比例接货／现金结算，本金受损。'
+}};
+var lang='hant';
+try{var saved=localStorage.getItem('rm-lang');if(saved==='hans'||saved==='hant')lang=saved;}catch(e){}
+var fmt=function(n){return n.toLocaleString(lang==='hans'?'zh-CN':'zh-HK',{maximumFractionDigits:0})};
 function dep(){
+ var t=T[lang];
  var a=+document.getElementById('dAmt').value||0,r=+document.getElementById('dRate').value||0,m=+document.getElementById('dMon').value||0,c=document.getElementById('dCcy').value;
  var i=a*r/100*m/12;
- document.getElementById('dOut').innerHTML='<div>預計利息</div><div class="big">'+c+' '+fmt(i)+'</div><div>到期本利合計：<b>'+c+' '+fmt(a+i)+'</b>（'+m+' 個月，年利率 '+r+'%）</div>';
+ document.getElementById('dOut').innerHTML='<div>'+t.depInterest+'</div><div class="big">'+c+' '+fmt(i)+'</div><div>'+t.depTotal+'<b>'+c+' '+fmt(a+i)+'</b>（'+m+' '+t.months+'，'+t.annualRateWord+' '+r+'%）</div>';
 }
 function sip(){
+ var t=T[lang];
  var a=+document.getElementById('sAmt').value||0,m=+document.getElementById('sMon').value||0,cp=+document.getElementById('sCoupon').value||0,
  b=+document.getElementById('sBarrier').value||0,k=+document.getElementById('sStrike').value||0,d=+document.getElementById('sDrop').value||0;
  var coupon=a*cp/100*m/12, final=100-d, knocked=final<b;
  var principalBack,note;
- if(!knocked||final>=k){principalBack=a;note=knocked?'曾敲入但到期回到行使價或以上：本金全數返還（簡化假設）。':'未敲入：本金全數返還。';}
- else{principalBack=a*final/k;note='敲入而且到期低於行使價：按比例接貨／現金結算，本金受損。';}
+ if(!knocked||final>=k){principalBack=a;note=knocked?t.sipNoteKnockedBack:t.sipNoteNoKnock;}
+ else{principalBack=a*final/k;note=t.sipNoteLoss;}
  var total=principalBack+coupon, pnl=total-a;
- document.getElementById('sOut').innerHTML='<table><tr><th>項目</th><th>金額</th></tr>'+
- '<tr><td>假設票息合計</td><td>'+fmt(coupon)+'</td></tr>'+
- '<tr><td>到期本金返還</td><td>'+fmt(principalBack)+'</td></tr>'+
- '<tr><td><b>合計／盈虧</b></td><td><b>'+fmt(total)+'（'+(pnl>=0?'+':'')+fmt(pnl)+'）</b></td></tr></table><p style="margin:8px 0 0;font-size:13px">'+note+'</p>';
+ document.getElementById('sOut').innerHTML='<table><tr><th>'+t.sipItem+'</th><th>'+t.sipAmount+'</th></tr>'+
+ '<tr><td>'+t.sipCoupon+'</td><td>'+fmt(coupon)+'</td></tr>'+
+ '<tr><td>'+t.sipPrincipalBack+'</td><td>'+fmt(principalBack)+'</td></tr>'+
+ '<tr><td><b>'+t.sipTotalPnl+'</b></td><td><b>'+fmt(total)+'（'+(pnl>=0?'+':'')+fmt(pnl)+'）</b></td></tr></table><p style="margin:8px 0 0;font-size:13px">'+note+'</p>';
 }
+function applyLang(next){
+ lang=(next==='hans')?'hans':'hant';
+ var t=T[lang];
+ document.documentElement.lang=(lang==='hans')?'zh-Hans':'zh-Hant';
+ document.title=t.title;
+ document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var v=t[el.getAttribute('data-i18n')];
+  if(v!=null)el.innerHTML=v;
+ });
+ document.querySelectorAll('[data-lang]').forEach(function(btn){
+  btn.setAttribute('aria-pressed',btn.getAttribute('data-lang')===lang?'true':'false');
+ });
+ try{localStorage.setItem('rm-lang',lang);}catch(e){}
+ dep();sip();
+}
+document.querySelectorAll('[data-lang]').forEach(function(btn){
+ btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
+});
 ['dAmt','dRate','dMon','dCcy'].forEach(function(id){document.getElementById(id).addEventListener('input',dep)});
 ['sAmt','sMon','sCoupon','sBarrier','sStrike','sDrop'].forEach(function(id){document.getElementById(id).addEventListener('input',sip)});
-dep();sip();
+applyLang(lang);
 document.querySelectorAll('[data-copy]').forEach(function(btn){
  btn.addEventListener('click',function(){
-  var t=btn.parentElement.querySelector('.script').textContent;
-  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){btn.textContent='已複製 ✓';setTimeout(function(){btn.textContent='複製話術'},1500)});}
+  var txt=btn.parentElement.querySelector('.script').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){btn.textContent=T[lang].copied;setTimeout(function(){btn.textContent=T[lang].copy},1500)});}
  });
 });
 </script>
