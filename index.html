@@ -21,7 +21,19 @@ header{position:relative;background:linear-gradient(135deg,#050505,#1c1a16);colo
 header::after{content:"";position:absolute;left:18px;bottom:-2px;width:44px;height:2px;background:var(--red)}
 header h1{font-size:21px;margin:0 0 6px;line-height:1.3}
 header p{margin:0;opacity:.88;font-size:13px}
-.headtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.headtop{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.headtools{display:flex;align-items:center;gap:8px}
+.refreshbtn{flex:0 0 auto;width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.55);color:#e6c877;padding:0;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.refreshbtn:hover{background:rgba(194,164,77,.16);border-color:var(--goldbright);color:#fff}
+.refreshbtn span{display:block;transition:transform .35s}
+.refreshbtn:hover span{transform:rotate(180deg)}
+.refreshbtn.spinning span{animation:refreshspin .6s linear infinite}
+@keyframes refreshspin{to{transform:rotate(360deg)}}
+.totop{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;width:48px;height:48px;min-height:48px;border-radius:50%;background:#111;border:1px solid var(--goldbright);color:#e6c877;padding:0;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:background .15s,color .15s}
+.totop.show{display:flex;animation:totopin .2s ease-out}
+@keyframes totopin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.totop:hover{background:var(--goldbright);border-color:var(--goldbright);color:#111}
+@media(prefers-reduced-motion:reduce){.refreshbtn span,.totop{transition:none}.refreshbtn:hover span{transform:none}.refreshbtn.spinning span,.totop.show{animation:none}}
 .badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.5);border-radius:999px;padding:2px 10px;font-size:12px}
 .langtoggle{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.55);border-radius:999px;padding:3px;gap:2px}
 .langtoggle button{min-height:44px;min-width:64px;border:0;border-radius:999px;background:transparent;color:#fff;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
@@ -138,6 +150,10 @@ th{color:var(--mut);font-weight:600}
 .histlist .ht{font-weight:700;margin:2px 0}
 .histlist .hp{margin:0;color:var(--mut);font-size:13.5px}
 footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+footer p{margin:0}
+.badgebtn.footbadge{background:var(--card);border-color:var(--goldbright);color:var(--ink);margin-top:14px;max-width:calc(100% - 64px);flex-wrap:wrap}
+.badgebtn.footbadge .histhint{color:var(--gold)}
+.badgebtn.footbadge:hover{background:var(--chip);border-color:var(--goldbright);color:var(--ink)}
 .card,.r,details,.brief,.ice{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 ::selection{background:var(--goldbright);color:#111}
 :focus-visible{outline:2px solid var(--goldbright);outline-offset:2px}
@@ -147,10 +163,12 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7;border-
 <div class="wrap">
 <header>
 <div class="headtop">
-<button type="button" class="badgebtn" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
+<div class="headtools">
+<button type="button" class="refreshbtn" id="refreshBtn" aria-label="重新整理" title="重新整理"><span aria-hidden="true">↻</span></button>
 <div class="langtoggle" role="group" aria-label="繁體／简体">
 <button type="button" data-lang="hant" aria-pressed="true">繁體</button>
 <button type="button" data-lang="hans" aria-pressed="false">简体</button>
+</div>
 </div>
 </div>
 <div class="headrow">
@@ -314,10 +332,12 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7;border-
 <p style="margin:0" data-i18n="comp2">不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。</p>
 </div>
 
-<footer data-i18n="footer">
-本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術與貿易貨品走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
+<footer>
+<p data-i18n="footer">本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」、話術與貿易貨品走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
+<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月23日</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
+<button type="button" class="totop" id="toTopBtn" aria-label="返回頁頂" title="返回頁頂"><span aria-hidden="true">↑</span></button>
 <div class="histoverlay" id="histOverlay" hidden>
 <div class="histsheet" role="dialog" aria-modal="true" aria-labelledby="histTitle">
 <div class="histhead">
@@ -332,7 +352,7 @@ var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
 badge:'分享版 · 內容更新：2026年12月23日',
-histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',
+histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'重新整理',topLabel:'返回頁頂',
 h1:'大中華區 Liabilities RM 策略',
 intro:'面向來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
 navBrief:'今日晨會',navMarket:'市場報價',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
@@ -405,7 +425,7 @@ sipNoteLoss:'敲入且到期時低於行使價：按比例接貨或現金結算�
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
 badge:'分享版 · 内容更新：2026年12月23日',
-histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',
+histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',refreshLabel:'重新整理',topLabel:'返回页顶',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
 navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
@@ -616,6 +636,8 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
   btn.setAttribute('aria-pressed',btn.getAttribute('data-lang')===lang?'true':'false');
  });
  document.getElementById('udToggle').setAttribute('aria-label',t.udLabel);
+ var rb=document.getElementById('refreshBtn');rb.setAttribute('aria-label',t.refreshLabel);rb.title=t.refreshLabel;
+ var tb=document.getElementById('toTopBtn');tb.setAttribute('aria-label',t.topLabel);tb.title=t.topLabel;
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
  dep();sip();renderIce();renderGoods();renderHistory();
 }
@@ -630,6 +652,22 @@ histBtn.addEventListener('click',function(){setHistory(true);});
 document.getElementById('histClose').addEventListener('click',function(){setHistory(false);});
 histOverlay.addEventListener('click',function(e){if(e.target===histOverlay)setHistory(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!histOverlay.hidden)setHistory(false);});
+document.getElementById('refreshBtn').addEventListener('click',function(){
+ this.classList.add('spinning');
+ location.reload();
+});
+var toTopBtn=document.getElementById('toTopBtn');
+function syncToTop(){
+ var y=window.scrollY||document.documentElement.scrollTop||0;
+ toTopBtn.classList.toggle('show',y>400);
+}
+window.addEventListener('scroll',syncToTop,{passive:true});
+syncToTop();
+toTopBtn.addEventListener('click',function(){
+ var reduce=false;
+ try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+});
 document.querySelectorAll('[data-lang]').forEach(function(btn){
  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
 });
