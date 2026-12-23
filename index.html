@@ -67,6 +67,21 @@ th{color:var(--mut);font-weight:600}
 .briefbox li{margin:5px 0}
 .briefbox b{color:var(--ink)}
 .brief .script{margin:14px 0 10px}
+.ice{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.icegrid{display:grid;grid-template-columns:1fr;gap:14px}
+.segq{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{background:var(--bg);color:var(--ink);border:1px solid var(--line);text-align:left;padding:10px 12px;min-height:58px;border-radius:12px}
+.seg button b{display:block;font-size:15px}
+.seg button span{font-size:12.5px;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg button[aria-pressed="true"] span{color:rgba(255,255,255,.85)}
+@media(min-width:640px){.icegrid{grid-template-columns:repeat(3,1fr)}.seg{grid-template-columns:1fr}}
+.iceresult{margin-top:16px}
+.iceresult .script{margin:10px 0}
+.icenext{background:var(--chip);border-radius:12px;padding:12px 14px;margin:10px 0}
+.icenext h3{margin:0 0 4px;font-size:14px}
+.icenext p{margin:0;color:var(--mut);font-size:13.5px}
 footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 </style>
 </head>
@@ -84,37 +99,37 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <div class="brandlogo" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="Liabilities RM"><rect width="96" height="96" rx="20" fill="#1a1a1a"/><rect x="22" y="46" width="13" height="32" fill="#f5f0e8"/><rect x="40" y="32" width="13" height="46" fill="#f5f0e8"/><rect x="58" y="18" width="13" height="60" fill="#c2a44d"/></svg></div>
 <div>
 <h1 data-i18n="h1">大中華區 Liabilities RM 策略</h1>
-<p data-i18n="intro">俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。</p>
+<p data-i18n="intro">面向來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。</p>
 </div>
 </div>
 </header>
 
 <nav>
-<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">呢排主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
+<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
 <h2 id="brief" data-i18n="briefH">今日晨會</h2>
-<p class="sub" data-i18n="briefSub">2026年12月23日（星期三）· 逢星期一至五朝早更新 · 以12月22日收市為準</p>
+<p class="sub" data-i18n="briefSub">2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準</p>
 <div class="brief">
 <span class="tag" data-i18n="briefTag">今日 headline</span>
-<p class="headline" data-i18n="briefHeadline">假期前市靜，今日先鎖息、後部署</p>
-<p class="detail" data-i18n="briefDetail">恒指微升0.07%至22,230，滬深300跌0.78%、標普500跌0.42%、金價跌0.56%。假期前市況偏靜，唔使追市：先鎖息、再部署。</p>
+<p class="headline" data-i18n="briefHeadline">假期前市況偏靜，今日先鎖定利率、後作部署</p>
+<p class="detail" data-i18n="briefDetail">恒生指數微升0.07%至22,230，滬深300下跌0.78%、標普500下跌0.42%、金價下跌0.56%。假期前市況偏靜，無須追逐市況：先鎖定利率，再作部署。</p>
 <div class="briefgrid">
 <div class="briefbox"><h3 data-i18n="briefOrderH">今日主打次序</h3>
 <ol>
-<li data-i18n="briefO1"><b>存款</b> — 假期前鎖息，閒錢分段定存，今日做最啱時機</li>
-<li data-i18n="briefO2"><b>儲蓄保險</b> — 年尾盤點，傾長線累積同傳承</li>
-<li data-i18n="briefO3"><b>SIP</b> — 只俾有存款打底、承受得起波動嘅客，先試算後決定</li>
+<li data-i18n="briefO1"><b>存款</b> — 假期前鎖定利率，閒置資金分段存放定期存款，今日辦理最為合適</li>
+<li data-i18n="briefO2"><b>儲蓄保險</b> — 年末盤點，商討長期累積與傳承安排</li>
+<li data-i18n="briefO3"><b>SIP</b> — 只向已有存款基礎、能夠承受波動的客戶介紹，先試算，後決定</li>
 </ol></div>
 <div class="briefbox"><h3 data-i18n="briefFollowH">今日跟進重點</h3>
 <ul>
-<li data-i18n="briefF1"><b>假期前鎖定存：</b>12月24日係聖誕假期前最後一個香港銀行營業日，今日逐個問有閒錢嘅客，三個月內要用幾多，其餘分段定存鎖息。</li>
-<li data-i18n="briefF2"><b>人民幣存款客話題：</b>有人民幣收款／閒錢嘅客，傾停泊年期同匯率風險，唔好淨係比較息率；結算需要行先，閒錢先分段停泊。</li>
-<li data-i18n="briefF3"><b>年尾保險盤點：</b>老闆年尾盤點資產，約傾儲蓄保險年期、流動性同傳承安排，唔影響公司現金流先講落去。</li>
+<li data-i18n="briefF1"><b>假期前鎖定定期存款：</b>12月24日是聖誕假期前最後一個香港銀行營業日，今日逐一詢問持有閒置資金的客戶，未來三個月需要動用多少，其餘資金分段存放定期存款以鎖定利率。</li>
+<li data-i18n="briefF2"><b>人民幣存款客戶話題：</b>持有人民幣收款或閒置資金的客戶，應商討停泊年期與匯率風險，不應只比較利率；結算需要優先，閒置資金再分段停泊。</li>
+<li data-i18n="briefF3"><b>年末保險盤點：</b>企業主於年末盤點資產，邀約商討儲蓄保險年期、流動性與傳承安排；確認不影響公司現金流後，再深入介紹。</li>
 </ul></div>
 </div>
 <div>
-<p class="script" data-i18n="briefScript">「早晨老闆，講重點：假期前市況偏靜，恒指微升、美股同金價回落，唔使追市。你戶口閒錢如果三個月內唔用，今日鎖定存最穩陣，假期前搞掂，息率唔使等出年再睇。我幫你計分幾段最啱你用錢時間。」</p>
+<p class="script" data-i18n="briefScript">「早上好，先說重點：假期前市況偏靜，恒生指數微升，美股與金價回落，無須追逐市況。您賬戶內的閒置資金如在未來三個月無須動用，今日鎖定定期存款最為穩妥；假期前完成辦理，便無須待明年再檢視利率。我可協助您計算分段安排，使到期時間配合資金需要。」</p>
 <button class="ghost" data-copy data-i18n="copyBrief">複製開場白</button>
 </div>
 </div>
@@ -125,56 +140,93 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <div class="card q"><div class="n" data-i18n="qHsi">恒生指數</div><div class="v">22,230</div><div class="up">▲ +15（+0.07%）</div></div>
 <div class="card q"><div class="n" data-i18n="qCsi">中國大盤（滬深300）</div><div class="v">3,956.55</div><div class="dn">▼ −0.78%</div></div>
 <div class="card q"><div class="n" data-i18n="qSpx">標普500</div><div class="v">7,318.07</div><div class="dn">▼ −31.09（−0.42%）</div></div>
-<div class="card q"><div class="n" data-i18n="qGold">金價（美元／安士）</div><div class="v">3,615.50</div><div class="dn">▼ −0.56%</div></div>
+<div class="card q"><div class="n" data-i18n="qGold">金價（美元／盎司）</div><div class="v">3,615.50</div><div class="dn">▼ −0.56%</div></div>
 </div>
-<p class="src" data-i18n="marketSrc">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。</p>
+<p class="src" data-i18n="marketSrc">來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒生指數）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客戶的表達方式：無須追逐市況，先鎖定利率，再作部署。</p>
 
-<h2 id="push" data-i18n="pushH">呢排主打產品</h2>
-<p class="sub" data-i18n="pushSub">按而家市況排序：存款 → 儲蓄保險 → SIP</p>
+<h2 id="push" data-i18n="pushH">近期主打產品</h2>
+<p class="sub" data-i18n="pushSub">按照目前市況排序：存款 → 儲蓄保險 → SIP</p>
 <div class="rank">
-<div class="r"><div class="no">1</div><div><h3 data-i18n="r1H">存款（結算戶口＋定存）</h3><p data-i18n="r1P"><b>一句：</b>閒錢唔好瞓喺活期，鎖定存先有息收。<b>點解而家：</b>美元息率仍處高位，假期前資金停泊需求大。<b>適合：</b>所有新開戶、貿易結算客。<b>下一步：</b>問清三個月內要用幾多錢，其餘分段定存。</p></div></div>
-<div class="r"><div class="no">2</div><div><h3 data-i18n="r2H">儲蓄保險</h3><p data-i18n="r2P"><b>一句：</b>公司賺到錢，留一筆俾屋企同傳承，唔受生意波動影響。<b>點解而家：</b>年尾老闆盤點資產，係傾長線安排嘅好時機。<b>適合：</b>現金流穩定、有家庭傳承需要嘅老闆。<b>下一步：</b>先傾年期同流動性，再睇計劃文件。</p></div></div>
-<div class="r"><div class="no">3</div><div><h3 data-i18n="r3H">SIP（結構性投資產品）</h3><p data-i18n="r3P"><b>一句：</b>接受到市場波動嘅閒錢，可以用結構換取票息機會，但唔保本。<b>點解而家：</b>指數回調後入場位較佳，但波動未完。<b>適合：</b>已有存款打底、明白敲入／自動贖回風險嘅客。<b>下一步：</b>先做情景試算，再睇產品條款。</p></div></div>
+<div class="r"><div class="no">1</div><div><h3 data-i18n="r1H">存款（結算賬戶＋定期存款）</h3><p data-i18n="r1P"><b>一句：</b>閒置資金不應停留在活期賬戶，鎖定定期存款才可獲得利息。<b>為何現在：</b>美元利率仍處於高位，假期前資金停泊需求殷切。<b>適合：</b>所有新開戶及貿易結算客戶。<b>下一步：</b>確認未來三個月所需資金，其餘分段存放定期存款。</p></div></div>
+<div class="r"><div class="no">2</div><div><h3 data-i18n="r2H">儲蓄保險</h3><p data-i18n="r2P"><b>一句：</b>公司獲得盈利後，應預留一筆資金予家人及傳承安排，不受業務波動影響。<b>為何現在：</b>年末是企業主盤點資產、規劃長期安排的合適時機。<b>適合：</b>現金流穩定、有家庭傳承需要的企業主。<b>下一步：</b>先商討年期與流動性，再檢視計劃文件。</p></div></div>
+<div class="r"><div class="no">3</div><div><h3 data-i18n="r3H">SIP（結構性投資產品）</h3><p data-i18n="r3P"><b>一句：</b>能夠接受市場波動的閒置資金，可透過產品結構爭取票息機會，但並不保本。<b>為何現在：</b>指數回調後入市位置較佳，但波動尚未結束。<b>適合：</b>已有存款基礎、理解敲入及自動贖回風險的客戶。<b>下一步：</b>先進行情景試算，再檢視產品條款。</p></div></div>
 </div>
-<p class="src" data-i18n="lcNote">LC（信用證）只係少數貿易客嘅需要：有真實貿易單先跟進，唔做主打、唔硬推。本頁唔涉及貸款產品。</p>
+<p class="src" data-i18n="lcNote">LC（信用證）只屬少數貿易客戶的需要：如有真實貿易交易才跟進，不列為主打，亦不強行推介。本頁不涉及貸款產品。</p>
 
-<h2 id="talk" data-i18n="talkH">30 秒話術（結論行先）</h2>
+<h2 id="talk" data-i18n="talkH">30 秒話術（結論先行）</h2>
 <details open><summary data-i18n="t1H">存款</summary>
-<p class="script" data-i18n="t1P">「老闆，結論先講：你戶口啲閒錢放活期，息近乎零。留返日常周轉嗰部分，其餘做定存，息率鎖定、到期自動返戶口，唔影響你做生意。我幫你計下分幾段最啱你嘅用錢時間。」</p>
+<p class="script" data-i18n="t1P">「先說結論：您賬戶內的閒置資金存放於活期，利息接近零。預留日常周轉所需部分，其餘存放定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我可協助您計算分段安排，使到期時間配合資金需要。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary data-i18n="t2H">儲蓄保險</summary>
-<p class="script" data-i18n="t2P">「生意嘅錢同屋企嘅錢，最好分開。儲蓄保險係用一筆你短期唔用嘅錢，換長線累積同保障，唔使日日睇市。年期同金額我哋慢慢傾，最緊要唔影響公司現金流。」</p>
+<p class="script" data-i18n="t2P">「業務資金與家庭資金，宜分開管理。儲蓄保險是運用一筆短期無須動用的資金，換取長期累積與保障，無須每日關注市場。年期與金額可慢慢商討，最重要是不影響公司現金流。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary>SIP</summary>
-<p class="script" data-i18n="t3P">「呢個係結構性產品，唔係存款、唔保本。市況平穩就有票息機會，跌穿敲入價就可能要接貨蝕本金。所以只用你三五年唔用、蝕得起嘅閒錢，我先同你逐個情景計清楚再決定。」</p>
+<p class="script" data-i18n="t3P">「這是結構性產品，並非存款，亦不保本。市況平穩時有機會獲得票息；如跌穿敲入價，則可能需要接貨並損失本金。因此只應運用三至五年無須動用、能夠承受損失的閒置資金，我會先與您逐個情景計算清楚，再作決定。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
-<details><summary data-i18n="t4H">新客開戶（大陸老闆來港）</summary>
-<p class="script" data-i18n="t4P">「開戶之後最重要係三樣：收付款順唔順、匯率點計、閒錢有冇息收。我先幫你搞掂結算同存款安排，生意行順咗，再傾長線嘅嘢，唔使一次過決定晒。」</p>
+<details><summary data-i18n="t4H">新客戶開戶（內地企業主來港）</summary>
+<p class="script" data-i18n="t4P">「開戶之後，最重要是三方面：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。我會先協助您處理結算與存款安排，待業務運作順暢後，再商討長期配置，無須一次決定所有事項。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
+
+<h2 id="icebreaker" data-i18n="iceH">新客戶破冰話術</h2>
+<p class="sub" data-i18n="iceSub">選擇客戶類型，即時生成切入話術建議</p>
+<div class="ice">
+<div class="icegrid">
+<div>
+<p class="segq" data-i18n="iceQ1">客戶風格</p>
+<div class="seg" role="group" aria-label="style">
+<button type="button" data-ice="style" data-val="g" aria-pressed="true"><b data-i18n="iceG">貼地</b><span data-i18n="iceGd">日常生意例子</span></button>
+<button type="button" data-ice="style" data-val="v" aria-pressed="false"><b data-i18n="iceV">離地</b><span data-i18n="iceVd">宏觀格局角度</span></button>
+</div>
+</div>
+<div>
+<p class="segq" data-i18n="iceQ2">決策偏好</p>
+<div class="seg" role="group" aria-label="preference">
+<button type="button" data-ice="pref" data-val="n" aria-pressed="true"><b data-i18n="iceN">喜歡看數字</b><span data-i18n="iceNd">具體利率與金額</span></button>
+<button type="button" data-ice="pref" data-val="f" aria-pressed="false"><b data-i18n="iceF">看感覺</b><span data-i18n="iceFd">安心、傳承與關係</span></button>
+</div>
+</div>
+<div>
+<p class="segq" data-i18n="iceQ3">產品方向</p>
+<div class="seg" role="group" aria-label="horizon">
+<button type="button" data-ice="horizon" data-val="s" aria-pressed="true"><b data-i18n="iceS">短線產品</b><span data-i18n="iceSd">定期存款／SIP 方向</span></button>
+<button type="button" data-ice="horizon" data-val="l" aria-pressed="false"><b data-i18n="iceL">長線產品</b><span data-i18n="iceLd">儲蓄保險方向</span></button>
+</div>
+</div>
+</div>
+<div class="iceresult">
+<span class="tag" id="iceAngle"></span>
+<div>
+<p class="script" id="iceScript"></p>
+<button class="ghost" data-copy data-i18n="copyIce">複製話術</button>
+</div>
+<div class="icenext"><h3 data-i18n="iceNextH">下一步如何接續</h3><p id="iceNext"></p></div>
+<p class="src" data-i18n="iceNote">話術為切入建議，利率與產品條款以正式報價及產品文件為準；SIP 並不保本。</p>
+</div>
+</div>
 
 <h2 id="segment" data-i18n="segH">客群打法</h2>
 <div class="grid grid3">
-<div class="card"><h3 style="margin:0 0 6px" data-i18n="s1H">大陸老闆來港開公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s1P">先解決開戶、結算、匯率同閒錢停泊；講嘢短、結論行先，唔好一次過塞太多產品。信任建立咗，先傾保險同 SIP。</p></div>
-<div class="card"><h3 style="margin:0 0 6px" data-i18n="s2H">香港老闆</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s2P">熟市場、重效率：直接俾息率同到期安排，定存分段配合出糧、交租、報稅時間表。</p></div>
-<div class="card"><h3 style="margin:0 0 6px" data-i18n="s3H">貿易客（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s3P">以結算存款同匯率為主；有真實貿易需要先提 LC，文件同條款按正式審批為準。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s1H">內地企業主來港開設公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s1P">先處理開戶、結算、匯率與閒置資金停泊；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討保險與 SIP。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s2H">香港企業主</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s2P">熟悉市場、重視效率：直接提供利率與到期安排，定期存款分段配合發薪、租金及報稅時間表。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s3H">貿易客戶（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s3P">以結算存款與匯率安排為主；如有真實貿易需要才提及 LC，文件與條款以正式審批為準。</p></div>
 </div>
 
 <h2 id="goods" data-i18n="goodsH">國際貿易貨品現況</h2>
-<p class="sub" data-i18n="goodsSub">傾生意時嘅切入話題，唔係投資建議</p>
+<p class="sub" data-i18n="goodsSub">商談業務時的切入話題，並非投資建議</p>
 <div style="overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px 14px">
 <table>
 <tr><th data-i18n="gCol1">貨品</th><th data-i18n="gCol2">現況</th><th data-i18n="gCol3">RM 切入</th></tr>
-<tr><td><b data-i18n="g1H">IC／半導體</b></td><td data-i18n="g1P">出口管制消息令晶片股受壓，訂單同價格波動大 <span class="tag">留意</span></td><td data-i18n="g1R">問庫存同收款期，閒錢唔好綁太長</td></tr>
-<tr><td><b data-i18n="g2H">衣物／紡織</b></td><td data-i18n="g2P">傳統訂單穩定，毛利受匯率同運費影響</td><td data-i18n="g2R">結算貨幣同匯率安排</td></tr>
-<tr><td><b data-i18n="g3H">消費電子</b></td><td data-i18n="g3P">新品周期帶動出貨，年尾旺季後回落</td><td data-i18n="g3R">旺季收款停泊定存</td></tr>
-<tr><td><b data-i18n="g4H">新能源</b></td><td data-i18n="g4P">光伏、電池、電動車鏈競爭激烈，價格戰持續</td><td data-i18n="g4R">現金流保守，存款打底</td></tr>
-<tr><td><b data-i18n="g5H">機械設備</b></td><td data-i18n="g5P">訂單周期長、金額大，收款分期</td><td data-i18n="g5R">分段定存配合收款時間</td></tr>
-<tr><td><b data-i18n="g6H">日用消費品</b></td><td data-i18n="g6P">需求平穩、周轉快，量大毛利薄</td><td data-i18n="g6R">結算效率同戶口息率</td></tr>
+<tr><td><b data-i18n="g1H">IC／半導體</b></td><td data-i18n="g1P">出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span></td><td data-i18n="g1R">詢問庫存與收款期，閒置資金不宜鎖定過長</td></tr>
+<tr><td><b data-i18n="g2H">衣物／紡織</b></td><td data-i18n="g2P">傳統訂單穩定，毛利受匯率與運費影響</td><td data-i18n="g2R">結算貨幣與匯率安排</td></tr>
+<tr><td><b data-i18n="g3H">消費電子</b></td><td data-i18n="g3P">新產品周期帶動出貨，年末旺季後回落</td><td data-i18n="g3R">旺季收款停泊於定期存款</td></tr>
+<tr><td><b data-i18n="g4H">新能源</b></td><td data-i18n="g4P">光伏、電池、電動車產業鏈競爭激烈，價格戰持續</td><td data-i18n="g4R">現金流保持保守，以存款為基礎</td></tr>
+<tr><td><b data-i18n="g5H">機械設備</b></td><td data-i18n="g5P">訂單周期長、金額大，分期收款</td><td data-i18n="g5R">分段定期存款配合收款時間</td></tr>
+<tr><td><b data-i18n="g6H">日用消費品</b></td><td data-i18n="g6P">需求平穩、周轉快速，量大而毛利較薄</td><td data-i18n="g6R">結算效率與賬戶利率</td></tr>
 </table>
 </div>
 
-<h2 id="calc" data-i18n="calcH">計算工具（純前端試算）</h2>
-<details open><summary data-i18n="depH">定存試算</summary>
+<h2 id="calc" data-i18n="calcH">計算工具（前端試算）</h2>
+<details open><summary data-i18n="depH">定期存款試算</summary>
 <div class="frow">
 <div><label data-i18n="principal">本金</label><input id="dAmt" type="number" inputmode="decimal" value="1000000" min="0"></div>
 <div><label data-i18n="annualRate">年利率 %</label><input id="dRate" type="number" inputmode="decimal" value="3.5" step="0.01" min="0"></div>
@@ -182,30 +234,30 @@ footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7}
 <div><label data-i18n="currency">貨幣</label><select id="dCcy"><option>HKD</option><option>USD</option><option>CNY</option></select></div>
 </div>
 <div class="out" id="dOut"></div>
-<p class="src" data-i18n="depNote">簡單利息估算，未計手續費、稅項同提早贖回條款；實際息率以銀行正式報價為準。</p>
+<p class="src" data-i18n="depNote">簡單利息估算，未計手續費、稅項及提早贖回條款；實際利率以銀行正式報價為準。</p>
 </details>
 
 <details><summary data-i18n="sipH">SIP 情景試算</summary>
 <div class="frow">
 <div><label data-i18n="principal">本金</label><input id="sAmt" type="number" inputmode="decimal" value="500000" min="0"></div>
 <div><label data-i18n="tenor">年期（月）</label><input id="sMon" type="number" inputmode="numeric" value="12" min="1" max="60"></div>
-<div><label data-i18n="couponLabel">票息 %（年率，假設全期派足）</label><input id="sCoupon" type="number" inputmode="decimal" value="8" step="0.1" min="0"></div>
+<div><label data-i18n="couponLabel">票息 %（年率，假設全期足額派付）</label><input id="sCoupon" type="number" inputmode="decimal" value="8" step="0.1" min="0"></div>
 <div><label data-i18n="barrierLabel">敲入價（% of 初始價）</label><input id="sBarrier" type="number" inputmode="decimal" value="70" min="1" max="100"></div>
 <div><label data-i18n="strikeLabel">行使價（% of 初始價）</label><input id="sStrike" type="number" inputmode="decimal" value="85" min="1" max="100"></div>
-<div><label data-i18n="dropLabel">假設到期掛鈎資產跌幅 %</label><input id="sDrop" type="number" inputmode="decimal" value="30" min="0" max="100"></div>
+<div><label data-i18n="dropLabel">假設到期時掛鈎資產跌幅 %</label><input id="sDrop" type="number" inputmode="decimal" value="30" min="0" max="100"></div>
 </div>
 <div class="out" id="sOut"></div>
-<p class="src" data-i18n="sipNote">簡化情景估算，唔係產品條款：實際派息、自動贖回、敲入觀察、實物交收同發行人信用風險，以正式產品文件為準。SIP 唔保本，最差可損失全部本金。</p>
+<p class="src" data-i18n="sipNote">簡化情景估算，並非產品條款：實際派息、自動贖回、敲入觀察、實物交收及發行人信用風險，以正式產品文件為準。SIP 並不保本，最嚴重可損失全部本金。</p>
 </details>
 
 <h2 id="compliance" data-i18n="compH">合規提醒</h2>
 <div class="warn">
-<p style="margin:0 0 8px" data-i18n="comp1"><b>講清楚先好賣：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險係長線承諾，提早退保可能蝕本金，非保證回報唔好當保證講；SIP 唔保本、有發行人信用同流動性風險，只適合明白條款、承受得起損失嘅客戶。</p>
-<p style="margin:0" data-i18n="comp2">唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。</p>
+<p style="margin:0 0 8px" data-i18n="comp1"><b>先講清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾，提早退保可能損失本金，非保證回報不應表述為保證；SIP 並不保本，並涉及發行人信用及流動性風險，只適合理解條款、能夠承受損失的客戶。</p>
+<p style="margin:0" data-i18n="comp2">不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。</p>
 </div>
 
 <footer data-i18n="footer">
-本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」逢星期一至五朝早更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，唔構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
+本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」每逢星期一至五早上更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。
 </footer>
 </div>
 <script>
@@ -214,68 +266,74 @@ hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
 badge:'分享版 · 內容更新：2026年12月23日',
 h1:'大中華區 Liabilities RM 策略',
-intro:'俾大陸老闆來港開公司、香港老闆嘅商業戶口客：先做好存款，再談長線安排。結論行先，30 秒講得完。',
-navBrief:'今日晨會',navMarket:'市場報價',navPush:'呢排主打',navTalk:'30 秒話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
-briefH:'今日晨會',briefSub:'2026年12月23日（星期三）· 逢星期一至五朝早更新 · 以12月22日收市為準',
-briefTag:'今日 headline',briefHeadline:'假期前市靜，今日先鎖息、後部署',
-briefDetail:'恒指微升0.07%至22,230，滬深300跌0.78%、標普500跌0.42%、金價跌0.56%。假期前市況偏靜，唔使追市：先鎖息、再部署。',
+intro:'面向來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
+navBrief:'今日晨會',navMarket:'市場報價',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
+briefH:'今日晨會',briefSub:'2026年12月23日（星期三）· 每逢星期一至五早上更新 · 以12月22日收市為準',
+briefTag:'今日 headline',briefHeadline:'假期前市況偏靜，今日先鎖定利率、後作部署',
+briefDetail:'恒生指數微升0.07%至22,230，滬深300下跌0.78%、標普500下跌0.42%、金價下跌0.56%。假期前市況偏靜，無須追逐市況：先鎖定利率，再作部署。',
 briefOrderH:'今日主打次序',
-briefO1:'<b>存款</b> — 假期前鎖息，閒錢分段定存，今日做最啱時機',
-briefO2:'<b>儲蓄保險</b> — 年尾盤點，傾長線累積同傳承',
-briefO3:'<b>SIP</b> — 只俾有存款打底、承受得起波動嘅客，先試算後決定',
+briefO1:'<b>存款</b> — 假期前鎖定利率，閒置資金分段存放定期存款，今日辦理最為合適',
+briefO2:'<b>儲蓄保險</b> — 年末盤點，商討長期累積與傳承安排',
+briefO3:'<b>SIP</b> — 只向已有存款基礎、能夠承受波動的客戶介紹，先試算，後決定',
 briefFollowH:'今日跟進重點',
-briefF1:'<b>假期前鎖定存：</b>12月24日係聖誕假期前最後一個香港銀行營業日，今日逐個問有閒錢嘅客，三個月內要用幾多，其餘分段定存鎖息。',
-briefF2:'<b>人民幣存款客話題：</b>有人民幣收款／閒錢嘅客，傾停泊年期同匯率風險，唔好淨係比較息率；結算需要行先，閒錢先分段停泊。',
-briefF3:'<b>年尾保險盤點：</b>老闆年尾盤點資產，約傾儲蓄保險年期、流動性同傳承安排，唔影響公司現金流先講落去。',
-briefScript:'「早晨老闆，講重點：假期前市況偏靜，恒指微升、美股同金價回落，唔使追市。你戶口閒錢如果三個月內唔用，今日鎖定存最穩陣，假期前搞掂，息率唔使等出年再睇。我幫你計分幾段最啱你用錢時間。」',
+briefF1:'<b>假期前鎖定定期存款：</b>12月24日是聖誕假期前最後一個香港銀行營業日，今日逐一詢問持有閒置資金的客戶，未來三個月需要動用多少，其餘資金分段存放定期存款以鎖定利率。',
+briefF2:'<b>人民幣存款客戶話題：</b>持有人民幣收款或閒置資金的客戶，應商討停泊年期與匯率風險，不應只比較利率；結算需要優先，閒置資金再分段停泊。',
+briefF3:'<b>年末保險盤點：</b>企業主於年末盤點資產，邀約商討儲蓄保險年期、流動性與傳承安排；確認不影響公司現金流後，再深入介紹。',
+briefScript:'「早上好，先說重點：假期前市況偏靜，恒生指數微升，美股與金價回落，無須追逐市況。您賬戶內的閒置資金如在未來三個月無須動用，今日鎖定定期存款最為穩妥；假期前完成辦理，便無須待明年再檢視利率。我可協助您計算分段安排，使到期時間配合資金需要。」',
 copyBrief:'複製開場白',
 marketH:'市場報價',marketSub:'2026年12月22日收市（最新完整交易日）',
-qHsi:'恒生指數',qCsi:'中國大盤（滬深300）',qSpx:'標普500',qGold:'金價（美元／安士）',
-marketSrc:'來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒指）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客講法：唔使追市，先鎖息、再部署。',
-pushH:'呢排主打產品',pushSub:'按而家市況排序：存款 → 儲蓄保險 → SIP',
-r1H:'存款（結算戶口＋定存）',
-r1P:'<b>一句：</b>閒錢唔好瞓喺活期，鎖定存先有息收。<b>點解而家：</b>美元息率仍處高位，假期前資金停泊需求大。<b>適合：</b>所有新開戶、貿易結算客。<b>下一步：</b>問清三個月內要用幾多錢，其餘分段定存。',
+qHsi:'恒生指數',qCsi:'中國大盤（滬深300）',qSpx:'標普500',qGold:'金價（美元／盎司）',
+marketSrc:'來源：<a href="https://www.metroradio.com.hk/news/details.aspx?NewsId=20261222161731" target="_blank" rel="noopener">新城廣播（恒生指數）</a>、<a href="https://www.etnet.com.hk/www/tc/stocks/ah_news_detail.php?newsid=20261222796" target="_blank" rel="noopener">經濟通（滬深300）</a>、<a href="https://www.buyorbesold.com/archive/2026-12-22" target="_blank" rel="noopener">Yahoo Finance 數據（標普500／金價）</a>。聖誕假期前市況偏靜、科技股波動較大，對客戶的表達方式：無須追逐市況，先鎖定利率，再作部署。',
+pushH:'近期主打產品',pushSub:'按照目前市況排序：存款 → 儲蓄保險 → SIP',
+r1H:'存款（結算賬戶＋定期存款）',
+r1P:'<b>一句：</b>閒置資金不應停留在活期賬戶，鎖定定期存款才可獲得利息。<b>為何現在：</b>美元利率仍處於高位，假期前資金停泊需求殷切。<b>適合：</b>所有新開戶及貿易結算客戶。<b>下一步：</b>確認未來三個月所需資金，其餘分段存放定期存款。',
 r2H:'儲蓄保險',
-r2P:'<b>一句：</b>公司賺到錢，留一筆俾屋企同傳承，唔受生意波動影響。<b>點解而家：</b>年尾老闆盤點資產，係傾長線安排嘅好時機。<b>適合：</b>現金流穩定、有家庭傳承需要嘅老闆。<b>下一步：</b>先傾年期同流動性，再睇計劃文件。',
+r2P:'<b>一句：</b>公司獲得盈利後，應預留一筆資金予家人及傳承安排，不受業務波動影響。<b>為何現在：</b>年末是企業主盤點資產、規劃長期安排的合適時機。<b>適合：</b>現金流穩定、有家庭傳承需要的企業主。<b>下一步：</b>先商討年期與流動性，再檢視計劃文件。',
 r3H:'SIP（結構性投資產品）',
-r3P:'<b>一句：</b>接受到市場波動嘅閒錢，可以用結構換取票息機會，但唔保本。<b>點解而家：</b>指數回調後入場位較佳，但波動未完。<b>適合：</b>已有存款打底、明白敲入／自動贖回風險嘅客。<b>下一步：</b>先做情景試算，再睇產品條款。',
-lcNote:'LC（信用證）只係少數貿易客嘅需要：有真實貿易單先跟進，唔做主打、唔硬推。本頁唔涉及貸款產品。',
-talkH:'30 秒話術（結論行先）',t1H:'存款',t2H:'儲蓄保險',t4H:'新客開戶（大陸老闆來港）',copy:'複製話術',copied:'已複製 ✓',
-t1P:'「老闆，結論先講：你戶口啲閒錢放活期，息近乎零。留返日常周轉嗰部分，其餘做定存，息率鎖定、到期自動返戶口，唔影響你做生意。我幫你計下分幾段最啱你嘅用錢時間。」',
-t2P:'「生意嘅錢同屋企嘅錢，最好分開。儲蓄保險係用一筆你短期唔用嘅錢，換長線累積同保障，唔使日日睇市。年期同金額我哋慢慢傾，最緊要唔影響公司現金流。」',
-t3P:'「呢個係結構性產品，唔係存款、唔保本。市況平穩就有票息機會，跌穿敲入價就可能要接貨蝕本金。所以只用你三五年唔用、蝕得起嘅閒錢，我先同你逐個情景計清楚再決定。」',
-t4P:'「開戶之後最重要係三樣：收付款順唔順、匯率點計、閒錢有冇息收。我先幫你搞掂結算同存款安排，生意行順咗，再傾長線嘅嘢，唔使一次過決定晒。」',
-segH:'客群打法',s1H:'大陸老闆來港開公司',
-s1P:'先解決開戶、結算、匯率同閒錢停泊；講嘢短、結論行先，唔好一次過塞太多產品。信任建立咗，先傾保險同 SIP。',
-s2H:'香港老闆',s2P:'熟市場、重效率：直接俾息率同到期安排，定存分段配合出糧、交租、報稅時間表。',
-s3H:'貿易客（少數）',s3P:'以結算存款同匯率為主；有真實貿易需要先提 LC，文件同條款按正式審批為準。',
-goodsH:'國際貿易貨品現況',goodsSub:'傾生意時嘅切入話題，唔係投資建議',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
-g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單同價格波動大 <span class="tag">留意</span>',g1R:'問庫存同收款期，閒錢唔好綁太長',
-g2H:'衣物／紡織',g2P:'傳統訂單穩定，毛利受匯率同運費影響',g2R:'結算貨幣同匯率安排',
-g3H:'消費電子',g3P:'新品周期帶動出貨，年尾旺季後回落',g3R:'旺季收款停泊定存',
-g4H:'新能源',g4P:'光伏、電池、電動車鏈競爭激烈，價格戰持續',g4R:'現金流保守，存款打底',
-g5H:'機械設備',g5P:'訂單周期長、金額大，收款分期',g5R:'分段定存配合收款時間',
-g6H:'日用消費品',g6P:'需求平穩、周轉快，量大毛利薄',g6R:'結算效率同戶口息率',
-calcH:'計算工具（純前端試算）',depH:'定存試算',principal:'本金',annualRate:'年利率 %',tenor:'年期（月）',currency:'貨幣',
-depNote:'簡單利息估算，未計手續費、稅項同提早贖回條款；實際息率以銀行正式報價為準。',
-sipH:'SIP 情景試算',couponLabel:'票息 %（年率，假設全期派足）',barrierLabel:'敲入價（% of 初始價）',strikeLabel:'行使價（% of 初始價）',dropLabel:'假設到期掛鈎資產跌幅 %',
-sipNote:'簡化情景估算，唔係產品條款：實際派息、自動贖回、敲入觀察、實物交收同發行人信用風險，以正式產品文件為準。SIP 唔保本，最差可損失全部本金。',
+r3P:'<b>一句：</b>能夠接受市場波動的閒置資金，可透過產品結構爭取票息機會，但並不保本。<b>為何現在：</b>指數回調後入市位置較佳，但波動尚未結束。<b>適合：</b>已有存款基礎、理解敲入及自動贖回風險的客戶。<b>下一步：</b>先進行情景試算，再檢視產品條款。',
+lcNote:'LC（信用證）只屬少數貿易客戶的需要：如有真實貿易交易才跟進，不列為主打，亦不強行推介。本頁不涉及貸款產品。',
+talkH:'30 秒話術（結論先行）',t1H:'存款',t2H:'儲蓄保險',t4H:'新客戶開戶（內地企業主來港）',copy:'複製話術',copied:'已複製 ✓',
+t1P:'「先說結論：您賬戶內的閒置資金存放於活期，利息接近零。預留日常周轉所需部分，其餘存放定期存款，利率可以鎖定，到期自動返還賬戶，不影響業務運作。我可協助您計算分段安排，使到期時間配合資金需要。」',
+t2P:'「業務資金與家庭資金，宜分開管理。儲蓄保險是運用一筆短期無須動用的資金，換取長期累積與保障，無須每日關注市場。年期與金額可慢慢商討，最重要是不影響公司現金流。」',
+t3P:'「這是結構性產品，並非存款，亦不保本。市況平穩時有機會獲得票息；如跌穿敲入價，則可能需要接貨並損失本金。因此只應運用三至五年無須動用、能夠承受損失的閒置資金，我會先與您逐個情景計算清楚，再作決定。」',
+t4P:'「開戶之後，最重要是三方面：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。我會先協助您處理結算與存款安排，待業務運作順暢後，再商討長期配置，無須一次決定所有事項。」',
+iceH:'新客戶破冰話術',iceSub:'選擇客戶類型，即時生成切入話術建議',
+iceQ1:'客戶風格',iceG:'貼地',iceGd:'日常生意例子',iceV:'離地',iceVd:'宏觀格局角度',
+iceQ2:'決策偏好',iceN:'喜歡看數字',iceNd:'具體利率與金額',iceF:'看感覺',iceFd:'安心、傳承與關係',
+iceQ3:'產品方向',iceS:'短線產品',iceSd:'定期存款／SIP 方向',iceL:'長線產品',iceLd:'儲蓄保險方向',
+iceNextH:'下一步如何接續',copyIce:'複製話術',
+iceNote:'話術為切入建議，利率與產品條款以正式報價及產品文件為準；SIP 並不保本。',
+segH:'客群打法',s1H:'內地企業主來港開設公司',
+s1P:'先處理開戶、結算、匯率與閒置資金停泊；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討保險與 SIP。',
+s2H:'香港企業主',s2P:'熟悉市場、重視效率：直接提供利率與到期安排，定期存款分段配合發薪、租金及報稅時間表。',
+s3H:'貿易客戶（少數）',s3P:'以結算存款與匯率安排為主；如有真實貿易需要才提及 LC，文件與條款以正式審批為準。',
+goodsH:'國際貿易貨品現況',goodsSub:'商談業務時的切入話題，並非投資建議',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
+g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span>',g1R:'詢問庫存與收款期，閒置資金不宜鎖定過長',
+g2H:'衣物／紡織',g2P:'傳統訂單穩定，毛利受匯率與運費影響',g2R:'結算貨幣與匯率安排',
+g3H:'消費電子',g3P:'新產品周期帶動出貨，年末旺季後回落',g3R:'旺季收款停泊於定期存款',
+g4H:'新能源',g4P:'光伏、電池、電動車產業鏈競爭激烈，價格戰持續',g4R:'現金流保持保守，以存款為基礎',
+g5H:'機械設備',g5P:'訂單周期長、金額大，分期收款',g5R:'分段定期存款配合收款時間',
+g6H:'日用消費品',g6P:'需求平穩、周轉快速，量大而毛利較薄',g6R:'結算效率與賬戶利率',
+calcH:'計算工具（前端試算）',depH:'定期存款試算',principal:'本金',annualRate:'年利率 %',tenor:'年期（月）',currency:'貨幣',
+depNote:'簡單利息估算，未計手續費、稅項及提早贖回條款；實際利率以銀行正式報價為準。',
+sipH:'SIP 情景試算',couponLabel:'票息 %（年率，假設全期足額派付）',barrierLabel:'敲入價（% of 初始價）',strikeLabel:'行使價（% of 初始價）',dropLabel:'假設到期時掛鈎資產跌幅 %',
+sipNote:'簡化情景估算，並非產品條款：實際派息、自動贖回、敲入觀察、實物交收及發行人信用風險，以正式產品文件為準。SIP 並不保本，最嚴重可損失全部本金。',
 compH:'合規提醒',
-comp1:'<b>講清楚先好賣：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險係長線承諾，提早退保可能蝕本金，非保證回報唔好當保證講；SIP 唔保本、有發行人信用同流動性風險，只適合明白條款、承受得起損失嘅客戶。',
-comp2:'唔好承諾回報、唔好用「穩賺」字眼；所有產品以正式產品文件、條款細則同適當性評估為準。',
-footer:'本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」逢星期一至五朝早更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，唔構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+comp1:'<b>先講清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾，提早退保可能損失本金，非保證回報不應表述為保證；SIP 並不保本，並涉及發行人信用及流動性風險，只適合理解條款、能夠承受損失的客戶。',
+comp2:'不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。',
+footer:'本頁為分享版策略摘要，內容更新日期：2026年12月23日。「今日晨會」每逢星期一至五早上更新；市場報價為2026年12月22日收市數據，來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
 depInterest:'預計利息',depTotal:'到期本利合計：',months:'個月',annualRateWord:'年利率',
 sipItem:'項目',sipAmount:'金額',sipCoupon:'假設票息合計',sipPrincipalBack:'到期本金返還',sipTotalPnl:'合計／盈虧',
-sipNoteKnockedBack:'曾敲入但到期回到行使價或以上：本金全數返還（簡化假設）。',
-sipNoteNoKnock:'未敲入：本金全數返還。',
-sipNoteLoss:'敲入而且到期低於行使價：按比例接貨／現金結算，本金受損。'
+sipNoteKnockedBack:'曾敲入但到期時回升至行使價或以上：本金全數返還（簡化假設）。',
+sipNoteNoKnock:'未曾敲入：本金全數返還。',
+sipNoteLoss:'敲入且到期時低於行使價：按比例接貨或現金結算，本金將受損。'
 },
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
 badge:'分享版 · 内容更新：2026年12月23日',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
-navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
+navBrief:'今日晨会',navMarket:'市场报价',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
 briefH:'今日晨会',briefSub:'2026年12月23日（星期三）· 每周一至五早上更新 · 以12月22日收盘为准',
 briefTag:'今日 headline',briefHeadline:'假期前市况偏静，今天先锁定利息、后部署',
 briefDetail:'恒指微升0.07%至22,230，沪深300跌0.78%、标普500跌0.42%、金价跌0.56%。假期前市况偏静，不用追市：先锁定利息、再部署。',
@@ -305,6 +363,12 @@ t1P:'「老板，先说结论：您账户里的闲钱放在活期，利息几乎
 t2P:'「生意的钱和家里的钱，最好分开。储蓄保险是用一笔您短期不用的钱，换长期积累和保障，不用天天看市场。期限和金额我们慢慢谈，最重要的是不影响公司现金流。」',
 t3P:'「这是结构性产品，不是存款、不保本。市况平稳就有票息机会，跌穿敲入价就可能要接货、亏本金。所以只用您三五年不用、亏得起的闲钱，我先和您逐个情景算清楚，再决定。」',
 t4P:'「开户之后最重要是三件事：收付款顺不顺、汇率怎么算、闲钱有没有利息。我先帮您处理好结算和存款安排，生意顺了，再谈长期的事，不用一次决定完。」',
+iceH:'新客户破冰话术',iceSub:'选择客户类型，即时生成切入话术建议',
+iceQ1:'客户风格',iceG:'贴地',iceGd:'日常生意例子',iceV:'离地',iceVd:'宏观格局角度',
+iceQ2:'决策偏好',iceN:'喜欢看数字',iceNd:'具体利率与金额',iceF:'看感觉',iceFd:'安心、传承与关系',
+iceQ3:'产品方向',iceS:'短线产品',iceSd:'定期存款／SIP 方向',iceL:'长线产品',iceLd:'储蓄保险方向',
+iceNextH:'下一步如何衔接',copyIce:'复制话术',
+iceNote:'话术为切入建议，利率与产品条款以正式报价及产品文件为准；SIP 不保本。',
 segH:'客群打法',s1H:'内地老板来港开公司',
 s1P:'先解决开户、结算、汇率和闲钱停泊；说话简短、结论先行，不要一次塞太多产品。信任建立后，再谈保险和 SIP。',
 s2H:'香港老板',s2P:'熟悉市场、重效率：直接给利率和到期安排，定存分段配合发薪、交租、报税时间表。',
@@ -330,8 +394,39 @@ sipNoteKnockedBack:'曾敲入但到期回到行使价或以上：本金全数返
 sipNoteNoKnock:'未敲入：本金全数返还。',
 sipNoteLoss:'敲入而且到期低于行使价：按比例接货／现金结算，本金受损。'
 }};
+var ICE={
+hant:{
+'gns':{a:'切入角度：貼地 · 看數字 · 短線',s:'「您好，先了解實際情況：公司每月收付款大約多少？賬戶內通常保留多少閒置資金？舉例而言，100萬港元閒置資金如三個月無須動用，存放活期利息接近零；改為定期存款，按年利率3.5%計算，三個月約有8,750港元利息（實際利率以正式報價為準）。我先按您的收款與付款時間，計算分段存放的安排，您看數字再決定。」',n:'詢問未來三個月最大一筆支出及其日期，現場以定期存款試算展示分段到期安排。'},
+'gnl':{a:'切入角度：貼地 · 看數字 · 長線',s:'「您好，先看一個實際數字：公司盈利如全部留在營運賬戶，業務好壞會直接影響家庭資金。不少企業主會把一筆五至十年無須動用的資金分開，放入儲蓄保險作長期累積。我們可先比較不同年期、供款金額與退保價值，全部以計劃文件數字為準，再決定是否適合。」',n:'確認可分開配置的金額與年期，預約檢視計劃文件，重點說明非保證回報及提早退保風險。'},
+'gfs':{a:'切入角度：貼地 · 看感覺 · 短線',s:'「您好，開設公司賬戶後，最重要是日常運作順暢：收款準時、付款方便、閒置資金有妥善安排。我的角色是先把這些基本事項處理好，讓您專注業務，無須為賬戶瑣事分心。資金停泊方面，我會按您實際用錢時間安排定期存款，到期自動返還賬戶。」',n:'先確認主要收款貨幣、付款頻率與常用聯絡人，完成結算及定期存款安排，建立初步信任。'},
+'gfl':{a:'切入角度：貼地 · 看感覺 · 長線',s:'「您好，經營生意最難得的是安心。公司發展固然重要，但家人生活與下一代安排同樣需要提早規劃。儲蓄保險的意義，是把一筆短期無須動用的資金分開，作長期累積與傳承準備，不受業務起伏影響。年期與金額可慢慢商討，最重要是不影響公司現金流。」',n:'了解家庭成員與傳承想法，邀約輕鬆會面，先談目標，後談產品文件。'},
+'vns':{a:'切入角度：離地 · 看數字 · 短線',s:'「您好，先看宏觀數字：美元利率仍處於高位，恒生指數與美股近日波動，閒置資金停留在活期，機會成本相當明顯。短線部署可分兩層：大部分資金以定期存款鎖定利率；如您能夠承受波動，小部分可研究 SIP，爭取票息機會，但 SIP 並不保本，跌穿敲入價可能損失本金，必須先逐個情景試算。」',n:'以市場報價開場，展示定期存款利息與 SIP 情景試算，讓客戶按風險承受能力選擇。'},
+'vnl':{a:'切入角度：離地 · 看數字 · 長線',s:'「您好，從資產配置角度看，企業資金與家庭財富應分開規劃。公司賬戶負責營運與流動性；家庭層面則需要長期累積工具，以應對業務周期。儲蓄保險可按年期與供款金額試算預期價值，但須留意非保證部分。我們可先以數字比較不同年期，再決定配置比例。」',n:'邀約作資產盤點，列出營運資金、家庭儲備與長期配置三層，再檢視保險計劃文件。'},
+'vfs':{a:'切入角度：離地 · 看感覺 · 短線',s:'「您好，市場消息每日變化，企業主最需要的是確定性。與其追逐市況，不如先把閒置資金安排妥當：定期存款鎖定利率、到期時間配合業務需要，讓您在波動環境中保持主動。待市況明朗，再研究其他部署，節奏由您掌握。」',n:'先完成定期存款分段安排，約定下一次檢視市況的時間，保持聯繫而不施加壓力。'},
+'vfl':{a:'切入角度：離地 · 看感覺 · 長線',s:'「您好，企業規模擴大之後，思考的不只是今年盈利，而是財富如何延續至下一代。香港作為國際金融中心，優勢在於制度穩定與產品選擇多元。儲蓄保險正是為長期傳承而設：把部分財富與業務風險分隔，讓家人安排不受生意周期影響。這方面值得提早規劃，慢慢商討。」',n:'邀約深入交流傳承目標與家族安排，再按需要介紹儲蓄保險計劃文件。'}
+},
+hans:{
+'gns':{a:'切入角度：贴地 · 看数字 · 短线',s:'「您好，先了解实际情况：公司每月收付款大约多少？账户里通常保留多少闲钱？举例来说，100万港元闲钱如果三个月不用，放在活期利息接近零；改为定期存款，按年利率3.5%计算，三个月约有8,750港元利息（实际利率以正式报价为准）。我先按您的收款和付款时间，算一下分段存放的安排，您看数字再决定。」',n:'询问未来三个月最大一笔支出及其日期，现场用定期存款测算展示分段到期安排。'},
+'gnl':{a:'切入角度：贴地 · 看数字 · 长线',s:'「您好，先看一个实际数字：公司盈利如果全部留在营运账户，生意好坏会直接影响家庭资金。不少老板会把一笔五至十年不用的资金分开，放进储蓄保险作长期积累。我们可先比较不同期限、供款金额和退保价值，全部以计划文件数字为准，再决定是否适合。」',n:'确认可分开配置的金额与期限，预约检视计划文件，重点说明非保证回报及提前退保风险。'},
+'gfs':{a:'切入角度：贴地 · 看感觉 · 短线',s:'「您好，开设公司账户后，最重要是日常运作顺畅：收款准时、付款方便、闲钱有妥善安排。我的角色是先把这些基本事项处理好，让您专注生意，不必为账户琐事分心。资金停泊方面，我会按您实际用钱时间安排定期存款，到期自动回到账户。」',n:'先确认主要收款货币、付款频率与常用联系人，完成结算及定期存款安排，建立初步信任。'},
+'gfl':{a:'切入角度：贴地 · 看感觉 · 长线',s:'「您好，做生意最难得的是安心。公司发展固然重要，但家人生活和下一代安排同样需要提早规划。储蓄保险的意义，是把一笔短期不用的资金分开，作长期积累与传承准备，不受生意起伏影响。期限和金额可慢慢商讨，最重要是不影响公司现金流。」',n:'了解家庭成员与传承想法，邀约轻松会面，先谈目标，后谈产品文件。'},
+'vns':{a:'切入角度：离地 · 看数字 · 短线',s:'「您好，先看宏观数字：美元利率仍处高位，恒生指数与美股近日波动，闲钱停留在活期，机会成本相当明显。短线部署可分两层：大部分资金以定期存款锁定利率；如您能承受波动，小部分可研究 SIP，争取票息机会，但 SIP 不保本，跌穿敲入价可能损失本金，必须先逐个情景测算。」',n:'以市场报价开场，展示定期存款利息与 SIP 情景测算，让客户按风险承受能力选择。'},
+'vnl':{a:'切入角度：离地 · 看数字 · 长线',s:'「您好，从资产配置角度看，企业资金与家庭财富应分开规划。公司账户负责营运与流动性；家庭层面则需要长期积累工具，以应对生意周期。储蓄保险可按期限与供款金额测算预期价值，但须留意非保证部分。我们可先以数字比较不同期限，再决定配置比例。」',n:'邀约作资产盘点，列出营运资金、家庭储备与长期配置三层，再检视保险计划文件。'},
+'vfs':{a:'切入角度：离地 · 看感觉 · 短线',s:'「您好，市场消息每天变化，老板最需要的是确定性。与其追逐市况，不如先把闲钱安排妥当：定期存款锁定利率、到期时间配合生意需要，让您在波动环境中保持主动。待市况明朗，再研究其他部署，节奏由您掌握。」',n:'先完成定期存款分段安排，约定下一次检视市况的时间，保持联系而不施加压力。'},
+'vfl':{a:'切入角度：离地 · 看感觉 · 长线',s:'「您好，企业规模扩大之后，思考的不只是今年盈利，而是财富如何延续至下一代。香港作为国际金融中心，优势在于制度稳定与产品选择多元。储蓄保险正是为长期传承而设：把部分财富与生意风险分隔，让家人安排不受生意周期影响。这方面值得提早规划，慢慢商讨。」',n:'邀约深入交流传承目标与家族安排，再按需要介绍储蓄保险计划文件。'}
+}};
 var lang='hant';
 try{var saved=localStorage.getItem('rm-lang');if(saved==='hans'||saved==='hant')lang=saved;}catch(e){}
+var ice={style:'g',pref:'n',horizon:'s'};
+function renderIce(){
+ var item=ICE[lang][ice.style+ice.pref+ice.horizon];
+ document.getElementById('iceAngle').textContent=item.a;
+ document.getElementById('iceScript').textContent=item.s;
+ document.getElementById('iceNext').textContent=item.n;
+ document.querySelectorAll('[data-ice]').forEach(function(btn){
+  btn.setAttribute('aria-pressed',ice[btn.getAttribute('data-ice')]===btn.getAttribute('data-val')?'true':'false');
+ });
+}
 var fmt=function(n){return n.toLocaleString(lang==='hans'?'zh-CN':'zh-HK',{maximumFractionDigits:0})};
 function dep(){
  var t=T[lang];
@@ -366,10 +461,13 @@ function applyLang(next){
   btn.setAttribute('aria-pressed',btn.getAttribute('data-lang')===lang?'true':'false');
  });
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();
+ dep();sip();renderIce();
 }
 document.querySelectorAll('[data-lang]').forEach(function(btn){
  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
+});
+document.querySelectorAll('[data-ice]').forEach(function(btn){
+ btn.addEventListener('click',function(){ice[btn.getAttribute('data-ice')]=btn.getAttribute('data-val');renderIce();});
 });
 ['dAmt','dRate','dMon','dCcy'].forEach(function(id){document.getElementById(id).addEventListener('input',dep)});
 ['sAmt','sMon','sCoupon','sBarrier','sStrike','sDrop'].forEach(function(id){document.getElementById(id).addEventListener('input',sip)});
