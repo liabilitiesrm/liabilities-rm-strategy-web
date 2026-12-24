@@ -211,7 +211,9 @@ footer p{margin:0}
 .fxchip[aria-pressed="true"]{border-color:var(--goldbright);box-shadow:inset 0 0 0 1px var(--goldbright);background:var(--chip)}
 .fxdot{flex:0 0 auto;width:20px;height:4px;border-radius:2px;margin-top:8px}
 .fxchip .fxname{font-weight:700;font-size:14px;line-height:1.35}
-.fxchip .fxpair{flex:0 0 100%;padding-left:29px;color:var(--mut);font-size:11.5px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fxchip .fxpair{flex:0 0 100%;padding-left:29px;color:var(--mut);font-size:11.5px;font-weight:400;line-height:1.5;font-variant-numeric:tabular-nums}
+.fxchip .fxdir{font-weight:700;white-space:nowrap}
+.fxchip .fxdir.fxflat{color:var(--gold)}
 .fxchip .fxchg{margin-left:auto;text-align:right;font-weight:700;font-size:14px;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fxchip .fxchg small{display:block;color:var(--mut);font-weight:400;font-size:11px}
 /* 本機密碼門 */
@@ -483,11 +485,11 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div class="marketbox" style="margin-top:12px"><span class="tag" data-i18n="krRmTag">RM 切入 · 存款定價／鎖息時機</span><p data-i18n="krRm">香港基本利率4.50%、1個月HIBOR 4.152%，利率處於高位：先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準；其後再規劃長期閒置資金。人民幣即期匯率每美元6.7047、區間6.7038至6.7079，區間較窄，年期內無須動用閒置資金才按匯率看法考慮貨幣掛鈎機制。</p></div>
 <p class="src" data-i18n="ratesSrc">來源：<a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,DFEDTARL" target="_blank" rel="noopener">FRED 聯邦基金目標區間（截至12月23日）</a>、<a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=1500&sortby=end_of_date&sortorder=desc&fields=end_of_date,disc_win_base_rate,hibor_fixing_1m" target="_blank" rel="noopener">香港金管局每日貨幣統計（基本利率／1個月HIBOR，12月23日）</a>、<a href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis?lang=CN" target="_blank" rel="noopener">全國銀行間同業拆借中心 LPR 公佈（12月21日）</a>。</p>
 
-<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價／關鍵利率一併刷新）：「主要貨幣走勢圖」顯示過去三個月（滾動窗口）歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣兌美元指數化走勢（窗口起點＝100，美元為基準線）。數據必須與主空間（da-zhong-hua-qu-liabilities-rm-ce-lue-kong-jian）儲存的 FX trend 快照完全相同：直接讀主空間快照的逐日序列，更新下方 JS 的 FXDATES（'MM-DD'，跨年時改為完整日期並同步改 renderFx 的年份處理）、FXINDEX（八個貨幣逐日指數，EUR/GBP/AUD/NZD/USD/CAD/HKD/CNY）與 FXSPOT（圖例最新匯率），唔好自行以其他基準重取匯率再計算，以免與主空間不一致；並同步更新 fxSub 的日期範圍、fxSrc 的最新匯率日期與 fxUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步（fxSub／fxSrc／fxUpdated 兩版）。來源標示維持「歐洲央行每日參考匯率（經 Frankfurter）」。圖例升跌與 RM 切入的最強／最弱貨幣由程式按 FXINDEX 自動計算，不可手填或估計。欄目可展開摺疊、預設展開（不記住摺疊狀態，每次開啟均展開）。 -->
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價／關鍵利率一併刷新）：「主要貨幣走勢圖」顯示過去三個月（滾動窗口）歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣兌美元指數化走勢（窗口起點＝100，美元為基準線）。數據必須與主空間（da-zhong-hua-qu-liabilities-rm-ce-lue-kong-jian）儲存的 FX trend 快照完全相同：直接讀主空間快照的逐日序列，更新下方 JS 的 FXDATES（'MM-DD'，跨年時改為完整日期並同步改 renderFx 的年份處理）、FXINDEX（八個貨幣逐日指數，EUR/GBP/AUD/NZD/USD/CAD/HKD/CNY）與 FXSPOT（圖例最新匯率），唔好自行以其他基準重取匯率再計算，以免與主空間不一致；並同步更新 fxSub 的日期範圍、fxSrc 的最新匯率日期與 fxUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步（fxSub／fxSrc／fxUpdated 兩版）。來源標示維持「歐洲央行每日參考匯率（經 Frankfurter）」。圖例升跌與 RM 切入的最強／最弱貨幣由程式按 FXINDEX 自動計算，不可手填或估計。圖例每對 pairing 匯率後的小字「X走強／X走弱／X持平」亦由程式按 FXINDEX 過去三個月升跌自動判斷：指數本身已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 等美元行先的報價已在指數中反轉處理（指數升＝該貨幣走強、跌＝走弱），不可再按報價方向反轉一次；每日更新 FXINDEX 後自動重計，繁簡同步。欄目可展開摺疊、預設展開（不記住摺疊狀態，每次開啟均展開）。 -->
 <h2 id="fx" class="briefhead"><button type="button" id="fxToggle" aria-expanded="true" aria-controls="fxBody"><span data-i18n="fxH">主要貨幣走勢圖</span><span class="briefchevwrap"><span class="brieflabel" id="fxToggleLabel">收起</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
 <p class="lastupd" data-i18n="fxUpdated">最後更新：2026年12月24日 08:28（香港時間）</p>
 <div id="fxBody">
-<p class="sub" data-i18n="fxSub">2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 點按圖例突出單一貨幣，拖動圖表查看逐日指數</p>
+<p class="sub" data-i18n="fxSub">2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 點按圖例突出單一貨幣，拖動圖表查看逐日指數；圖例匯率後標示該貨幣過去三個月走強／走弱</p>
 <div class="fxcard">
 <div class="fxreadout" id="fxReadout"></div>
 <div id="fxChart"></div>
@@ -783,8 +785,8 @@ krRmTag:'RM 切入 · 存款定價／鎖息時機',
 krRm:'香港基本利率4.50%、1個月HIBOR 4.152%，利率處於高位：先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準；其後再規劃長期閒置資金。人民幣即期匯率每美元6.7047、區間6.7038至6.7079，區間較窄，年期內無須動用閒置資金才按匯率看法考慮貨幣掛鈎機制。',
 ratesSrc:'來源：<a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,DFEDTARL" target="_blank" rel="noopener">FRED 聯邦基金目標區間（截至12月23日）</a>、<a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=1500&sortby=end_of_date&sortorder=desc&fields=end_of_date,disc_win_base_rate,hibor_fixing_1m" target="_blank" rel="noopener">香港金管局每日貨幣統計（基本利率／1個月HIBOR，12月23日）</a>、<a href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis?lang=CN" target="_blank" rel="noopener">全國銀行間同業拆借中心 LPR 公佈（12月21日）</a>。',
 fxH:'主要貨幣走勢圖',fxUpdated:'最後更新：2026年12月24日 08:28（香港時間）',
-fxSub:'2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 點按圖例突出單一貨幣，拖動圖表查看逐日指數',
-fxRmTag:'RM 切入 · 貨幣選擇',fxChgLabel:'三個月',fxBaseLabel:'USD · 基準線',
+fxSub:'2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 點按圖例突出單一貨幣，拖動圖表查看逐日指數；圖例匯率後標示該貨幣過去三個月走強／走弱',
+fxRmTag:'RM 切入 · 貨幣選擇',fxChgLabel:'三個月',fxBaseLabel:'USD · 基準線',fxStrong:'走強',fxWeak:'走弱',fxFlat:'持平',
 fxRmTpl:'過去三個月兌美元最強為{s}（{sp}），最弱為{w}（{wp}）；美元為100基準線，港元因聯繫匯率貼近美元。',
 fxRmTail:'與客戶商討存款貨幣或貨幣掛鈎 SIP 時，利率與匯率須一併考慮：匯率變動可以抵銷甚至超過息差。先確認客戶的結算貨幣與用錢時間，再談貨幣選擇與匯率觀點；SIP 回報有上限、不可提早贖回，風險須先說明。',
 fxSrc:'來源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">歐洲央行每日參考匯率</a>（經 Frankfurter 取得）；最新為2026年12月23日參考匯率。指數按各貨幣兌美元匯率計算，並以2026年9月24日為100。資料只供參考，並不構成投資建議，實際兌換價以銀行正式報價為準。',
@@ -889,8 +891,8 @@ krRmTag:'RM 切入 · 存款定价／锁息时机',
 krRm:'香港基本利率4.50%、1个月HIBOR 4.152%，利率处于高位：先按收款货币与资金期限锁定定期存款利率，市场参考美元12个月3.40%、港元12个月3.10%，实际利率以银行最新公布为准；其后再规划长期闲置资金。人民币即期汇率每美元6.7047、区间6.7038至6.7079，区间较窄，期限内无须动用闲置资金才按汇率看法考虑货币挂钩机制。',
 ratesSrc:'来源：<a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,DFEDTARL" target="_blank" rel="noopener">FRED 联邦基金目标区间（截至12月23日）</a>、<a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=1500&sortby=end_of_date&sortorder=desc&fields=end_of_date,disc_win_base_rate,hibor_fixing_1m" target="_blank" rel="noopener">香港金管局每日货币统计（基本利率／1个月HIBOR，12月23日）</a>、<a href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis?lang=CN" target="_blank" rel="noopener">全国银行间同业拆借中心 LPR 公布（12月21日）</a>。',
 fxH:'主要货币走势图',fxUpdated:'最后更新：2026年12月24日 08:28（香港时间）',
-fxSub:'2026年9月24日至12月23日（过去三个月）· 以美元为基准指数化，起点＝100，线上升代表该货币兑美元升值 · 点按图例突出单一货币，拖动图表查看逐日指数',
-fxRmTag:'RM 切入 · 货币选择',fxChgLabel:'三个月',fxBaseLabel:'USD · 基准线',
+fxSub:'2026年9月24日至12月23日（过去三个月）· 以美元为基准指数化，起点＝100，线上升代表该货币兑美元升值 · 点按图例突出单一货币，拖动图表查看逐日指数；图例汇率后标示该货币过去三个月走强／走弱',
+fxRmTag:'RM 切入 · 货币选择',fxChgLabel:'三个月',fxBaseLabel:'USD · 基准线',fxStrong:'走强',fxWeak:'走弱',fxFlat:'持平',
 fxRmTpl:'过去三个月兑美元最强为{s}（{sp}），最弱为{w}（{wp}）；美元为100基准线，港元因联系汇率贴近美元。',
 fxRmTail:'与客户商讨存款货币或货币挂钩 SIP 时，利率与汇率须一并考虑：汇率变动可以抵销甚至超过息差。先确认客户的结算货币与用钱时间，再谈货币选择与汇率观点；SIP 回报有上限、不可提早赎回，风险须先说明。',
 fxSrc:'来源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行每日参考汇率</a>（经 Frankfurter 取得）；最新为2026年12月23日参考汇率。指数按各货币兑美元汇率计算，并以2026年9月24日为100。资料只供参考，并不构成投资建议，实际兑换价以银行正式报价为准。',
@@ -1019,7 +1021,7 @@ function renderGoods(){
  }).join('');
 }
 
-/* 主要貨幣走勢圖：與主空間儲存的 FX trend 快照完全相同（baseDate 2026-09-24、latestDate 2026-12-23、fetchedAt 2026-12-23T23:55:33Z），來源為歐洲央行每日參考匯率（經 Frankfurter）。FXINDEX 為主空間逐日指數序列（窗口首日＝100，美元為基準線），FXSPOT 為主空間圖例最新匯率。每日更新須直接同步主空間快照的逐日序列，唔好自行以其他基準重取匯率再計算，以免與主空間不一致。維護方式見欄目上方 HTML 註解。 */
+/* 主要貨幣走勢圖：與主空間儲存的 FX trend 快照完全相同（baseDate 2026-09-24、latestDate 2026-12-23、fetchedAt 2026-12-23T23:55:33Z），來源為歐洲央行每日參考匯率（經 Frankfurter）。FXINDEX 為主空間逐日指數序列（窗口首日＝100，美元為基準線），FXSPOT 為主空間圖例最新匯率。每日更新須直接同步主空間快照的逐日序列，唔好自行以其他基準重取匯率再計算，以免與主空間不一致。圖例 pairing 後的走強／走弱／持平由 renderFx 按 FXINDEX 三個月升跌自動判斷（指數已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 的反轉已包含在指數內，不可再反轉）。維護方式見欄目上方 HTML 註解。 */
 var FXDATES=['09-24','09-25','09-28','09-29','09-30','10-01','10-02','10-05','10-06','10-07','10-08','10-09','10-12','10-13','10-14','10-15','10-16','10-19','10-20','10-21','10-22','10-23','10-26','10-27','10-28','10-29','10-30','11-02','11-03','11-04','11-05','11-06','11-09','11-10','11-11','11-12','11-13','11-16','11-17','11-18','11-19','11-20','11-23','11-24','11-25','11-26','11-27','11-30','12-01','12-02','12-03','12-04','12-07','12-08','12-09','12-10','12-11','12-14','12-15','12-16','12-17','12-18','12-21','12-22','12-23'];
 var FXINDEX={
 EUR:[100,100.32,100.1,99.89,99.89,99.39,98.75,98.57,99.14,98.33,98.41,98.58,98.36,98.43,98.49,98.6,99,98.75,98.66,98.83,98.57,98.47,98.43,98.09,97.94,97.92,98.29,98.67,98.35,99.12,98.74,98.22,98.47,98.65,97.89,97.48,97.23,96.89,96.67,96.49,96.7,96.68,96.23,96.45,96.2,96.55,96.39,95.84,95.95,95.5,95.25,95.02,95.58,95.42,95.72,95.5,95.19,94.61,94.42,94.17,94.23,94.17,94.19,94.04,93.94],
@@ -1089,11 +1091,13 @@ function renderFx(){
   var pairTxt=s.c.code==='USD'?t.fxBaseLabel:(s.c.pair+' '+s.quote.toFixed(4));
   var cls=s.chg>0.005?'up':(s.chg<-0.005?'dn':'');
   var arrow=s.chg>0.005?'▲ ':(s.chg<-0.005?'▼ ':'— ');
+  var dirWord=s.chg>0.005?t.fxStrong:(s.chg<-0.005?t.fxWeak:t.fxFlat);
+  var dirTxt=s.c[lang]+dirWord;
   return '<button type="button" class="fxchip" data-fxcode="'+s.c.code+'" aria-pressed="'+(fxFocus===s.c.code)+'">'+
    '<span class="fxdot" style="background:'+s.c.color+'"></span>'+
    '<span class="fxname">'+s.c[lang]+' '+s.c.code+'</span>'+
    '<span class="fxchg '+cls+'">'+arrow+fxPct(s.chg)+'<small>'+t.fxChgLabel+'</small></span>'+
-   '<span class="fxpair">'+pairTxt+'</span></button>';
+   '<span class="fxpair">'+pairTxt+' · <span class="fxdir '+(cls||'fxflat')+'">'+dirTxt+'</span></span></button>';
  }).join('');
  document.querySelectorAll('[data-fxcode]').forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -1143,6 +1147,7 @@ function renderFx(){
 /* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
 var HISTORY={
 hant:[
+{d:'2026年12月24日',t:'貨幣圖例加入走強／走弱標示',p:'「主要貨幣走勢圖」圖例每對貨幣 pairing 匯率後加入小字，標示該貨幣過去三個月兌美元走強、走弱或持平（例如 EUR/USD 匯率後標示「歐元走弱」）。標示按三個月兌美元指數升跌自動計算：EUR/USD、GBP/USD、AUD/USD、NZD/USD 跌代表該貨幣走弱；USD/CAD、USD/HKD、USD/CNY 等美元行先的報價已在指數中反轉處理，報價升代表該貨幣走弱，不會寫反。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
 {d:'2026年12月24日',t:'晨會、市況、利率與貨品走勢更新',p:'今日晨會、市場報價（12月23日收市）、關鍵利率、主要貨幣走勢圖（最新12月23日參考匯率）、今日市場切入、話術市況引用與國際貿易貨品八類走勢／寒暄／RM切入／標籤一併更新；主打次序維持存款、儲蓄保險、SIP，全部持平。繁簡同步。'},
 {d:'2026年12月23日',t:'加入「主要貨幣走勢圖」欄目',p:'關鍵利率之後新增主要貨幣走勢圖，可展開摺疊、預設展開：歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣八種貨幣放在同一幅圖，顯示過去三個月（2026年9月23日至12月22日）兌美元指數化走勢（起點＝100，美元為基準線，港元因聯繫匯率貼近美元）。圖例列明每種貨幣最新匯率與三個月升跌，點按圖例可突出單一貨幣，拖動圖表可查看逐日指數；附貨幣選擇的 RM 切入。數據為歐洲央行每日參考匯率並經核對，繁簡同步，每逢星期一至五早上隨市場報價一併刷新滾動三個月窗口。'},
 {d:'2026年12月23日',t:'利率與市況更新，欄目顯示最後更新時間',p:'市場報價更新至12月23日港股／A股收市（恒生指數22,593點、升1.63%；滬深300收報3,929.45點、跌0.69%），標普500與金價維持12月22日收市；關鍵利率經核實維持不變（1 個月 HIBOR 4.152%）。今日晨會、市場報價與關鍵利率三個欄目新增「最後更新」日期與時間（香港時間），每日自動更新時同步改為該欄目數據的實際更新時間。繁簡同步。'},
@@ -1162,6 +1167,7 @@ hant:[
 {d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
+{d:'2026年12月24日',t:'货币图例加入走强／走弱标示',p:'「主要货币走势图」图例每对货币 pairing 汇率后加入小字，标示该货币过去三个月兑美元走强、走弱或持平（例如 EUR/USD 汇率后标示「欧元走弱」）。标示按三个月兑美元指数涨跌自动计算：EUR/USD、GBP/USD、AUD/USD、NZD/USD 跌代表该货币走弱；USD/CAD、USD/HKD、USD/CNY 等美元在前的报价已在指数中反转处理，报价升代表该货币走弱，不会写反。繁简同步，每周一至五早上随货币数据更新自动重算。'},
 {d:'2026年12月24日',t:'晨会、市况、利率与货品走势更新',p:'今日晨会、市场报价（12月23日收盘）、关键利率、主要货币走势图（最新12月23日参考汇率）、今日市场切入、话术市况引用与国际贸易货品八类走势／寒暄／RM切入／标签一并更新；主打次序维持存款、储蓄保险、SIP，全部持平。繁简同步。'},
 {d:'2026年12月23日',t:'加入「主要货币走势图」栏目',p:'关键利率之后新增主要货币走势图，可展开折叠、预设展开：欧元、英镑、澳元、纽元、美元、加元、港元、人民币八种货币放在同一幅图，显示过去三个月（2026年9月23日至12月22日）兑美元指数化走势（起点＝100，美元为基准线，港元因联系汇率贴近美元）。图例列明每种货币最新汇率与三个月涨跌，点按图例可突出单一货币，拖动图表可查看逐日指数；附货币选择的 RM 切入。数据为欧洲央行每日参考汇率并经核对，繁简同步，每周一至五早上随市场报价一并刷新滚动三个月窗口。'},
 {d:'2026年12月23日',t:'利率与市况更新，栏目显示最后更新时间',p:'市场报价更新至12月23日港股／A股收盘（恒生指数22,593点、升1.63%；沪深300收报3,929.45点、跌0.69%），标普500与金价维持12月22日收盘；关键利率经核实维持不变（1 个月 HIBOR 4.152%）。今日晨会、市场报价与关键利率三个栏目新增「最后更新」日期与时间（香港时间），每日自动更新时同步改为该栏目数据的实际更新时间。繁简同步。'},
