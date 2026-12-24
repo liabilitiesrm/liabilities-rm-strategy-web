@@ -163,6 +163,31 @@ th{color:var(--mut);font-weight:600}
 .goodbody{border-top:1px solid var(--line);padding:6px 0 12px}
 .goodbody h4{margin:12px 0 4px;font-size:13px;color:var(--gold)}
 .goodbody p{margin:0}
+/* 選股推介（細版面、預設摺埋） */
+.stockhead{font-size:15px;margin-top:20px}
+.stockhead button{min-height:48px}
+.stockhead .briefchev{width:34px;height:34px}
+.stockhead .briefchevicon{font-size:22px;padding-bottom:4px}
+.stockhead .brieflabel{font-size:12.5px}
+.stockgroup{margin:10px 0 6px;font-size:13px;color:var(--gold);font-weight:700}
+details.stock{padding:2px 12px;margin-bottom:6px;border-radius:12px}
+.stock summary{display:flex;align-items:center;flex-wrap:nowrap;gap:4px 7px;list-style:none;padding:9px 0;min-height:44px;font-size:13.5px}
+.stock summary::-webkit-details-marker{display:none}
+.stock .sname{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stock .scode{color:var(--mut);font-weight:400;font-size:12px;white-space:nowrap}
+.stag{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--goldbright);color:var(--gold);background:var(--chip);white-space:nowrap}
+.stag.eln{background:#111;color:#e6c877;border-color:rgba(194,164,77,.45)}
+.stock .spx{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.stock .spx b{display:block;font-size:13.5px}
+.stock .spx .schg{font-size:12px;font-weight:700}
+.stock .schev{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;padding-bottom:2px;transition:transform .2s}
+.stock[open] .schev{transform:rotate(180deg);border-color:var(--goldbright);background:var(--chip)}
+@media(prefers-reduced-motion:reduce){.stock .schev{transition:none}}
+.stockbody{border-top:1px solid var(--line);padding:4px 0 10px}
+.stockbody h4{margin:10px 0 3px;font-size:12.5px;color:var(--gold)}
+.stockbody p{margin:0;font-size:13px;line-height:1.65}
+.stockwarn{border:1px solid var(--goldbright);border-radius:12px;padding:10px 12px;background:var(--chip);font-size:12.5px;color:var(--mut);line-height:1.65;margin-top:10px}
+.stockwarn b{color:var(--ink)}
 .marketbox{background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .marketbox p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .badgebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.5);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#fff;cursor:pointer;text-align:left}
@@ -425,7 +450,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </header>
 
 <nav>
-<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#fx" data-i18n="navFx">貨幣走勢</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
+<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#fx" data-i18n="navFx">貨幣走勢</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#stocks" data-i18n="navStocks">選股推介</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
 <div class="bioprompt" id="bioPrompt" hidden>
@@ -594,6 +619,16 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div id="goodsList"></div>
 <p class="src" data-i18n="goodsSrc">走勢更新：2026年12月24日，綜合公開行業數據與報道；每逢星期一至五早上隨晨會一併更新。資料只供寒暄參考，並非投資建議。</p>
 
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「選股推介」位置靠後（貿易貨品之後、計算工具之前），版面較細、預設摺埋（不記住摺疊狀態，每次開啟均摺埋），不可改為預設展開或放大版面。每日依前一個交易日美股及港股收市與最近消息重新挑選美股4隻、港股4隻（可保留或更換股份，但必須按當日收市與消息判斷，不可照抄舊名單充數）：更新下方 JS 的 STOCKS（繁簡兩版同步），每隻包括名稱、代號、標籤（tag：'buy'=單買為主、'eln'=股票掛鈎為主、'both'=兩者皆宜）、收市價 px、升跌 chg 與 dir（'up'/'dn'，顏色跟隨紅升綠跌／綠升紅跌切換）、消息與走勢 news、揀選理由 why（須寫清為何適合單買／股票掛鈎／兩者，例如波幅、流動性、派息、是否願意接貨）、風險 risk、來源連結 src（srcN 標明日期）。收市價、升跌與消息必須經搜尋核實並標明日期與來源，不可估計或作價；假期休市時用最近一個交易日收市並在 stocksSub 寫明日期。同步更新 stocksSub 的收市日期、stocksSrc 來源說明與 stocksUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步。合規提醒 stocksWarn（只供內部參考、非投資建議、股票掛鈎有敲入／實物交收風險、不保證回報）必須保留，不可刪減；不可承諾回報或使用「穩賺」等字眼。 -->
+<h2 id="stocks" class="briefhead stockhead"><button type="button" id="stocksToggle" aria-expanded="false" aria-controls="stocksBody"><span data-i18n="stocksH">選股推介（美股／港股）</span><span class="briefchevwrap"><span class="brieflabel" id="stocksToggleLabel">展開</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
+<div id="stocksBody" hidden>
+<p class="sub" data-i18n="stocksSub">依2026年12月23日收市及最近消息挑選：美股4隻、港股4隻，標籤標明適合單買、股票掛鈎或兩者皆宜；點按每隻右邊小箭嘴展開詳情與原因 · 每逢星期一至五早上更新</p>
+<p class="lastupd" data-i18n="stocksUpdated">最後更新：2026年12月24日 09:11（香港時間）</p>
+<div id="stocksList"></div>
+<p class="src" data-i18n="stocksSrc">來源：美股2026年12月23日收市（新華社英文版、Business Times等報道，標普500升0.82%收報7,378.44點）；港股2026年12月23日收市（香港01、信報、經濟通等報道，恒指升1.63%收報22,593點）；中國移動股息率／市盈率為12月23日市場數據。股價為收市價，向客戶介紹前須再核對即時報價。</p>
+<div class="stockwarn" data-i18n="stocksWarn"><b>合規提醒：</b>本欄只供內部參考，並非投資建議、要約或招攬，亦不保證回報；向客戶介紹前須完成適當性評估，並以正式產品文件為準。股票掛鈎產品並非存款：回報有上限，股價跌穿敲入價／行使價可能以實物交收股份（接貨），最嚴重可損失全部本金，並涉及發行人信用風險及不可提早贖回等條款，客戶須本身願意持有該股份才可考慮。</div>
+</div>
+
 <h2 id="calc" data-i18n="calcH">計算工具（即時試算）</h2>
 <details open><summary data-i18n="depH">定期存款試算</summary>
 <div class="frow">
@@ -717,9 +752,9 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 
 <footer>
-<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月24日 08:24（香港時間）。「今日晨會」、話術、貿易貨品走勢、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
+<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月24日 09:11（香港時間）。「今日晨會」、話術、貿易貨品走勢、選股推介、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；選股推介依前一個交易日收市及最近消息挑選，只供內部參考、並非投資建議；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
 <p class="internalnotice footnotice" data-l2="internalOnly">本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。</p>
-<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月24日 08:24（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
+<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月24日 09:11（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
 <button type="button" class="totop" id="toTopBtn" aria-label="返回頁頂" title="返回頁頂"><span aria-hidden="true">↑</span></button>
@@ -762,11 +797,11 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
-badge:'分享版 · 內容更新：2026年12月24日 08:24（香港時間）',
+badge:'分享版 · 內容更新：2026年12月24日 09:11（香港時間）',
 histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'重新整理',topLabel:'返回頁頂',
 h1:'大中華區 Liabilities RM 策略',
 intro:'面向來港開設公司的內地企業主，以及香港企業主的商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
-navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navFx:'貨幣走勢',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navCalc:'計算工具',navCompliance:'合規提醒',
+navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navFx:'貨幣走勢',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navStocks:'選股推介',navCalc:'計算工具',navCompliance:'合規提醒',
 briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月24日（星期四）· 每逢星期一至五早上更新 · 以12月23日收市報價及關鍵利率為準',briefUpdated:'最後更新：2026年12月24日 08:24（香港時間）',
 briefTag:'今日重點',briefHeadline:'利率處於高位，先鎖定定期存款，再規劃長期閒置資金',
 briefDetail:'聯邦基金利率目標區間4.00–4.25%、香港金管局基本利率4.50%、1個月HIBOR 4.152%、內地LPR 1年期3.00%／5年期以上3.50%。人民幣即期匯率為每美元6.7047，交易區間6.7038至6.7079。市場參考美元12個月定期存款年利率3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。',
@@ -835,6 +870,11 @@ s1P:'先處理開戶、結算、匯率與閒置資金停泊；表達簡潔、結
 s2H:'香港企業主',s2P:'熟悉市場、重視效率：直接提供利率與到期安排，定期存款分段配合發薪、租金及報稅時間表。長期家庭資金可商討分紅儲蓄人壽：保費期一筆過／3／5／10／15 年，繳清保費後可靈活提取月派／年派定期非保證收入（可暫停再開始），無須退保；非保證不作保證，正式文件為準。',
 s3H:'貿易客戶（少數）',s3P:'以結算存款與匯率安排為主；如有真實貿易需要才提及 LC，文件與條款以正式審批為準。',
 goodsH:'國際貿易貨品現況',goodsSub:'共八類，點按貨品展開國際市場走勢與寒暄開場白；名稱旁標籤顯示有利／受挫／中性 · 每逢星期一至五早上更新',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
+stocksH:'選股推介（美股／港股）',stocksSub:'依2026年12月23日收市及最近消息挑選：美股4隻、港股4隻，標籤標明適合單買、股票掛鈎或兩者皆宜；點按每隻右邊小箭嘴展開詳情與原因 · 每逢星期一至五早上更新',stocksUpdated:'最後更新：2026年12月24日 09:11（香港時間）',
+stockUsH:'美股（2026年12月23日收市）',stockHkH:'港股（2026年12月23日收市）',tagBuy:'單買為主',tagEln:'股票掛鈎為主',tagBoth:'兩者皆宜',
+stockNewsH:'消息與走勢',stockWhyH:'揀選理由（單買／股票掛鈎）',stockRiskH:'風險提示',
+stocksSrc:'來源：美股2026年12月23日收市（新華社英文版、Business Times等報道，標普500升0.82%收報7,378.44點）；港股2026年12月23日收市（香港01、信報、經濟通等報道，恒指升1.63%收報22,593點）；中國移動股息率／市盈率為12月23日市場數據。股價為收市價，向客戶介紹前須再核對即時報價。',
+stocksWarn:'<b>合規提醒：</b>本欄只供內部參考，並非投資建議、要約或招攬，亦不保證回報；向客戶介紹前須完成適當性評估，並以正式產品文件為準。股票掛鈎產品並非存款：回報有上限，股價跌穿敲入價／行使價可能以實物交收股份（接貨），最嚴重可損失全部本金，並涉及發行人信用風險及不可提早贖回等條款，客戶須本身願意持有該股份才可考慮。',
 g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span>',g1R:'詢問庫存與收款期，閒置資金不宜鎖定過長',
 g2H:'衣物／紡織',g2P:'傳統訂單穩定，毛利受匯率與運費影響',g2R:'結算貨幣與匯率安排',
 g3H:'消費電子',g3P:'新產品周期帶動出貨，年末旺季後回落',g3R:'旺季收款停泊於定期存款',
@@ -848,7 +888,7 @@ sipNote:'簡化情景估算，並非產品條款：利息按年率 × 年期估�
 compH:'合規提醒',
 comp1:'<b>先說明清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則有平盤損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。',
 comp2:'不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。',
-footer:'本頁為分享版策略摘要，內容更新時間：2026年12月24日 08:24（香港時間）。「今日晨會」、話術、貿易貨品走勢、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+footer:'本頁為分享版策略摘要，內容更新時間：2026年12月24日 09:11（香港時間）。「今日晨會」、話術、貿易貨品走勢、選股推介、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；選股推介依前一個交易日收市及最近消息挑選，只供內部參考、並非投資建議；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
 talkSub:'每逢星期一至五早上按金融市場更新',talkMarketTag:'今日市場切入 · 2026年12月24日',
 talkMarket:'您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金年期內無須動用才按匯率看法考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。',
 goodsTrendH:'國際市場走勢',goodsChatH:'寒暄開場白',goodsRmH:'RM 切入角度',
@@ -868,11 +908,11 @@ sipSc5b:'情景：Double No Touch，觀察期內匯率曾穿出區間，獲低�
 },
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
-badge:'分享版 · 内容更新：2026年12月24日 08:24（香港时间）',
+badge:'分享版 · 内容更新：2026年12月24日 09:11（香港时间）',
 histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',refreshLabel:'重新整理',topLabel:'返回页顶',
 h1:'大中华区 Liabilities RM 策略',
 intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
-navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navFx:'货币走势',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navCalc:'计算工具',navCompliance:'合规提醒',
+navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navFx:'货币走势',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navStocks:'选股推介',navCalc:'计算工具',navCompliance:'合规提醒',
 briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月24日（星期四）· 每周一至五早上更新 · 以12月23日收盘报价及关键利率为准',briefUpdated:'最后更新：2026年12月24日 08:24（香港时间）',
 briefTag:'今日 headline',briefHeadline:'利率处于高位，先锁定定期存款，再规划长期闲置资金',
 briefDetail:'联邦基金利率目标区间4.00–4.25%、香港金管局基本利率4.50%、1个月HIBOR 4.152%、内地LPR 1年期3.00%／5年期以上3.50%。人民币即期汇率为每美元6.7047，交易区间6.7038至6.7079。市场参考美元12个月定期存款年利率3.40%、港元12个月3.10%，实际利率以银行最新公布为准。',
@@ -941,6 +981,11 @@ s1P:'先解决开户、结算、汇率和闲钱停泊；说话简短、结论先
 s2H:'香港老板',s2P:'熟悉市场、重效率：直接给利率和到期安排，定存分段配合发薪、交租、报税时间表。长期家庭资金可谈分红储蓄人寿：保费期一次过／3／5／10／15 年，缴清保费后可灵活提取月派／年派定期非保证收入（可暂停再开始），无须退保；非保证不作保证，以正式文件为准。',
 s3H:'贸易客户（少数）',s3P:'以结算存款和汇率为主；有真实贸易需要才提 LC，文件和条款以正式审批为准。',
 goodsH:'国际贸易货品现状',goodsSub:'共八类，点按货品展开国际市场走势与寒暄开场白；名称旁标签显示有利／受挫／中性 · 每周一至五早上更新',gCol1:'货品',gCol2:'现状',gCol3:'RM 切入',
+stocksH:'选股推介（美股／港股）',stocksSub:'依2026年12月23日收盘及最近消息挑选：美股4只、港股4只，标签标明适合单买、股票挂钩或两者皆宜；点按每只右边小箭嘴展开详情与原因 · 每周一至五早上更新',stocksUpdated:'最后更新：2026年12月24日 09:11（香港时间）',
+stockUsH:'美股（2026年12月23日收盘）',stockHkH:'港股（2026年12月23日收盘）',tagBuy:'单买为主',tagEln:'股票挂钩为主',tagBoth:'两者皆宜',
+stockNewsH:'消息与走势',stockWhyH:'挑选理由（单买／股票挂钩）',stockRiskH:'风险提示',
+stocksSrc:'来源：美股2026年12月23日收盘（新华社英文版、Business Times等报道，标普500升0.82%收报7,378.44点）；港股2026年12月23日收盘（香港01、信报、经济通等报道，恒指升1.63%收报22,593点）；中国移动股息率／市盈率为12月23日市场数据。股价为收盘价，向客户介绍前须再核对即时报价。',
+stocksWarn:'<b>合规提醒：</b>本栏只供内部参考，并非投资建议、要约或招揽，亦不保证回报；向客户介绍前须完成适当性评估，并以正式产品文件为准。股票挂钩产品并非存款：回报有上限，股价跌穿敲入价／行使价可能以实物交收股份（接货），最严重可损失全部本金，并涉及发行人信用风险及不可提前赎回等条款，客户须本身愿意持有该股份才可考虑。',
 g1H:'IC／半导体',g1P:'出口管制消息令芯片股受压，订单和价格波动大 <span class="tag">留意</span>',g1R:'问库存和收款期，闲钱不要绑太长',
 g2H:'衣物／纺织',g2P:'传统订单稳定，毛利受汇率和运费影响',g2R:'结算货币和汇率安排',
 g3H:'消费电子',g3P:'新品周期带动出货，年尾旺季后回落',g3R:'旺季收款停泊定存',
@@ -954,7 +999,7 @@ sipNote:'简化情景估算，不是产品条款：利息按年率 × 期限估�
 compH:'合规提醒',
 comp1:'<b>先讲清楚再卖：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险属长期承诺：非保证终期红利及定期非保证收入不要当保证讲，提前退保可能损失本金，灵活提取、货币转换、更改受保人、指定危疾／精神疾病预支及身故赔偿均附条件，以正式计划文件为准；货币挂钩 SIP 并非存款：回报有上限、不可提前赎回或终止（否则有平盘损失），涉及银行信用风险（最严重可损失全部本金）、汇率风险及人民币替代货币／强制赎回风险，报价受市场波动影响，只适合明白条款、接受汇率观点的客户，一切以交易条款书（Termsheet）为准。',
 comp2:'不要承诺回报、不要用「稳赚」字眼；所有产品以正式产品文件、条款细则和适当性评估为准。',
-footer:'本页为分享版策略摘要，内容更新时间：2026年12月24日 08:24（香港时间）。「今日晨会」、话术、贸易货品走势、关键利率与主要货币走势每周一至五早上按金融市场更新；市场报价为2026年12月23日收盘／最新数据，关键利率截至2026年12月23日（LPR为12月21日公布），主要货币走势为过去三个月兑美元指数（欧洲央行参考汇率，最新12月23日），来源见上文链接；资料只供参考，并不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+footer:'本页为分享版策略摘要，内容更新时间：2026年12月24日 09:11（香港时间）。「今日晨会」、话术、贸易货品走势、选股推介、关键利率与主要货币走势每周一至五早上按金融市场更新；选股推介依前一个交易日收盘及最近消息挑选，只供内部参考、并非投资建议；市场报价为2026年12月23日收盘／最新数据，关键利率截至2026年12月23日（LPR为12月21日公布），主要货币走势为过去三个月兑美元指数（欧洲央行参考汇率，最新12月23日），来源见上文链接；资料只供参考，并不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
 talkSub:'每周一至五早上按金融市场更新',talkMarketTag:'今日市场切入 · 2026年12月24日',
 talkMarket:'您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，人民币即期汇率为每美元6.7047；建议先按期限锁定定期存款利率，其次商讨储蓄保险，闲置资金期限内无须动用才按汇率看法考虑货币挂钩安排，例如重视稳妥者考虑 Fixed Rate Currency，决定由您掌握。',
 goodsTrendH:'国际市场走势',goodsChatH:'寒暄开场白',goodsRmH:'RM 切入角度',
@@ -1006,7 +1051,7 @@ hant:[
 {h:'衣物／紡織',st:'up',s:'11月出口按年上升8.9%',trend:'截至2026年12月24日（數據見來源）：2026年11月中國紡織品及衣物出口為259.9億美元，按年上升8.9%；其中衣物出口為127.3億美元，按年上升9.8%。 留意：原材料價格、關稅、交貨期及庫存變化可能影響訂單利潤。',chat:'「您好，近來訂單、收款與交貨期是否順利？季節性訂單安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://hongtexus.cn/en/blog/china-textile-exports-november-2026-data',srcN:'hongtexus.cn（12月24日簡報來源）'},
 {h:'消費電子',st:'dn',s:'記憶體價格上升，手機需求受抑',trend:'截至2026年12月24日（數據見來源）：消費電子供應鏈受記憶體價格上升影響，智能手機需求受抑；家電、影音及智能家居整機方面，資料未有提及具體銷售數字。 留意：零部件價格、庫存、交貨期及整機換機周期變化。',chat:'「您好，近來訂單、庫存與交貨期是否順利？零部件價格變化對業務有否影響，家人一切安好嗎？」',rm:'先商討貨款結算存款與營運流動性，再將年期內無須動用的閒置資金安排定期存款，並按收款貨幣確認匯率安排。',src:'https://news.futunn.com/en/post/1007865074/the-long-winter-of-consumer-electronics?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1007865074%22%7D',srcN:'news.futunn.com（12月24日簡報來源）'},
 {h:'3C 產品',st:'dn',s:'換機周期延長，PC出貨預測下跌',trend:'截至2026年12月24日（數據見來源）：電腦、通訊設備、穿戴與周邊配件受記憶體及零部件價格上升影響，換機周期延長；2026年全球個人電腦出貨量預測按年下跌13%。 留意：產品周期、換機需求、配件生態、庫存及零部件價格變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？換機需求與配件銷售近況如何，家人一切安好嗎？」',rm:'以換機需求與配件生態為切入，先商討貨款結算存款及閒置資金定期存款，並按收款貨幣確認匯率安排。',src:'https://www.macrostream.ai/articles/6b061d47cdb682e4b86a2e58',srcN:'www.macrostream.ai（12月24日簡報來源）'},
-{h:'環球二級市場產品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收市：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場，優先涵蓋香港、美國、中國，絕非二手貨品。12月23日港股上升1.63%，成交額為1,825.86億港元；美國標準普爾500指數上升0.40%，上證綜合指數下跌0.68%，債券ETF於截至12月11日一週錄得52億美元流入，資料未有提及期權及期貨成交。 留意：市場波動、流動性、利率與匯率變化，以及期權及期貨槓桿風險。',chat:'「您好，近來港股、美股與A股波動有否影響您的閒置資金部署與流動資金需要？家人一切安好嗎？」',rm:'商討閒置資金如何配合定期存款與儲蓄保險；年期內無須動用才按匯率看法提及貨幣掛鈎機制，不推介個別證券，亦不保證回報。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日簡報來源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（債券ETF）'},
+{h:'環球二級市場產品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收市：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場，優先涵蓋香港、美國、中國，絕非二手貨品。12月23日港股上升1.63%，成交額為1,825.86億港元；美國標準普爾500指數上升0.82%，收報7,378.44點，上證綜合指數下跌0.68%，債券ETF於截至12月11日一週錄得52億美元流入，資料未有提及期權及期貨成交。 留意：市場波動、流動性、利率與匯率變化，以及期權及期貨槓桿風險。',chat:'「您好，近來港股、美股與A股波動有否影響您的閒置資金部署與流動資金需要？家人一切安好嗎？」',rm:'商討閒置資金如何配合定期存款與儲蓄保險；年期內無須動用才按匯率看法提及貨幣掛鈎機制，不推介個別證券，亦不保證回報。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日簡報來源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（債券ETF）'},
 {h:'新能源',st:'dn',s:'出口退稅將下調及取消',trend:'截至2026年12月24日（數據見來源）：新能源汽車出口退稅率將於2027年4月1日由13%降至9%，電池退稅將於2027年1月1日取消，企業須處理成本轉嫁或利潤受壓。 留意：退稅時間表、關稅、出口價格及交貨期變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？退稅安排變化對出貨計劃有否影響，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://capitaltimes.asia/asia/china/how-china-export-vat-rebates-work-solar-batteries-evs/',srcN:'capitaltimes.asia（12月24日簡報來源）'},
 {h:'機械設備',st:'up',s:'3D打印機出口按年上升95%',trend:'截至2026年12月24日（數據見來源）：2026年1至11月中國3D打印機出口771萬台，按年上升95%，金額為人民幣200.8億元，設備需求表現強勁。 留意：設備價格、零部件供應、交貨期及關稅變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？設備出貨安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://nozzle4.com/blog/china-3d-printer-exports-7-71-million-units-11-months/',srcN:'nozzle4.com（12月24日簡報來源）'},
 {h:'日用消費品',st:'up',s:'玩具、家具、鞋類出口上升',trend:'截至2026年12月24日（數據見來源）：2026年11月中國玩具出口按年上升15.8%，家具出口上升5.9%，鞋類出口上升5.0%，日用消費品出口表現改善。 留意：季節性訂單、庫存、價格波動及關稅變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？季節性庫存安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://www.uobgroup.com/assets/web-resources/research/pdf/MN_261208D.pdf?utm_source=openai',srcN:'www.uobgroup.com（12月24日簡報來源）'}
@@ -1016,7 +1061,7 @@ hans:[
 {h:'衣物／纺织',st:'up',s:'11月出口同比上升8.9%',trend:'截至2026年12月24日（数据见来源）：2026年11月中国纺织品及衣物出口为259.9亿美元，同比上升8.9%；其中衣物出口为127.3亿美元，同比上升9.8%。 留意：原材料价格、关税、交货期及库存变化可能影响订单利润。',chat:'「您好，近来订单、收款与交货期是否顺利？季节性订单安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://hongtexus.cn/en/blog/china-textile-exports-november-2026-data',srcN:'hongtexus.cn（12月24日简报来源）'},
 {h:'消费电子',st:'dn',s:'存储价格上升，手机需求受抑',trend:'截至2026年12月24日（数据见来源）：消费电子供应链受存储价格上升影响，智能手机需求受抑；家电、影音及智能家居整机方面，资料未有提及具体销售数字。 留意：零部件价格、库存、交货期及整机换机周期变化。',chat:'「您好，近来订单、库存与交货期是否顺利？零部件价格变化对业务有否影响，家人一切安好吗？」',rm:'先商讨货款结算存款与营运流动性，再将期限内无须动用的闲置资金安排定期存款，并按收款货币确认汇率安排。',src:'https://news.futunn.com/en/post/1007865074/the-long-winter-of-consumer-electronics?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1007865074%22%7D',srcN:'news.futunn.com（12月24日简报来源）'},
 {h:'3C 产品',st:'dn',s:'换机周期延长，PC出货预测下跌',trend:'截至2026年12月24日（数据见来源）：电脑、通讯设备、穿戴与周边配件受存储及零部件价格上升影响，换机周期延长；2026年全球个人电脑出货量预测同比下跌13%。 留意：产品周期、换机需求、配件生态、库存及零部件价格变化。',chat:'「您好，近来订单、收款与交货期是否顺利？换机需求与配件销售近况如何，家人一切安好吗？」',rm:'以换机需求与配件生态为切入，先商讨货款结算存款及闲置资金定期存款，并按收款货币确认汇率安排。',src:'https://www.macrostream.ai/articles/6b061d47cdb682e4b86a2e58',srcN:'www.macrostream.ai（12月24日简报来源）'},
-{h:'环球二级市场产品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收盘：二级市场（又称次级市场，Secondary Market）指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的市场，优先涵盖香港、美国、中国，绝非二手货品。12月23日港股上升1.63%，成交额为1,825.86亿港元；美国标准普尔500指数上升0.40%，上证综合指数下跌0.68%，债券ETF于截至12月11日一周录得52亿美元流入，资料未有提及期权及期货成交。 留意：市场波动、流动性、利率与汇率变化，以及期权及期货杠杆风险。',chat:'「您好，近来港股、美股与A股波动有否影响您的闲置资金部署与流动资金需要？家人一切安好吗？」',rm:'商讨闲置资金如何配合定期存款与储蓄保险；期限内无须动用才按汇率看法提及货币挂钩机制，不推介个别证券，亦不保证回报。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日简报来源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（债券ETF）'},
+{h:'环球二级市场产品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收盘：二级市场（又称次级市场，Secondary Market）指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的市场，优先涵盖香港、美国、中国，绝非二手货品。12月23日港股上升1.63%，成交额为1,825.86亿港元；美国标准普尔500指数上升0.82%，收报7,378.44点，上证综合指数下跌0.68%，债券ETF于截至12月11日一周录得52亿美元流入，资料未有提及期权及期货成交。 留意：市场波动、流动性、利率与汇率变化，以及期权及期货杠杆风险。',chat:'「您好，近来港股、美股与A股波动有否影响您的闲置资金部署与流动资金需要？家人一切安好吗？」',rm:'商讨闲置资金如何配合定期存款与储蓄保险；期限内无须动用才按汇率看法提及货币挂钩机制，不推介个别证券，亦不保证回报。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日简报来源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（债券ETF）'},
 {h:'新能源',st:'dn',s:'出口退税将下调及取消',trend:'截至2026年12月24日（数据见来源）：新能源汽车出口退税率将于2027年4月1日由13%降至9%，电池退税将于2027年1月1日取消，企业须处理成本转嫁或利润受压。 留意：退税时间表、关税、出口价格及交货期变化。',chat:'「您好，近来订单、收款与交货期是否顺利？退税安排变化对出货计划有否影响，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://capitaltimes.asia/asia/china/how-china-export-vat-rebates-work-solar-batteries-evs/',srcN:'capitaltimes.asia（12月24日简报来源）'},
 {h:'机械设备',st:'up',s:'3D打印机出口同比上升95%',trend:'截至2026年12月24日（数据见来源）：2026年1至11月中国3D打印机出口771万台，同比上升95%，金额为人民币200.8亿元，设备需求表现强劲。 留意：设备价格、零部件供应、交货期及关税变化。',chat:'「您好，近来订单、收款与交货期是否顺利？设备出货安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://nozzle4.com/blog/china-3d-printer-exports-7-71-million-units-11-months/',srcN:'nozzle4.com（12月24日简报来源）'},
 {h:'日用消费品',st:'up',s:'玩具、家具、鞋类出口上升',trend:'截至2026年12月24日（数据见来源）：2026年11月中国玩具出口同比上升15.8%，家具出口上升5.9%，鞋类出口上升5.0%，日用消费品出口表现改善。 留意：季节性订单、库存、价格波动及关税变化。',chat:'「您好，近来订单、收款与交货期是否顺利？季节性库存安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://www.uobgroup.com/assets/web-resources/research/pdf/MN_261208D.pdf?utm_source=openai',srcN:'www.uobgroup.com（12月24日简报来源）'}
@@ -1032,6 +1077,110 @@ function renderGoods(){
   '<h4>'+t.goodsRmH+'</h4><p>'+g.rm+'</p>'+
   '<p class="src"><a href="'+g.src+'" target="_blank" rel="noopener">'+g.srcN+'</a>'+(g.src2?'、<a href="'+g.src2+'" target="_blank" rel="noopener">'+g.src2N+'</a>':'')+(g.src3?'、<a href="'+g.src3+'" target="_blank" rel="noopener">'+g.src3N+'</a>':'')+'</p></div></details>';
  }).join('');
+}
+
+/* 每日排程更新選股推介：依前一個交易日美股／港股收市及最近消息重新挑選美股4隻、港股4隻，繁簡同步；tag：'buy'=單買為主、'eln'=股票掛鈎為主、'both'=兩者皆宜；px/chg/dir 必須經核實並標明收市日期與來源，不可估計。維護方式見欄目上方 HTML 註解。 */
+var STOCKS={
+hant:{us:[
+{n:'英偉達 NVIDIA',code:'NVDA',tag:'buy',px:'US$140.81',chg:'▲ +4.36%',dir:'up',
+news:'12月23日美股晶片股反彈，英偉達升4.36%收報140.81美元，收復周二（12月22日）大部分跌幅；周二跌市源於美國國會通過收緊AI晶片出口限制，標普並將英偉達評級下調至AA-、展望負面。中美貿易休戰延長六個月亦支持大市，標普500升0.82%收報7,378.44點。',
+why:'AI晶片龍頭、成交活躍，適合看好AI資本開支、能承受大幅波動的客戶分段單買；波幅大，股票掛鈎敲入／實物交收機會高，除非行使價折讓夠深、客戶本身願意接貨，否則不建議作掛鈎標的。',
+risk:'出口管制進一步收緊、估值偏高，單日波幅可達數個百分點；通脹數據偏熱，聯儲局明年政策取向仍可能令科技股受壓。',
+src:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',srcN:'新華社英文版（12月23日美股收市）'},
+{n:'微軟 Microsoft',code:'MSFT',tag:'both',px:'US$460.21',chg:'▲ +0.28%',dir:'up',
+news:'12月23日升0.28%收報460.21美元，表現平穩；當日晶片股領漲、大型科技股個別發展，市場同時消化偏熱的通脹數據與聯儲局明年或進一步收緊政策的預期。',
+why:'業務分散、現金流穩定，長線單買可作核心持倉；走勢相對平穩、流動性高，亦適合願意接貨的客戶作股票掛鈎標的，以折讓行使價換取票息。',
+risk:'估值不低，AI投資回報與雲業務增長放緩均可能觸發調整；股票掛鈎回報有上限，股價急升時只能收取票息。',
+src:'https://stockanalysis.com/stocks/msft/history/?p=1',srcN:'stockanalysis.com（12月23日收市）',src2:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',src2N:'新華社英文版（市況）'},
+{n:'蘋果 Apple',code:'AAPL',tag:'both',px:'US$342.43',chg:'▲ +0.26%',dir:'up',
+news:'12月23日升0.26%收報342.43美元，晶片股領漲之日表現穩健；消費電子供應鏈受記憶體價格上升影響，智能手機需求受抑（見上方貿易貨品欄）。',
+why:'品牌與生態系統強、回購及派息紀錄穩定，單買適合長線持有；波幅相對溫和、流動性高，亦適合用作股票掛鈎標的。',
+risk:'手機換機周期延長、零部件成本上升及中國市場競爭；關稅與匯率變化亦會影響毛利。',
+src:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',srcN:'Business Times（12月23日美股收市）'},
+{n:'摩根大通',code:'JPM',tag:'eln',px:'US$308.99',chg:'▲ +0.48%',dir:'up',
+news:'12月23日升0.48%收報308.99美元，銀行股普遍造好；利率處於高位、通脹偏熱令市場預期聯儲局明年或進一步收緊，淨息差環境相對有利大型銀行。',
+why:'大型銀行龍頭、流動性高、派息紀錄穩定，走勢相對區間化，適合願意接貨的客戶以股票掛鈎方式收取票息、折讓入市；單買則適合看好美國銀行業的長線資金。',
+risk:'信貸周期轉差、市場波動影響投行與交易收入；若聯儲局轉向減息，淨息差優勢收窄。股票掛鈎有敲入及實物交收風險。',
+src:'https://stockanalysis.com/stocks/jpm/history/',srcN:'stockanalysis.com（12月23日收市）',src2:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',src2N:'Business Times（市況）'}
+],hk:[
+{n:'騰訊控股',code:'0700.HK',tag:'both',px:'HK$360.60',chg:'▲ +4.64%',dir:'up',
+news:'12月23日港股四連升，恒指升1.63%收報22,593點；騰訊升4.64%收報360.60港元，成交約143億港元居首，為表現最好藍籌。報道指騰訊、阿里巴巴等中國主要雲服務商擬採購英特爾Crescent Island AI晶片，科網股領漲大市。',
+why:'港股流動性最高的科技龍頭之一，單買適合看好雲業務與AI部署的客戶；成交活躍，願意接貨者亦可作股票掛鈎標的，惟急升後宜以較深折讓設定行使價。',
+risk:'單日急升後短線回吐風險高；監管、遊戲版號及AI晶片供應（出口管制）均為變數。',
+src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收市）',src2:'https://www.hkej.com/landing/articleprint/id/4599005',src2N:'信報（AI晶片消息）'},
+{n:'阿里巴巴',code:'9988.HK',tag:'buy',px:'HK$83.85',chg:'▲ +2.88%',dir:'up',
+news:'12月23日升2.88%收報83.85港元，成交逾75億港元；與騰訊同受雲服務商擬採購AI晶片消息帶動，科網股全日造好。',
+why:'估值修復與雲業務AI部署為主要看點，適合能承受波動的客戶分段單買；股價波幅較大，作股票掛鈎標的敲入機會較高，須折讓夠深且願意接貨才考慮。',
+risk:'中國消費復蘇步伐、電商競爭及監管消息均可令股價大幅波動；中美關係變化亦影響估值。',
+src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收市）'},
+{n:'匯豐控股',code:'0005.HK',tag:'eln',px:'HK$123.00',chg:'▲ +1.74%',dir:'up',
+news:'12月23日升1.74%收報123.00港元，金融股造好；匯豐12月22日在港回購約18萬股，涉資約2,171萬港元，回購提供支持。香港基本利率4.50%、1個月HIBOR 4.152%，高利率環境有利淨息差。',
+why:'高息銀行股、走勢相對區間化，適合願意接貨的客戶以股票掛鈎收取票息；單買適合追求股息收入的長線資金。',
+risk:'利率見頂回落將收窄淨息差；信貸質素、英國及亞洲業務監管與匯率均為風險。股票掛鈎有敲入及實物交收風險。',
+src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收市）',src2:'https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news_detail.php?newsid=2026122323&page=1&section=related&code=5',src2N:'經濟通（回購消息）'},
+{n:'中國移動',code:'0941.HK',tag:'eln',px:'HK$79.30',chg:'▲ +1.54%',dir:'up',
+news:'12月23日升1.54%收報79.30港元，隨大市造好；股息率約6.9厘、市盈率約11.1倍（12月23日市場數據），屬高息低波幅的電訊股。',
+why:'派息吸引、波幅低、流動性充足，是典型的股票掛鈎標的，適合願意接貨、以收息為目標的客戶；單買亦適合追求穩定股息收入的資金。',
+risk:'增長相對平穩，股價爆發力有限；派息政策、資本開支及人民幣匯率變化會影響回報。股票掛鈎回報有上限，股價急升時只能收取票息。',
+src:'https://stockanalysis.com/quote/hkg/0941/history/',srcN:'stockanalysis.com（12月23日收市）',src2:'https://www.jpmhkwarrants.com/zh-hk/market-statistics/underlying/underlying-terms/code/941',src2N:'摩根大通認股證網站（股息率／市盈率）'}
+]},
+hans:{us:[
+{n:'英伟达 NVIDIA',code:'NVDA',tag:'buy',px:'US$140.81',chg:'▲ +4.36%',dir:'up',
+news:'12月23日美股芯片股反弹，英伟达升4.36%收报140.81美元，收复周二（12月22日）大部分跌幅；周二跌市源于美国国会通过收紧AI芯片出口限制，标普并将英伟达评级下调至AA-、展望负面。中美贸易休战延长六个月亦支持大市，标普500升0.82%收报7,378.44点。',
+why:'AI芯片龙头、成交活跃，适合看好AI资本开支、能承受大幅波动的客户分段单买；波幅大，股票挂钩敲入／实物交收机会高，除非行使价折让够深、客户本身愿意接货，否则不建议作挂钩标的。',
+risk:'出口管制进一步收紧、估值偏高，单日波幅可达数个百分点；通胀数据偏热，美联储明年政策取向仍可能令科技股受压。',
+src:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',srcN:'新华社英文版（12月23日美股收盘）'},
+{n:'微软 Microsoft',code:'MSFT',tag:'both',px:'US$460.21',chg:'▲ +0.28%',dir:'up',
+news:'12月23日升0.28%收报460.21美元，表现平稳；当日芯片股领涨、大型科技股个别发展，市场同时消化偏热的通胀数据与美联储明年或进一步收紧政策的预期。',
+why:'业务分散、现金流稳定，长线单买可作核心持仓；走势相对平稳、流动性高，亦适合愿意接货的客户作股票挂钩标的，以折让行使价换取票息。',
+risk:'估值不低，AI投资回报与云业务增长放缓均可能触发调整；股票挂钩回报有上限，股价急升时只能收取票息。',
+src:'https://stockanalysis.com/stocks/msft/history/?p=1',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',src2N:'新华社英文版（市况）'},
+{n:'苹果 Apple',code:'AAPL',tag:'both',px:'US$342.43',chg:'▲ +0.26%',dir:'up',
+news:'12月23日升0.26%收报342.43美元，芯片股领涨之日表现稳健；消费电子供应链受存储价格上升影响，智能手机需求受抑（见上方贸易货品栏）。',
+why:'品牌与生态系统强、回购及派息记录稳定，单买适合长线持有；波幅相对温和、流动性高，亦适合用作股票挂钩标的。',
+risk:'手机换机周期延长、零部件成本上升及中国市场竞争；关税与汇率变化亦会影响毛利。',
+src:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',srcN:'Business Times（12月23日美股收盘）'},
+{n:'摩根大通',code:'JPM',tag:'eln',px:'US$308.99',chg:'▲ +0.48%',dir:'up',
+news:'12月23日升0.48%收报308.99美元，银行股普遍造好；利率处于高位、通胀偏热令市场预期美联储明年或进一步收紧，净息差环境相对有利大型银行。',
+why:'大型银行龙头、流动性高、派息记录稳定，走势相对区间化，适合愿意接货的客户以股票挂钩方式收取票息、折让入市；单买则适合看好美国银行业的长线资金。',
+risk:'信贷周期转差、市场波动影响投行与交易收入；若美联储转向减息，净息差优势收窄。股票挂钩有敲入及实物交收风险。',
+src:'https://stockanalysis.com/stocks/jpm/history/',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',src2N:'Business Times（市况）'}
+],hk:[
+{n:'腾讯控股',code:'0700.HK',tag:'both',px:'HK$360.60',chg:'▲ +4.64%',dir:'up',
+news:'12月23日港股四连升，恒指升1.63%收报22,593点；腾讯升4.64%收报360.60港元，成交约143亿港元居首，为表现最好蓝筹。报道指腾讯、阿里巴巴等中国主要云服务商拟采购英特尔Crescent Island AI芯片，科网股领涨大市。',
+why:'港股流动性最高的科技龙头之一，单买适合看好云业务与AI部署的客户；成交活跃，愿意接货者亦可作股票挂钩标的，惟急升后宜以较深折让设定行使价。',
+risk:'单日急升后短线回吐风险高；监管、游戏版号及AI芯片供应（出口管制）均为变数。',
+src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收盘）',src2:'https://www.hkej.com/landing/articleprint/id/4599005',src2N:'信报（AI芯片消息）'},
+{n:'阿里巴巴',code:'9988.HK',tag:'buy',px:'HK$83.85',chg:'▲ +2.88%',dir:'up',
+news:'12月23日升2.88%收报83.85港元，成交逾75亿港元；与腾讯同受云服务商拟采购AI芯片消息带动，科网股全日造好。',
+why:'估值修复与云业务AI部署为主要看点，适合能承受波动的客户分段单买；股价波幅较大，作股票挂钩标的敲入机会较高，须折让够深且愿意接货才考虑。',
+risk:'中国消费复苏步伐、电商竞争及监管消息均可令股价大幅波动；中美关系变化亦影响估值。',
+src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收盘）'},
+{n:'汇丰控股',code:'0005.HK',tag:'eln',px:'HK$123.00',chg:'▲ +1.74%',dir:'up',
+news:'12月23日升1.74%收报123.00港元，金融股造好；汇丰12月22日在港回购约18万股，涉资约2,171万港元，回购提供支持。香港基本利率4.50%、1个月HIBOR 4.152%，高利率环境有利净息差。',
+why:'高息银行股、走势相对区间化，适合愿意接货的客户以股票挂钩收取票息；单买适合追求股息收入的长线资金。',
+risk:'利率见顶回落将收窄净息差；信贷质素、英国及亚洲业务监管与汇率均为风险。股票挂钩有敲入及实物交收风险。',
+src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收盘）',src2:'https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news_detail.php?newsid=2026122323&page=1&section=related&code=5',src2N:'经济通（回购消息）'},
+{n:'中国移动',code:'0941.HK',tag:'eln',px:'HK$79.30',chg:'▲ +1.54%',dir:'up',
+news:'12月23日升1.54%收报79.30港元，随大市造好；股息率约6.9厘、市盈率约11.1倍（12月23日市场数据），属高息低波幅的电讯股。',
+why:'派息吸引、波幅低、流动性充足，是典型的股票挂钩标的，适合愿意接货、以收息为目标的客户；单买亦适合追求稳定股息收入的资金。',
+risk:'增长相对平稳，股价爆发力有限；派息政策、资本开支及人民币汇率变化会影响回报。股票挂钩回报有上限，股价急升时只能收取票息。',
+src:'https://stockanalysis.com/quote/hkg/0941/history/',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://www.jpmhkwarrants.com/zh-hk/market-statistics/underlying/underlying-terms/code/941',src2N:'摩根大通认股证网站（股息率／市盈率）'}
+]}};
+function renderStocks(){
+ var t=T[lang],d=STOCKS[lang];
+ function row(x){
+  var tag=x.tag==='buy'?t.tagBuy:(x.tag==='eln'?t.tagEln:t.tagBoth);
+  return '<details class="stock"><summary><span class="sname">'+x.n+'</span><span class="scode">'+x.code+'</span><span class="stag'+(x.tag==='eln'?' eln':'')+'">'+tag+'</span>'+
+  '<span class="spx"><b>'+x.px+'</b><span class="schg '+(x.dir==='dn'?'dn':'up')+'">'+x.chg+'</span></span><span class="schev" aria-hidden="true">▾</span></summary>'+
+  '<div class="stockbody"><h4>'+t.stockNewsH+'</h4><p>'+x.news+'</p>'+
+  '<h4>'+t.stockWhyH+'</h4><p>'+x.why+'</p>'+
+  '<h4>'+t.stockRiskH+'</h4><p>'+x.risk+'</p>'+
+  '<p class="src"><a href="'+x.src+'" target="_blank" rel="noopener">'+x.srcN+'</a>'+(x.src2?'、<a href="'+x.src2+'" target="_blank" rel="noopener">'+x.src2N+'</a>':'')+'</p></div></details>';
+ }
+ document.getElementById('stocksList').innerHTML=
+  '<p class="stockgroup">'+t.stockUsH+'</p>'+d.us.map(row).join('')+
+  '<p class="stockgroup">'+t.stockHkH+'</p>'+d.hk.map(row).join('');
 }
 
 /* 主要貨幣走勢圖：與主空間儲存的 FX trend 快照完全相同（baseDate 2026-09-24、latestDate 2026-12-23、fetchedAt 2026-12-23T23:55:33Z），來源為歐洲央行每日參考匯率（經 Frankfurter）。FXINDEX 為主空間逐日指數序列（窗口首日＝100，美元為基準線），FXSPOT 為主空間圖例最新匯率。每日更新須直接同步主空間快照的逐日序列，唔好自行以其他基準重取匯率再計算，以免與主空間不一致。圖例預設顯示今日數據（百分比、pairing 匯率標明「今日」；匯率後標示結合今日（FXINDEX 最新一日對上一交易日）與過去三個月方向自動判斷：同升走強、同跌走弱、今日升而三個月跌回升、今日跌而三個月升回落、近乎零持平），名稱旁箭嘴預設摺埋、點按展開過去三個月百分比與指數（標明「過去三個月」，fxOpen 記錄每種貨幣開關、不持久保存）；指數已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 報價跌＝該貨幣走強，反轉已包含在指數內，不可再反轉）。維護方式見欄目上方 HTML 註解。 */
@@ -1184,6 +1333,7 @@ function renderFx(){
 /* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
 var HISTORY={
 hant:[
+{d:'2026年12月24日',t:'加入「選股推介」欄目（預設摺埋）',p:'貿易貨品之後、計算工具之前新增選股推介，版面較細、預設摺埋：依前一日收市及最近消息挑選美股4隻（英偉達、微軟、蘋果、摩根大通）與港股4隻（騰訊控股、阿里巴巴、匯豐控股、中國移動），每隻標明適合單買、股票掛鈎或兩者皆宜，點按小箭嘴展開收市價、升跌、消息、揀選理由與風險，並附合規提醒（只供內部參考、非投資建議、股票掛鈎有敲入／實物交收風險、不保證回報）。繁簡同步，每逢星期一至五早上按前一個交易日收市及最近消息更新。'},
 {d:'2026年12月24日',t:'貨幣標示改為走強／走弱／回升／回落四種',p:'「主要貨幣走勢圖」圖例匯率後的標示不再只有走強／走弱，而是結合今日（最新一日對上一交易日）與過去三個月兩個方向：今日升、三個月都升為「走強」；今日跌、三個月都跌為「走弱」；今日升但三個月整體跌為「回升」；今日跌但三個月整體升為「回落」；近乎零為「持平」。例如澳元今日微升、三個月跌7.54%，標示「澳元回升」；港元今日微跌、三個月升0.07%，標示「港元回落」。一眼分清順勢與反彈。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
 {d:'2026年12月24日',t:'貨幣圖例預設顯示今日數據，三個月數據按箭嘴展開',p:'「主要貨幣走勢圖」圖例每種貨幣預設只顯示今日數據：今日（最新一日對上一交易日）百分比、pairing 匯率與走強／走弱／持平，百分比上方標明「今日」；貨幣名稱旁加入小箭嘴，預設摺埋，點按才展開過去三個月百分比與指數（標明「過去三個月」，附指數起點日期），每種貨幣獨立開關。走勢圖保留，點按貨幣名稱仍可突出單一貨幣。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
 {d:'2026年12月24日',t:'貨幣走強／走弱改按最新一日判斷',p:'「主要貨幣走勢圖」圖例匯率後的走強／走弱／持平標示，改按最新一日對上一交易日的升跌判斷，不再按過去三個月；圖例百分比維持顯示過去三個月升跌。USD/CAD、USD/HKD、USD/CNY 等美元行先的報價下跌代表該貨幣走強、上升代表走弱，標示已按此反轉計算，不會寫反。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
@@ -1207,6 +1357,7 @@ hant:[
 {d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
+{d:'2026年12月24日',t:'加入「选股推介」栏目（预设折叠）',p:'贸易货品之后、计算工具之前新增选股推介，版面较细、预设折叠：依前一日收盘及最近消息挑选美股4只（英伟达、微软、苹果、摩根大通）与港股4只（腾讯控股、阿里巴巴、汇丰控股、中国移动），每只标明适合单买、股票挂钩或两者皆宜，点按小箭嘴展开收盘价、涨跌、消息、挑选理由与风险，并附合规提醒（只供内部参考、非投资建议、股票挂钩有敲入／实物交收风险、不保证回报）。繁简同步，每周一至五早上按前一个交易日收盘及最近消息更新。'},
 {d:'2026年12月24日',t:'货币标示改为走强／走弱／回升／回落四种',p:'「主要货币走势图」图例汇率后的标示不再只有走强／走弱，而是结合今日（最新一日对上一交易日）与过去三个月两个方向：今日升、三个月都升为「走强」；今日跌、三个月都跌为「走弱」；今日升但三个月整体跌为「回升」；今日跌但三个月整体升为「回落」；近乎零为「持平」。例如澳元今日微升、三个月跌7.54%，标示「澳元回升」；港元今日微跌、三个月升0.07%，标示「港元回落」。一眼分清顺势与反弹。繁简同步，每周一至五早上随货币数据更新自动重算。'},
 {d:'2026年12月24日',t:'货币图例预设显示今日数据，三个月数据按箭嘴展开',p:'「主要货币走势图」图例每种货币预设只显示今日数据：今日（最新一日对上一交易日）百分比、pairing 汇率与走强／走弱／持平，百分比上方标明「今日」；货币名称旁加入小箭嘴，预设折叠，点按才展开过去三个月百分比与指数（标明「过去三个月」，附指数起点日期），每种货币独立开关。走势图保留，点按货币名称仍可突出单一货币。繁简同步，每周一至五早上随货币数据更新自动重算。'},
 {d:'2026年12月24日',t:'货币走强／走弱改按最新一日判断',p:'「主要货币走势图」图例汇率后的走强／走弱／持平标示，改按最新一日对上一交易日的涨跌判断，不再按过去三个月；图例百分比维持显示过去三个月涨跌。USD/CAD、USD/HKD、USD/CNY 等美元在前的报价下跌代表该货币走强、上升代表走弱，标示已按此反转计算，不会写反。繁简同步，每周一至五早上随货币数据更新自动重算。'},
@@ -1311,7 +1462,7 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
  var rb=document.getElementById('refreshBtn');rb.setAttribute('aria-label',t.refreshLabel);rb.title=t.refreshLabel;
  var tb=document.getElementById('toTopBtn');tb.setAttribute('aria-label',t.topLabel);tb.title=t.topLabel;
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
- dep();sip();renderIce();renderGoods();renderHistory();renderLock();renderFtpAll();renderFx();setFxOpen(!document.getElementById('fxBody').hidden);
+ dep();sip();renderIce();renderGoods();renderStocks();renderHistory();renderLock();renderFtpAll();renderFx();setFxOpen(!document.getElementById('fxBody').hidden);setStocksOpen(!document.getElementById('stocksBody').hidden);
  setBriefOpen(!document.getElementById('briefBody').hidden,false);
 }
 var histOverlay=document.getElementById('histOverlay'),histBtn=document.getElementById('histBtn');
@@ -1744,6 +1895,17 @@ function setFxOpen(open){
 document.getElementById('fxToggle').addEventListener('click',function(){
  setFxOpen(document.getElementById('fxBody').hidden);
 });
+/* ---- 選股推介摺疊（預設摺埋，不記住摺疊狀態） ---- */
+function setStocksOpen(open){
+ document.getElementById('stocksBody').hidden=!open;
+ document.getElementById('stocksToggle').setAttribute('aria-expanded',open?'true':'false');
+ document.getElementById('stocksToggleLabel').textContent=open?T[lang].briefCollapse:T[lang].briefExpand;
+}
+document.getElementById('stocksToggle').addEventListener('click',function(){
+ setStocksOpen(document.getElementById('stocksBody').hidden);
+});
+var stocksNavLink=document.querySelector('a[href="#stocks"]');
+if(stocksNavLink)stocksNavLink.addEventListener('click',function(){setStocksOpen(true);});
 
 /* ---- FTP／Revenue 本機版（公式與私人空間一致） ---- */
 var DBS_CASA_RATE='0.001',DBS_CASA_SOURCE='DBS 香港中小企 Standard Savings Interest Rates',DBS_CASA_EFFECTIVE='2026-01-01';
