@@ -17,31 +17,33 @@
 html[data-updown="green-up"]{--up:var(--green);--dn:var(--red)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .wrap{max-width:860px;margin:0 auto;padding:0 14px 40px}
-header{position:relative;background:linear-gradient(135deg,#050505,#1c1a16);color:#fff;margin:0 -14px;padding:22px 18px 18px;border-bottom:2px solid var(--goldbright)}
-header::after{content:"";position:absolute;left:18px;bottom:-2px;width:44px;height:2px;background:var(--red)}
-header h1{font-size:21px;margin:0 0 6px;line-height:1.3}
-header p{margin:0;opacity:.88;font-size:13px}
-.headtop{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.headtools{display:flex;align-items:center;gap:8px}
-.refreshbtn{flex:0 0 auto;width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.55);color:#e6c877;padding:0;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.freeze{position:sticky;top:0;z-index:45;margin:0 -14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.10)}
+header{position:relative;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#050505,#1c1a16);color:#fff;margin:0;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:2px solid var(--goldbright)}
+header::after{content:"";position:absolute;left:12px;bottom:-2px;width:36px;height:2px;background:var(--red)}
+header h1{font-size:clamp(13.5px,3.8vw,16px);margin:0;line-height:1.25;letter-spacing:-.01em}
+.headtext{flex:1 1 auto;min-width:0}
+.headtop{order:2;flex:0 0 auto}
+.headtools{display:flex;align-items:center;gap:5px}
+.introline{margin:9px 2px -12px;color:var(--mut);font-size:12.5px;line-height:1.55}
+@media(min-width:640px){header{padding-left:16px;padding-right:16px}header h1{font-size:19px}.introline{font-size:13px}}
+.refreshbtn{flex:0 0 auto;width:34px;height:34px;min-height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.55);color:#e6c877;padding:0;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .refreshbtn:hover{background:rgba(194,164,77,.16);border-color:var(--goldbright);color:#fff}
 .refreshbtn span{display:block;transition:transform .35s}
 .refreshbtn:hover span{transform:rotate(180deg)}
 .refreshbtn.spinning span{animation:refreshspin .6s linear infinite}
 @keyframes refreshspin{to{transform:rotate(360deg)}}
-.totop{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;width:48px;height:48px;min-height:48px;border-radius:50%;background:#111;border:1px solid var(--goldbright);color:#e6c877;padding:0;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:background .15s,color .15s}
-.totop.show{display:flex;animation:totopin .2s ease-out}
-@keyframes totopin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.totop:hover{background:var(--goldbright);border-color:var(--goldbright);color:#111}
-@media(prefers-reduced-motion:reduce){.refreshbtn span,.totop{transition:none}.refreshbtn:hover span{transform:none}.refreshbtn.spinning span,.totop.show{animation:none}}
+@media(prefers-reduced-motion:reduce){.refreshbtn span{transition:none}.refreshbtn:hover span{transform:none}.refreshbtn.spinning span{animation:none}}
 .badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.5);border-radius:999px;padding:2px 10px;font-size:12px}
-.langtoggle{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.55);border-radius:999px;padding:3px;gap:2px}
-.langtoggle button{min-height:44px;min-width:64px;border:0;border-radius:999px;background:transparent;color:#fff;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.langtoggle{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(194,164,77,.55);border-radius:999px;padding:2px;gap:2px}
+.langtoggle button{min-height:32px;min-width:42px;border:0;border-radius:999px;background:transparent;color:#fff;padding:4px 9px;font-size:13.5px;font-weight:600;cursor:pointer}
 .langtoggle button[aria-pressed="true"]{background:var(--goldbright);color:#111}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
-nav a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;min-height:36px;display:inline-flex;align-items:center;transition:border-color .15s,color .15s}
+nav{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;margin:0;padding:7px 12px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;transition:border-color .15s,color .15s}
+@media(min-width:640px){nav{flex-wrap:wrap;overflow-x:visible;padding-left:16px;padding-right:16px}}
 nav a:hover{border-color:var(--goldbright);color:var(--gold)}
-h2{position:relative;font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--goldbright)}
+h2{position:relative;font-size:17px;margin:26px 0 10px;scroll-margin-top:122px;padding-bottom:6px;border-bottom:2px solid var(--goldbright)}
+@media(min-width:640px){h2{scroll-margin-top:154px}}
 h2::after{content:"";position:absolute;left:0;bottom:-2px;width:30px;height:2px;background:var(--red)}
 .sub{color:var(--mut);font-size:13px;margin:-4px 0 10px}
 .lastupd{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:12.5px;font-weight:600}
@@ -113,9 +115,11 @@ th{color:var(--mut);font-weight:600}
 .warn{border:1px solid var(--goldbright);border-radius:14px;padding:14px;background:var(--chip);font-size:13.5px;color:var(--mut)}
 .warn::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--red);margin-bottom:10px}
 .warn b{color:var(--ink)}
-.headrow{display:flex;gap:14px;align-items:center}
-.brandlogo{flex:0 0 56px;width:56px;height:56px}
-.brandlogo svg{width:56px;height:56px;display:block;border-radius:14px}
+.headrow{order:1;flex:1 1 auto;min-width:0;display:flex;gap:9px;align-items:center}
+.brandlogo{flex:0 0 36px;width:36px;height:36px}
+.brandlogo svg{width:36px;height:36px;display:block;border-radius:10px}
+@media(min-width:640px){.brandlogo{flex-basis:42px;width:42px;height:42px}.brandlogo svg{width:42px;height:42px}}
+@media(max-width:400px){.brandlogo{flex-basis:30px;width:30px;height:30px}.brandlogo svg{width:30px;height:30px}}
 .briefhead button{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;border-radius:12px;color:inherit;font:inherit;font-weight:700;text-align:left;padding:6px 4px;cursor:pointer}
 .briefhead button:hover{background:var(--chip);color:var(--gold)}
 .briefhead button:active{background:var(--chip)}
@@ -211,7 +215,7 @@ details.stock{padding:2px 12px;margin-bottom:6px;border-radius:12px}
 .histlist .hp{margin:0;color:var(--mut);font-size:13.5px}
 footer{color:var(--mut);font-size:12.5px;margin-top:28px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
 footer p{margin:0}
-.badgebtn.footbadge{background:var(--card);border-color:var(--goldbright);color:var(--ink);margin-top:14px;max-width:calc(100% - 64px);flex-wrap:wrap}
+.badgebtn.footbadge{background:var(--card);border-color:var(--goldbright);color:var(--ink);margin-top:14px;flex-wrap:wrap}
 .badgebtn.footbadge .histhint{color:var(--gold)}
 .badgebtn.footbadge:hover{background:var(--chip);border-color:var(--goldbright);color:var(--ink)}
 .card,.r,details,.brief,.ice{box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -270,7 +274,7 @@ footer p{margin:0}
 .fxchip .fxdval.fxflat{color:var(--gold)}
 .fxchip .fxdidx{display:block;margin-top:1px;font-size:10.5px}
 /* 本機密碼門 */
-html.locked .wrap,html.locked .totop{display:none}
+html.locked .wrap{display:none}
 [hidden]{display:none!important}
 html.locked body{overflow:hidden}
 .lockoverlay{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#050505 0%,#171410 62%,#241d10 100%);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
@@ -280,7 +284,7 @@ html.locked body{overflow:hidden}
 .locklogo{width:52px;height:52px;flex:0 0 52px}
 .locklogo svg{width:52px;height:52px;display:block;border-radius:13px}
 .lockcard .langtoggle{background:var(--bg);border-color:var(--line)}
-.lockcard .langtoggle button{color:var(--ink)}
+.lockcard .langtoggle button{color:var(--ink);min-height:40px;min-width:56px;font-size:14.5px;padding:6px 14px}
 .lockcard .langtoggle button[aria-pressed="true"]{background:#111;color:#e6c877}
 .locktitle{font-size:21px;font-weight:700;margin:16px 0 4px;line-height:1.35}
 .locksub{margin:0;color:var(--mut);font-size:13.5px}
@@ -444,6 +448,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 </div>
 <div class="wrap">
+<div class="freeze">
 <header>
 <div class="headtop">
 <div class="headtools">
@@ -457,9 +462,8 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 <div class="headrow">
 <div class="brandlogo" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="Liabilities RM"><rect width="96" height="96" rx="20" fill="#1a1a1a"/><rect x="22" y="46" width="13" height="32" fill="#f5f0e8"/><rect x="40" y="32" width="13" height="46" fill="#f5f0e8"/><rect x="58" y="18" width="13" height="60" fill="#c2a44d"/></svg></div>
-<div>
+<div class="headtext">
 <h1 data-i18n="h1">大中華區 Liabilities RM 策略</h1>
-<p data-i18n="intro">服務對象為來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內即可完整說明。</p>
 </div>
 </div>
 </header>
@@ -467,6 +471,8 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <nav>
 <a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#fx" data-i18n="navFx">貨幣走勢</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群策略</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#stocks" data-i18n="navStocks">選股推介</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
+</div>
+<p class="introline" data-i18n="intro">服務來港開設公司的內地及香港企業主：先存款安排，後長期配置；結論先行，30 秒說明。</p>
 
 <div class="bioprompt" id="bioPrompt" hidden>
 <h3 id="bioPromptTitle" data-l2="bioEnableTitle"></h3>
@@ -785,7 +791,6 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月24日 10:08（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
-<button type="button" class="totop" id="toTopBtn" aria-label="返回頁頂" title="返回頁頂"><span aria-hidden="true">↑</span></button>
 <div class="histoverlay" id="histOverlay" hidden>
 <div class="histsheet" role="dialog" aria-modal="true" aria-labelledby="histTitle">
 <div class="histhead">
@@ -826,9 +831,9 @@ var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
 badge:'分享版 · 內容更新：2026年12月24日 10:08（香港時間）',
-histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'刷新',topLabel:'返回頁頂',
+histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'刷新',
 h1:'大中華區 Liabilities RM 策略',
-intro:'服務對象為來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內即可完整說明。',
+intro:'服務來港開設公司的內地及香港企業主：先存款安排，後長期配置；結論先行，30 秒說明。',
 navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navFx:'貨幣走勢',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群策略',navGoods:'貿易貨品',navStocks:'選股推介',navCalc:'計算工具',navCompliance:'合規提醒',
 briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月24日（星期四）· 每逢星期一至五早上更新 · 以12月23日收市報價及關鍵利率為準',briefUpdated:'最後更新：2026年12月24日 08:24（香港時間）',
 briefTag:'今日重點',briefHeadline:'利率處於高位，先鎖定定期存款，再規劃長期閒置資金',
@@ -942,9 +947,9 @@ sipSc5b:'情景：Double No Touch，觀察期內匯率曾突破區間，獲低�
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
 badge:'分享版 · 内容更新：2026年12月24日 10:08（香港时间）',
-histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页此前更新',histClose:'关闭 ✕',refreshLabel:'刷新',topLabel:'返回顶部',
+histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页此前更新',histClose:'关闭 ✕',refreshLabel:'刷新',
 h1:'大中华区 Liabilities RM 策略',
-intro:'服务对象为来港开设公司的内地企业主及香港企业主商业账户客户：先做好存款安排，再规划长期配置。结论先行，30 秒内即可完整说明。',
+intro:'服务来港开设公司的内地及香港企业主：先存款安排，后长期配置；结论先行，30 秒说明。',
 navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navFx:'货币走势',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群策略',navGoods:'贸易商品',navStocks:'选股推荐',navCalc:'计算工具',navCompliance:'合规提醒',
 briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月24日（星期四）· 每周一至五早上更新 · 以12月23日收盘报价及关键利率为准',briefUpdated:'最后更新：2026年12月24日 08:24（香港时间）',
 briefTag:'今日要点',briefHeadline:'利率处于高位，先锁定定期存款，再规划长期闲置资金',
@@ -1537,7 +1542,6 @@ document.querySelectorAll('[data-lang]').forEach(function(btn){
  });
  document.getElementById('udToggle').setAttribute('aria-label',t.udLabel);
  var rb=document.getElementById('refreshBtn');rb.setAttribute('aria-label',t.refreshLabel);rb.title=t.refreshLabel;
- var tb=document.getElementById('toTopBtn');tb.setAttribute('aria-label',t.topLabel);tb.title=t.topLabel;
  try{localStorage.setItem('rm-lang',lang);}catch(e){}
  dep();sip();renderIns();renderIce();renderGoods();renderStocks();renderHistory();renderLock();renderFtpAll();renderFx();setFxOpen(!document.getElementById('fxBody').hidden);setStocksOpen(!document.getElementById('stocksBody').hidden);
  setBriefOpen(!document.getElementById('briefBody').hidden,false);
@@ -1556,18 +1560,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!histOverla
 document.getElementById('refreshBtn').addEventListener('click',function(){
  this.classList.add('spinning');
  location.reload();
-});
-var toTopBtn=document.getElementById('toTopBtn');
-function syncToTop(){
- var y=window.scrollY||document.documentElement.scrollTop||0;
- toTopBtn.classList.toggle('show',y>400);
-}
-window.addEventListener('scroll',syncToTop,{passive:true});
-syncToTop();
-toTopBtn.addEventListener('click',function(){
- var reduce=false;
- try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
- window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 });
 document.querySelectorAll('[data-lang]').forEach(function(btn){
  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
