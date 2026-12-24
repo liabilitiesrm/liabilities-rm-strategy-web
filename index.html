@@ -163,7 +163,7 @@ th{color:var(--mut);font-weight:600}
 .goodbody{border-top:1px solid var(--line);padding:6px 0 12px}
 .goodbody h4{margin:12px 0 4px;font-size:13px;color:var(--gold)}
 .goodbody p{margin:0}
-/* 選股推介（細版面、預設摺埋） */
+/* 選股推介（版面較小、預設收起） */
 .stockhead{font-size:15px;margin-top:20px}
 .stockhead button{min-height:48px}
 .stockhead .briefchev{width:34px;height:34px}
@@ -433,7 +433,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div class="headtop">
 <div class="headtools">
 <button type="button" class="refreshbtn" id="lockNowBtn" aria-label="鎖定" title="鎖定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
-<button type="button" class="refreshbtn" id="refreshBtn" aria-label="重新整理" title="重新整理"><span aria-hidden="true">↻</span></button>
+<button type="button" class="refreshbtn" id="refreshBtn" aria-label="刷新" title="刷新"><span aria-hidden="true">↻</span></button>
 <div class="langtoggle" role="group" aria-label="繁體／简体">
 <button type="button" data-lang="hant" aria-pressed="true">繁體</button>
 <button type="button" data-lang="hans" aria-pressed="false">简体</button>
@@ -444,13 +444,13 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div class="brandlogo" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="Liabilities RM"><rect width="96" height="96" rx="20" fill="#1a1a1a"/><rect x="22" y="46" width="13" height="32" fill="#f5f0e8"/><rect x="40" y="32" width="13" height="46" fill="#f5f0e8"/><rect x="58" y="18" width="13" height="60" fill="#c2a44d"/></svg></div>
 <div>
 <h1 data-i18n="h1">大中華區 Liabilities RM 策略</h1>
-<p data-i18n="intro">面向來港開設公司的內地企業主，以及香港企業主的商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。</p>
+<p data-i18n="intro">服務對象為來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內即可完整說明。</p>
 </div>
 </div>
 </header>
 
 <nav>
-<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#fx" data-i18n="navFx">貨幣走勢</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群打法</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#stocks" data-i18n="navStocks">選股推介</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
+<a href="#brief" data-i18n="navBrief">今日晨會</a><a href="#market" data-i18n="navMarket">市場報價</a><a href="#rates" data-i18n="navRates">關鍵利率</a><a href="#fx" data-i18n="navFx">貨幣走勢</a><a href="#push" data-i18n="navPush">近期主打</a><a href="#talk" data-i18n="navTalk">30 秒話術</a><a href="#icebreaker" data-i18n="navIce">破冰話術</a><a href="#segment" data-i18n="navSegment">客群策略</a><a href="#goods" data-i18n="navGoods">貿易貨品</a><a href="#stocks" data-i18n="navStocks">選股推介</a><a href="#calc" data-i18n="navCalc">計算工具</a><a href="#ftp">FTP／Revenue</a><a href="#compliance" data-i18n="navCompliance">合規提醒</a>
 </nav>
 
 <div class="bioprompt" id="bioPrompt" hidden>
@@ -463,6 +463,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 </div>
 
+<!-- 每日自動更新總則（星期一至五早上）：所有欄目內容更新後，發佈前必須完成繁體與簡體書面語校訂——繁體用正式書面語，簡體用內地書面用詞，兩版意思一致，清除口語及繁簡混雜，順通句子；未完成校訂不得發佈。 -->
 <!-- 每日自動更新（星期一至五早上）：「今日晨會」「市場報價」「關鍵利率」三個欄目的最後更新時間（briefUpdated／marketUpdated／ratesUpdated，繁簡同步）必須改為該欄目數據實際完成更新的日期與時間（香港時間，格式「最後更新：YYYY年M月D日 HH:MM（香港時間）」），不可沿用舊時間、不可估計或預填未來時間；三欄若非同一時間更新，各自標示各自的實際時間。頁尾 badge／footer 的內容更新時間一併同步。 -->
 <h2 id="brief" class="briefhead"><button type="button" id="briefToggle" aria-expanded="false" aria-controls="briefBody"><span data-i18n="briefH">今日晨會</span><span class="briefchevwrap"><span class="brieflabel" id="briefToggleLabel">展開</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
 <p class="lastupd" data-i18n="briefUpdated">最後更新：2026年12月24日 08:24（香港時間）</p>
@@ -476,13 +477,13 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div class="briefbox"><h3 data-i18n="briefOrderH">今日主打次序</h3>
 <ol>
 <li data-i18n="briefO1"><b>存款</b><span class="gstatus flat">— 持平</span> — 先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際以銀行最新公佈為準（香港基本利率4.50%、1個月HIBOR 4.152%，存款可即時按年期鎖定利率，續排第一）</li>
-<li data-i18n="briefO2"><b>儲蓄保險</b><span class="gstatus flat">— 持平</span> — 長期分紅儲蓄人壽：商討退休收入、傳承與跨幣種安排，非保證回報不保證（長期需要適合在鎖定存款利率後商討，續排第二）</li>
+<li data-i18n="briefO2"><b>儲蓄保險</b><span class="gstatus flat">— 持平</span> — 長期分紅儲蓄人壽：商討退休收入、傳承與跨幣種安排，非保證回報並非保證（長期配置宜於鎖定存款利率後商討，續排第二）</li>
 <li data-i18n="briefO3"><b>SIP</b><span class="gstatus flat">— 持平</span> — 貨幣掛鈎；只向年期內無須動用閒置資金的客戶按匯率看法分流機制，先試算、後決定（人民幣匯率區間較窄，須先確認匯率看法、年期與合適性，續排第三）</li>
 </ol></div>
 <div class="briefbox"><h3 data-i18n="briefFollowH">今日跟進重點</h3>
 <ul>
 <li data-i18n="briefF1"><b>到期存款與閒置資金：</b>今日致電持有到期存款或閒置資金的企業主，詢問收款貨幣與可用年期，並試算定期存款利息。</li>
-<li data-i18n="briefF2"><b>退休收入與傳承：</b>今日跟進關注退休收入或傳承的企業主，詢問保費期、提取收入、保單貨幣轉換或更改受保人需要；非保證回報不保證，正式文件為準。</li>
+<li data-i18n="briefF2"><b>退休收入與傳承：</b>今日跟進關注退休收入或傳承的企業主，詢問保費期、提取收入、保單貨幣轉換或更改受保人需要；非保證回報並非保證，一切以正式文件為準。</li>
 <li data-i18n="briefF3"><b>貨幣掛鈎安排：</b>今日只跟進年期內無須動用閒置資金的客戶，確認匯率看法後按需要分流貨幣掛鈎機制，並取得正式報價；回報有上限、不可提早贖回。</li>
 </ul></div>
 </div>
@@ -495,7 +496,7 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 
 <h2 id="market" data-i18n="marketH">市場報價</h2>
 <div class="marketrow">
-<p class="sub" data-i18n="marketSub">2026年12月23日收市／最新報價 · 恒指·盈富基金（2800.HK）、中國大盤股ETF（FXI）、標普500 ETF（SPY）、金價ETF（GLD）</p>
+<p class="sub" data-i18n="marketSub">2026年12月23日收市／最新報價 · 恒生指數 · 盈富基金（2800.HK）、中國大盤股ETF（FXI）、標準普爾500指數 ETF（SPY）、金價ETF（GLD）</p>
 <div class="udtoggle" role="group" id="udToggle" aria-label="升跌顏色">
 <button type="button" data-updown="red-up" aria-pressed="true" data-i18n="udRed"><span class="swr">▲</span> 紅升 <span class="swg">▼</span> 綠跌</button>
 <button type="button" data-updown="green-up" aria-pressed="false" data-i18n="udGreen"><span class="swg">▲</span> 綠升 <span class="swr">▼</span> 紅跌</button>
@@ -503,31 +504,31 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 </div>
 <p class="lastupd" data-i18n="marketUpdated">最後更新：2026年12月24日 08:24（香港時間）</p>
 <div class="grid">
-<div class="card q"><div class="n" data-i18n="qHsi">恒指 · 盈富基金（2800.HK）</div><div class="v">HK$22.78</div><div class="up">▲ +1.52%</div></div>
+<div class="card q"><div class="n" data-i18n="qHsi">恒生指數 · 盈富基金（2800.HK）</div><div class="v">HK$22.78</div><div class="up">▲ +1.52%</div></div>
 <div class="card q"><div class="n" data-i18n="qCsi">中國大盤股 ETF（FXI）</div><div class="v">US$31.52</div><div class="up">▲ +1.03%</div></div>
-<div class="card q"><div class="n" data-i18n="qSpx">標普500 ETF（SPY）</div><div class="v">US$734.44</div><div class="up">▲ +0.79%</div></div>
+<div class="card q"><div class="n" data-i18n="qSpx">標準普爾500指數 ETF（SPY）</div><div class="v">US$734.44</div><div class="up">▲ +0.79%</div></div>
 <div class="card q"><div class="n" data-i18n="qGold">金價 ETF（GLD）</div><div class="v">US$331.31</div><div class="up">▲ +0.49%</div></div>
 </div>
-<p class="src" data-i18n="marketSrc">來源：2026年12月24日早上市場簡報報價（2026年12月23日收市／最新）：恒指·盈富基金2800.HK、中國大盤股ETF FXI、標普500 ETF SPY、金價ETF GLD。四項均錄得升幅；對客戶的表達方式：利率處於高位，先按年期鎖定定期存款，再規劃長期閒置資金。</p>
+<p class="src" data-i18n="marketSrc">來源：2026年12月24日早上市場簡報報價（2026年12月23日收市／最新）：恒生指數 · 盈富基金2800.HK、中國大盤股ETF FXI、標準普爾500指數 ETF SPY、金價ETF GLD。四項均錄得升幅；與客戶溝通時可表述為：利率處於高位，先按年期鎖定定期存款，再規劃長期閒置資金。</p>
 
-<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「關鍵利率」五項必須每日核實更新——美國聯邦基金利率目標區間（聯儲局 FOMC 公佈）、香港金管局基本利率（金管局公佈）、1 個月 HIBOR（香港銀行公會定價／金管局每日貨幣統計）、內地 LPR 1 年期及 5 年期以上（人行授權全國銀行間同業拆借中心公佈，通常每月 20 日左右）。每項標明公佈／定價日期與變動，來源連結同步更新；每項預設摺埋、點按展開的過往紀錄（krFedHist／krHkmaHist／krHiborHist／krLprHist，繁簡同步）一併維護：FOMC 有新決定、金管局有新調整、LPR 每月新公佈時在最前加一行，HIBOR 每日加最新定價一行，保持約5至6行並刪去最舊，日期與利率必須經核實、不可估計；如有加減息或 HIBOR 大幅波動，更新下方 RM 切入一句（存款定價／鎖息時機）。繁簡兩版同步修改。 -->
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「關鍵利率」五項必須每日核實更新——美國聯邦基金利率目標區間（聯儲局 FOMC 公佈）、香港金管局基本利率（金管局公佈）、1 個月 HIBOR（香港銀行公會定價／金管局每日貨幣統計）、內地 LPR 1 年期及 5 年期以上（人行授權全國銀行間同業拆借中心公佈，通常每月 20 日左右）。每項標明公佈／定價日期與變動，來源連結同步更新；每項預設收起、按下展開的過往紀錄（krFedHist／krHkmaHist／krHiborHist／krLprHist，繁簡同步）一併維護：FOMC 有新決定、金管局有新調整、LPR 每月新公佈時在最前加一行，HIBOR 每日加最新定價一行，保持約5至6行並刪去最舊一行，日期與利率必須經核實、不可估計；如有加減息或 HIBOR 大幅波動，更新下方 RM 切入一句（存款定價／鎖息時機）。繁簡兩版同步修改。 -->
 <h2 id="rates" data-i18n="ratesH">關鍵利率</h2>
-<p class="sub" data-i18n="ratesSub">截至2026年12月23日（LPR為12月21日公佈）· 點按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈</p>
+<p class="sub" data-i18n="ratesSub">截至2026年12月23日（LPR為12月21日公佈）· 按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈</p>
 <p class="lastupd" data-i18n="ratesUpdated">最後更新：2026年12月24日 08:24（香港時間）</p>
 <div class="grid">
 <details class="card q rate"><summary><span class="n" data-i18n="krFedN">美國聯邦基金利率（目標區間）</span><span class="v">4.00–4.25%</span><span class="d" data-i18n="krFedD">目標區間，截至2026年12月23日（FRED）</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krFedHist"><ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.00–4.25%</b><span class="rhc rhflat">— 現行目標區間（調整生效日）</span></li><li><span class="rhd">2026年9月17日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2025年12月11日</span><b>3.50–3.75%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2025年10月30日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2025年9月18日</span><b>4.00–4.25%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2024年12月19日</span><b>4.25–4.50%</b><span class="rhc rhflat">— 調整生效日</span></li></ul><p class="rhnote">日期為調整生效日；來源：FRED 聯邦基金目標區間，截至2026年12月23日。</p></div></details>
-<details class="card q rate"><summary><span class="n" data-i18n="krHkmaN">香港金管局基本利率</span><span class="v">4.50%</span><span class="d" data-i18n="krHkmaD">截至2026年12月23日（金管局公佈）；12月10日上調後維持4.50%</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krHkmaHist"><ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上調0.25厘</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上調</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2024年12月19日</span><b>4.75%</b><span class="rhc rhdn">▼ 下調</span></li></ul><p class="rhnote">金管局公佈，截至2026年12月23日維持4.50%。</p></div></details>
-<details class="card q rate"><summary><span class="n" data-i18n="krHiborN">1 個月 HIBOR（港元拆息）</span><span class="v">4.152%</span><span class="d" data-i18n="krHiborD">12月23日定盤4.152%；前一日為4.208%（金管局）</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krHiborHist"><ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b>4.152%</b><span class="rhc rhdn">▼ −5.6基點</span></li><li><span class="rhd">2026年12月22日</span><b>4.208%</b><span class="rhc rhup">▲ +19.8基點</span></li><li><span class="rhd">2026年12月21日</span><b>4.010%</b><span class="rhc rhup">▲ +8.8基點</span></li><li><span class="rhd">2026年12月18日</span><b>3.922%</b><span class="rhc rhup">▲ +15.4基點</span></li><li><span class="rhd">2026年12月17日</span><b>3.768%</b><span class="rhc rhup">▲ +3.9基點</span></li><li><span class="rhd">2026年12月16日</span><b>3.730%</b><span class="rhc rhdn">▼ −1.5基點</span></li><li><span class="rhd">2026年12月15日</span><b>3.745%</b><span class="rhc rhflat">— 定盤</span></li></ul><p class="rhnote">金管局每日貨幣統計；升跌與前一交易日比較。</p></div></details>
-<details class="card q rate"><summary><span class="n" data-i18n="krLprN">內地 LPR（貸款市場報價利率）</span><span class="v">3.00% <small data-i18n="krLpr1">1 年期</small><br>3.50% <small data-i18n="krLpr5">5 年期以上</small></span><span class="d" data-i18n="krLprD">12月21日公佈，兩期限連續19個月保持不變（全國銀行間同業拆借中心）</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krLprHist"><ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年7月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年6月22日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年5月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li></ul><p class="rhnote">全國銀行間同業拆借中心公佈；2026年12月21日公佈，連續19個月保持不變。</p></div></details>
+<details class="card q rate"><summary><span class="n" data-i18n="krHkmaN">香港金管局基本利率</span><span class="v">4.50%</span><span class="d" data-i18n="krHkmaD">截至2026年12月23日（金管局公佈）；自12月10日上調後維持4.50%</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krHkmaHist"><ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上調0.25個百分點</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上調</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2024年12月19日</span><b>4.75%</b><span class="rhc rhdn">▼ 下調</span></li></ul><p class="rhnote">金管局公佈，截至2026年12月23日維持4.50%。</p></div></details>
+<details class="card q rate"><summary><span class="n" data-i18n="krHiborN">1 個月 HIBOR（港元拆息）</span><span class="v">4.152%</span><span class="d" data-i18n="krHiborD">12月23日定盤4.152%；前一日為4.208%（金管局）</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krHiborHist"><ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b>4.152%</b><span class="rhc rhdn">▼ −5.6基點</span></li><li><span class="rhd">2026年12月22日</span><b>4.208%</b><span class="rhc rhup">▲ +19.8基點</span></li><li><span class="rhd">2026年12月21日</span><b>4.010%</b><span class="rhc rhup">▲ +8.8基點</span></li><li><span class="rhd">2026年12月18日</span><b>3.922%</b><span class="rhc rhup">▲ +15.4基點</span></li><li><span class="rhd">2026年12月17日</span><b>3.768%</b><span class="rhc rhup">▲ +3.9基點</span></li><li><span class="rhd">2026年12月16日</span><b>3.730%</b><span class="rhc rhdn">▼ −1.5基點</span></li><li><span class="rhd">2026年12月15日</span><b>3.745%</b><span class="rhc rhflat">— 無變動</span></li></ul><p class="rhnote">金管局每日貨幣統計；升跌與前一交易日比較。</p></div></details>
+<details class="card q rate"><summary><span class="n" data-i18n="krLprN">內地 LPR（貸款市場報價利率）</span><span class="v">3.00% <small data-i18n="krLpr1">1 年期</small><br>3.50% <small data-i18n="krLpr5">5 年期以上</small></span><span class="d" data-i18n="krLprD">12月21日公佈，兩個期限連續19個月保持不變（全國銀行間同業拆借中心）</span><span class="ratehint"><span data-i18n="krHistHint">過往紀錄</span><span class="ratechev" aria-hidden="true">▾</span></span></summary><div class="ratehist" data-i18n="krLprHist"><ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年7月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年6月22日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年5月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li></ul><p class="rhnote">全國銀行間同業拆借中心公佈；2026年12月21日公佈，連續19個月保持不變。</p></div></details>
 </div>
-<div class="marketbox" style="margin-top:12px"><span class="tag" data-i18n="krRmTag">RM 切入 · 存款定價／鎖息時機</span><p data-i18n="krRm">香港基本利率4.50%、1個月HIBOR 4.152%，利率處於高位：先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準；其後再規劃長期閒置資金。人民幣即期匯率每美元6.7047、區間6.7038至6.7079，區間較窄，年期內無須動用閒置資金才按匯率看法考慮貨幣掛鈎機制。</p></div>
+<div class="marketbox" style="margin-top:12px"><span class="tag" data-i18n="krRmTag">RM 切入 · 存款定價／鎖息時機</span><p data-i18n="krRm">香港基本利率4.50%、1個月HIBOR 4.152%，利率處於高位：先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準；其後再規劃長期閒置資金。人民幣即期匯率為每美元6.7047，區間為6.7038至6.7079；由於區間較窄，只宜在年期內無須動用閒置資金時，才按匯率觀點考慮貨幣掛鈎機制。</p></div>
 <p class="src" data-i18n="ratesSrc">來源：<a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,DFEDTARL" target="_blank" rel="noopener">FRED 聯邦基金目標區間（截至12月23日）</a>、<a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=1500&sortby=end_of_date&sortorder=desc&fields=end_of_date,disc_win_base_rate,hibor_fixing_1m" target="_blank" rel="noopener">香港金管局每日貨幣統計（基本利率／1個月HIBOR，12月23日）</a>、<a href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis?lang=CN" target="_blank" rel="noopener">全國銀行間同業拆借中心 LPR 公佈（12月21日）</a>。</p>
 
-<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價／關鍵利率一併刷新）：「主要貨幣走勢圖」顯示過去三個月（滾動窗口）歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣兌美元指數化走勢（窗口起點＝100，美元為基準線）。數據必須與主空間（da-zhong-hua-qu-liabilities-rm-ce-lue-kong-jian）儲存的 FX trend 快照完全相同：直接讀主空間快照的逐日序列，更新下方 JS 的 FXDATES（'MM-DD'，跨年時改為完整日期並同步改 renderFx 的年份處理）、FXINDEX（八個貨幣逐日指數，EUR/GBP/AUD/NZD/USD/CAD/HKD/CNY）與 FXSPOT（圖例最新匯率），唔好自行以其他基準重取匯率再計算，以免與主空間不一致；並同步更新 fxSub 的日期範圍、fxSrc 的最新匯率日期與 fxUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步（fxSub／fxSrc／fxUpdated 兩版）。來源標示維持「歐洲央行每日參考匯率（經 Frankfurter）」。圖例升跌與 RM 切入的最強／最弱貨幣由程式按 FXINDEX 自動計算，不可手填或估計。圖例每種貨幣預設只顯示今日數據：百分比為最新一日對上一交易日的升跌（標明「今日」），pairing 匯率後的小字標示結合今日與過去三個月方向自動判斷：今日升＋三個月升＝「X走強」、今日跌＋三個月跌＝「X走弱」、今日升＋三個月跌＝「X回升」、今日跌＋三個月升＝「X回落」、近乎零＝「X持平」；貨幣名稱旁小箭嘴預設摺埋，點按才展開過去三個月百分比與指數（標明「過去三個月」，指數起點日期由 FXDATES 首日自動顯示），每種貨幣獨立開關、不記住展開狀態：指數本身已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 等美元行先的報價已在指數中反轉處理（報價跌＝指數升＝該貨幣走強，報價升＝該貨幣走弱），不可再按報價方向反轉一次；每日更新 FXINDEX 後自動重計，繁簡同步。註腳須寫明圖例預設為今日（最新一日對上一交易日）數據、箭嘴展開過去三個月數據，及走強／走弱／回升／回落／持平的判斷邏輯。欄目可展開摺疊、預設展開（不記住摺疊狀態，每次開啟均展開）。 -->
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價／關鍵利率一併刷新）：「主要貨幣走勢圖」顯示過去三個月（滾動窗口）歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣兌美元指數化走勢（窗口起點＝100，美元為基準線）。數據必須與主空間（da-zhong-hua-qu-liabilities-rm-ce-lue-kong-jian）儲存的 FX trend 快照完全相同：直接讀主空間快照的逐日序列，更新下方 JS 的 FXDATES（'MM-DD'，跨年時改為完整日期並同步改 renderFx 的年份處理）、FXINDEX（八個貨幣逐日指數，EUR/GBP/AUD/NZD/USD/CAD/HKD/CNY）與 FXSPOT（圖例最新匯率），切勿自行以其他基準重新取得匯率再計算，以免與主空間不一致；並同步更新 fxSub 的日期範圍、fxSrc 的最新匯率日期與 fxUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步（fxSub／fxSrc／fxUpdated 兩版）。來源標示維持「歐洲央行每日參考匯率（經 Frankfurter）」。圖例升跌與 RM 切入的最強／最弱貨幣由程式按 FXINDEX 自動計算，不可手填或估計。圖例每種貨幣預設只顯示今日數據：百分比為最新一日對上一交易日的升跌（標明「今日」），貨幣對匯率後的小字標示結合今日與過去三個月方向自動判斷：今日升＋三個月升＝「X走強」、今日跌＋三個月跌＝「X走弱」、今日升＋三個月跌＝「X回升」、今日跌＋三個月升＝「X回落」、近乎零＝「X持平」；貨幣名稱旁小箭頭預設收起，按下才展開過去三個月百分比與指數（標明「過去三個月」，指數起點日期由 FXDATES 首日自動顯示），每種貨幣獨立開關、不記住展開狀態：指數本身已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 等美元在前的報價已在指數中反轉處理（報價跌＝指數升＝該貨幣走強，報價升＝該貨幣走弱），不可再按報價方向反轉一次；每日更新 FXINDEX 後自動重計，繁簡同步。註腳須寫明圖例預設為今日（最新一日對上一交易日）數據、箭頭展開過去三個月數據，及走強／走弱／回升／回落／持平的判斷邏輯。欄目可展開摺疊、預設展開（不記住摺疊狀態，每次開啟均展開）。 -->
 <h2 id="fx" class="briefhead"><button type="button" id="fxToggle" aria-expanded="true" aria-controls="fxBody"><span data-i18n="fxH">主要貨幣走勢圖</span><span class="briefchevwrap"><span class="brieflabel" id="fxToggleLabel">收起</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
 <p class="lastupd" data-i18n="fxUpdated">最後更新：2026年12月24日 08:28（香港時間）</p>
 <div id="fxBody">
-<p class="sub" data-i18n="fxSub">2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 圖例預設顯示今日數據（最新一日對上一交易日的百分比與匯率）；匯率後標示結合今日與過去三個月方向：同升走強、同跌走弱、今日升而三個月跌回升、今日跌而三個月升回落，近乎零持平。點按貨幣名稱旁箭嘴展開過去三個月百分比與指數；點按貨幣名稱突出單一貨幣，拖動圖表查看逐日指數</p>
+<p class="sub" data-i18n="fxSub">2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 圖例預設顯示今日數據（最新一日對上一交易日的百分比與匯率）；匯率後標示結合今日與過去三個月方向：兩者同升為走強、同跌為走弱；今日升而三個月跌為回升，今日跌而三個月升為回落；近乎零則為持平。按貨幣名稱旁的箭頭，可展開過去三個月百分比與指數；按貨幣名稱可突出顯示單一貨幣，拖動圖表可查看逐日指數。</p>
 <div class="fxcard">
 <div class="fxreadout" id="fxReadout"></div>
 <div id="fxChart"></div>
@@ -537,54 +538,54 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <p class="src" data-i18n="fxSrc">來源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">歐洲央行每日參考匯率</a>（經 Frankfurter 取得）；最新為2026年12月23日參考匯率。指數按各貨幣兌美元匯率計算，並以2026年9月24日為100。資料只供參考，並不構成投資建議，實際兌換價以銀行正式報價為準。</p>
 </div>
 
-<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「近期主打產品」排行升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平，不跟指數升跌顏色切換）代表與上一日排行比較的變化：名次上升用 ▲、下跌用 ▼、不變用 —。今日晨會「今日主打次序」與本節三張卡的標示必須一致，繁簡兩版同步修改（briefO1–O3、r1H–r3H 的 gstatus span）。每樣產品的「為何排第X」理由（r1Why–r3Why，晨會 briefO1–O3 括號內短句）須按當日市況更新：寫清推動名次的因素（如利率／HIBOR 水平與鎖息時機、年末盤點與傳承需求、匯率方向與客戶觀望程度），只用當日已核實的市況，不作假數字、不承諾回報；SIP 理由須保留回報有上限、不可提早贖回等限制。 -->
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「近期主打產品」排行升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平，不跟指數升跌顏色切換）代表與上一日排行比較的變化：名次上升用 ▲、下跌用 ▼、不變用 —。今日晨會「今日主打次序」與本節三張卡的標示必須一致，繁簡兩版同步修改（briefO1–O3、r1H–r3H 的 gstatus span）。每項產品的「續排第X的原因」（r1Why–r3Why，晨會 briefO1–O3 括號內短句）須按當日市況更新：清楚說明推動排名的因素（如利率／HIBOR 水平與鎖息時機、年末盤點與傳承需求、匯率方向與客戶觀望程度），只用當日已核實的市況，不得使用虛假數字或承諾回報；SIP 理由須保留回報有上限、不可提早贖回等限制。 -->
 <h2 id="push" data-i18n="pushH">近期主打產品</h2>
-<p class="sub" data-i18n="pushSub">按照目前市況排序：存款 → 儲蓄保險 → SIP（升跌為與上一日排行的比較）</p>
+<p class="sub" data-i18n="pushSub">按目前市況排序：存款 → 儲蓄保險 → SIP（升跌標示代表與上一日排名的比較）</p>
 <div class="rank">
-<div class="r"><div class="no">1</div><div><h3 data-i18n="r1H">存款<span class="gstatus flat">— 持平</span></h3><p data-i18n="r1P">先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。</p><p class="rankwhy" data-i18n="r1Why"><b>為何續排第一：</b>香港基本利率4.50%、1個月HIBOR 4.152%，存款可即時按年期鎖定利率，故維持第一位。</p></div></div>
-<div class="r"><div class="no">2</div><div><h3 data-i18n="r2H">儲蓄保險<span class="gstatus flat">— 持平</span></h3><p data-i18n="r2P">長期分紅儲蓄人壽適合規劃退休收入、傳承與跨幣種需要；保證現金價值與非保證終期紅利須分開說明，非保證回報不保證，提早退保可能損失本金。</p><p class="rankwhy" data-i18n="r2Why"><b>為何續排第二：</b>長期收入、傳承及跨幣種需要適合在鎖定存款利率後商討，故維持第二位。</p></div></div>
-<div class="r"><div class="no">3</div><div><h3 data-i18n="r3H">SIP<span class="gstatus flat">— 持平</span></h3><p data-i18n="r3P">貨幣掛鈎安排按需要分流機制：重視穩妥選 Fixed Rate Currency，接受兌換貨幣選 Dual Currency，預期匯率區間橫行選 Double No Touch，看升幅選 Performance，看方向選 Bullish / Bearish。只適合年期內無須動用閒置資金的客戶；回報有上限、不可提早贖回，銀行信用風險下最嚴重可損失全部本金。</p><p class="rankwhy" data-i18n="r3Why"><b>為何續排第三：</b>人民幣匯率區間較窄，須先確認匯率看法、資金年期及合適性評估，故維持第三位。</p></div></div>
+<div class="r"><div class="no">1</div><div><h3 data-i18n="r1H">存款<span class="gstatus flat">— 持平</span></h3><p data-i18n="r1P">先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。</p><p class="rankwhy" data-i18n="r1Why"><b>續排第一的原因：</b>香港基本利率4.50%、1個月HIBOR 4.152%，存款可即時按年期鎖定利率，故維持第一位。</p></div></div>
+<div class="r"><div class="no">2</div><div><h3 data-i18n="r2H">儲蓄保險<span class="gstatus flat">— 持平</span></h3><p data-i18n="r2P">長期分紅儲蓄人壽適合用於規劃退休收入、傳承及跨幣種需要；保證現金價值與非保證終期紅利須分開說明，非保證回報並非保證，提早退保可能損失本金。</p><p class="rankwhy" data-i18n="r2Why"><b>續排第二的原因：</b>長期收入、傳承及跨幣種配置宜於鎖定存款利率後商討，故維持第二位。</p></div></div>
+<div class="r"><div class="no">3</div><div><h3 data-i18n="r3H">SIP<span class="gstatus flat">— 持平</span></h3><p data-i18n="r3P">貨幣掛鈎安排按其匯率觀點分流至合適機制：重視穩妥選 Fixed Rate Currency，接受兌換貨幣選 Dual Currency，預期匯率區間橫行選 Double No Touch，看升幅選 Performance，看方向選 Bullish / Bearish。只適合年期內無須動用閒置資金的客戶；回報有上限、不可提早贖回，銀行信用風險下最嚴重可損失全部本金。</p><p class="rankwhy" data-i18n="r3Why"><b>續排第三的原因：</b>人民幣匯率區間較窄，須先確認匯率觀點、資金年期，並完成適當性評估，故維持第三位。</p></div></div>
 </div>
-<p class="src" data-i18n="lcNote">LC（信用證）只供佔約5–10%的現有LC客戶按實際需要跟進，不列為主打，亦不向一般客戶推介。本頁不涉及貸款產品。</p>
+<p class="src" data-i18n="lcNote">LC（信用證）只供現有 LC 客戶（約佔客戶總數5–10%）按實際需要跟進，不列為主打，亦不向一般客戶推介。本頁不涉及貸款產品。</p>
 <details><summary data-i18n="insGuideH">儲蓄保險主推特色（長期分紅儲蓄人壽）</summary>
-<div data-i18n="insGuideP"><p><b>定位：</b>長期分紅儲蓄人壽，把家庭與傳承資金與業務資金分開，作長期累積與保障。</p><ul><li><b>保費期靈活：</b>一筆過／3／5／10／15 年，按現金流選擇；先確認不影響公司營運與家人生活。</li><li><b>累積結構：</b>保證現金價值＋非保證終期紅利；非保證部分視乎分紅表現，<b>並非保證</b>。</li><li><b>靈活提取、無須退保：</b>繳清保費後，可安排定期非保證收入（月派／年派，可暫停、之後再開始），或鎖定終期紅利提取，配合家庭開支與退休現金流。</li><li><b>健康預支：</b>指定危疾及精神疾病預支保障，可鎖定高達 100% 終期紅利（附條款）。</li><li><b>貨幣彈性：</b>7 種保單貨幣可選，第 3 個保單周年日起可轉換保單貨幣，配合子女升學、移民或海外生活安排。</li><li><b>傳承彈性：</b>第 1 個保單周年日起可更改受保人，靈活延續保障與傳承安排（附條款）。</li><li><b>身故賠償：</b>保證現金價值加終期紅利，或已繳保費總額，取較高者（附條件）。</li></ul><p><b>合規必須說明：</b>非保證紅利及收入不作保證；屬長期承諾，提早退保可能損失本金；所有特色、資格與金額以正式計劃文件及條款為準。</p></div>
+<div data-i18n="insGuideP"><p><b>定位：</b>長期分紅儲蓄人壽，將家庭及傳承資金與業務資金分開，作長期累積與保障。</p><ul><li><b>保費期靈活：</b>一次繳付／3／5／10／15 年，按現金流選擇；先確認不影響公司營運與家人生活。</li><li><b>累積結構：</b>保證現金價值＋非保證終期紅利；非保證部分視乎分紅表現，<b>並非保證</b>。</li><li><b>靈活提取、無須退保：</b>繳清保費後，可安排定期非保證收入（按月／按年派發，可暫停後重新開始），或鎖定終期紅利提取，配合家庭開支與退休現金流。</li><li><b>健康預支：</b>指定危疾及精神疾病預支保障，可鎖定最高達終期紅利的100%（附條款）。</li><li><b>貨幣彈性：</b>7 種保單貨幣可選，第 3 個保單周年日起可轉換保單貨幣，配合子女升學、移民或海外生活安排。</li><li><b>傳承彈性：</b>第 1 個保單周年日起可更改受保人，靈活延續保障與傳承安排（附條款）。</li><li><b>身故賠償：</b>保證現金價值加終期紅利，或已繳保費總額，以較高者為準（附條件）。</li></ul><p><b>合規必須說明：</b>非保證紅利及收入不作保證；屬長期承諾，提早退保可能損失本金；所有特色、資格與金額以正式計劃文件及條款為準。</p></div>
 </details>
 <details><summary data-i18n="sipGuideH">SIP 五種機制</summary>
 <div data-i18n="sipGuideP"></div>
 </details>
 
 <h2 id="talk" data-i18n="talkH">30 秒話術（結論先行）</h2>
-<p class="sub" data-i18n="talkSub">每逢星期一至五早上按金融市場更新</p>
-<div class="marketbox"><span class="tag" data-i18n="talkMarketTag">今日市場切入 · 2026年12月24日</span><p data-i18n="talkMarket">您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金年期內無須動用才按匯率看法考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。</p></div>
+<p class="sub" data-i18n="talkSub">每逢星期一至五早上按金融市場情況更新</p>
+<div class="marketbox"><span class="tag" data-i18n="talkMarketTag">今日市場切入 · 2026年12月24日</span><p data-i18n="talkMarket">您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金在年期內無須動用，方可按匯率觀點考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。</p></div>
 <details open><summary data-i18n="t1H">存款</summary>
-<p class="script" data-i18n="t1P">「您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，利率處於高位。市場參考美元12個月定期存款年利率3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。如該筆閒置資金短期無須動用，可先按收款貨幣與所需年期鎖定定期存款利率，我可先為您試算利息金額，決定完全由您掌握。」</p>
+<p class="script" data-i18n="t1P">「您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，利率處於高位。市場參考美元12個月定期存款年利率3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。如該筆閒置資金在短期內無須動用，可先按收款貨幣與所需年期鎖定定期存款利率，我可先為您試算利息金額，決定完全由您掌握。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary data-i18n="t2H">儲蓄保險</summary>
-<p class="script" data-i18n="t2P">「您為公司與家人付出許多，也值得為家人預留一份安心。業務資金與家庭資金宜分開：這類長期分紅儲蓄人壽，保費期可選一筆過或 3／5／10／15 年，累積保證現金價值加非保證終期紅利；繳清保費後，無須退保也可安排月派或年派的定期非保證收入，可暫停再開始，亦可鎖定終期紅利提取。另有 7 種保單貨幣、第 3 個保單周年日起可轉換，第 1 個周年日起可更改受保人，方便傳承。須說明非保證部分並非保證，提早退保可能損失本金，一切以正式文件為準；年期與金額慢慢商討，最重要不影響公司現金流。」</p>
+<p class="script" data-i18n="t2P">「您為公司與家人付出許多，也值得為家人預留一份安心。業務資金與家庭資金宜分開：這類長期分紅儲蓄人壽，保費期可選一次繳付或 3／5／10／15 年，累積保證現金價值加非保證終期紅利；繳清保費後，無須退保也可安排按月或按年派發的定期非保證收入，可暫停後重新開始，亦可鎖定終期紅利提取。另有 7 種保單貨幣、第 3 個保單周年日起可轉換，第 1 個周年日起可更改受保人，方便傳承。須說明非保證部分並非保證，提早退保可能損失本金，一切以正式文件為準；年期與金額可從容商討，最重要的是不影響公司現金流。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary data-i18n="t3H">SIP（貨幣掛鈎）</summary>
-<p class="script" data-i18n="t3P">「您好，近來業務與家人一切安好嗎？人民幣即期匯率為每美元6.7047，交易區間6.7038至6.7079，區間較窄。先確認該筆閒置資金於年期內無須動用，再按匯率看法分流機制：重視穩妥選 Fixed Rate Currency，接受兌換貨幣選 Dual Currency，預期區間橫行選 Double No Touch，看升幅選 Performance，看方向選 Bullish / Bearish。須說明回報有上限、不可提早贖回，並涉及銀行信用風險，最嚴重可損失全部本金，一切以交易條款書（Termsheet）為準；我先陪您逐個情景試算，您理解安心再決定。」</p>
+<p class="script" data-i18n="t3P">「您好，近來業務與家人一切安好嗎？人民幣即期匯率為每美元6.7047，交易區間6.7038至6.7079，區間較窄。先確認該筆閒置資金於年期內無須動用，再按匯率觀點分流至合適機制：重視穩妥者可選 Fixed Rate Currency，接受貨幣兌換者可選 Dual Currency，預期區間橫行者可選 Double No Touch，看升幅者可選 Performance，看方向者可選 Bullish / Bearish。須說明回報有上限、不可提早贖回，並涉及銀行信用風險，最嚴重可損失全部本金，一切以交易條款書（Termsheet）為準；我可先陪您逐一試算不同情景，待您充分理解並感到安心後再作決定。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 <details><summary data-i18n="t4H">新客戶開戶（內地企業主來港）</summary>
-<p class="script" data-i18n="t4P">「歡迎您來港開展業務，初到新環境，事務繁多，辛苦了。開戶之後，我會先陪您把三方面安頓好：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。先處理結算與存款安排，待業務運作順暢、您與家人都適應下來，再慢慢商討長期配置，無須一次決定所有事項。」</p>
+<p class="script" data-i18n="t4P">「歡迎您來港開展業務，初到新環境，事務繁多，辛苦了。開戶之後，我會先陪您處理好三方面：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。先處理結算與存款安排，待業務運作順暢、您與家人都適應下來，再從容商討長期配置，無須在一次會面中決定所有事項。」</p>
 <button class="ghost" data-copy data-i18n="copy">複製話術</button></details>
 
 <h2 id="icebreaker" data-i18n="iceH">新客戶破冰話術</h2>
-<p class="sub" data-i18n="iceSub">選擇客戶類型，即時生成切入話術建議 · 每逢星期一至五早上按金融市場更新</p>
+<p class="sub" data-i18n="iceSub">選擇客戶類型，即可生成切入話術建議 · 每逢星期一至五早上按金融市場情況更新</p>
 <div class="ice">
 <div class="icegrid">
 <div>
 <p class="segq" data-i18n="iceQ1">客戶風格</p>
 <div class="seg" role="group" aria-label="style">
-<button type="button" data-ice="style" data-val="g" aria-pressed="true"><b data-i18n="iceG">貼地</b><span data-i18n="iceGd">日常生意例子</span></button>
-<button type="button" data-ice="style" data-val="v" aria-pressed="false"><b data-i18n="iceV">離地</b><span data-i18n="iceVd">宏觀格局角度</span></button>
+<button type="button" data-ice="style" data-val="g" aria-pressed="true"><b data-i18n="iceG">貼地</b><span data-i18n="iceGd">以日常業務為例</span></button>
+<button type="button" data-ice="style" data-val="v" aria-pressed="false"><b data-i18n="iceV">離地</b><span data-i18n="iceVd">從宏觀格局切入</span></button>
 </div>
 </div>
 <div>
 <p class="segq" data-i18n="iceQ2">決策偏好</p>
 <div class="seg" role="group" aria-label="preference">
 <button type="button" data-ice="pref" data-val="n" aria-pressed="true"><b data-i18n="iceN">喜歡看數字</b><span data-i18n="iceNd">具體利率與金額</span></button>
-<button type="button" data-ice="pref" data-val="f" aria-pressed="false"><b data-i18n="iceF">看感覺</b><span data-i18n="iceFd">安心、傳承與關係</span></button>
+<button type="button" data-ice="pref" data-val="f" aria-pressed="false"><b data-i18n="iceF">看感覺</b><span data-i18n="iceFd">重視安心、傳承與關係</span></button>
 </div>
 </div>
 <div>
@@ -603,30 +604,30 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <button class="ghost" data-copy data-copy-market="1" data-i18n="copyIce">複製話術</button>
 </div>
 <div class="icenext"><h3 data-i18n="iceNextH">下一步如何接續</h3><p id="iceNext"></p></div>
-<p class="src" data-i18n="iceNote">話術為切入建議，利率與產品條款以正式報價及產品文件為準；長線儲蓄保險的非保證紅利及收入不作保證，提早退保可能損失本金；貨幣掛鈎 SIP 涉及銀行信用風險、不可提早贖回。</p>
+<p class="src" data-i18n="iceNote">以上話術僅為切入建議，利率與產品條款以正式報價及產品文件為準；長線儲蓄保險的非保證紅利及收入不作保證，提早退保可能損失本金；貨幣掛鈎 SIP 涉及銀行信用風險、不可提早贖回。</p>
 </div>
 </div>
 
-<h2 id="segment" data-i18n="segH">客群打法</h2>
+<h2 id="segment" data-i18n="segH">客群策略</h2>
 <div class="grid grid3">
-<div class="card"><h3 style="margin:0 0 6px" data-i18n="s1H">內地企業主來港開設公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s1P">先處理開戶、結算、匯率與閒置資金停泊；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討長期分紅儲蓄人壽：7 種保單貨幣、第 3 個保單周年日起可轉換，配合跨境家庭安排；第 1 個周年日起可更改受保人作傳承，繳清保費後可安排定期非保證收入；非保證不作保證，提早退保可能損失本金。有閒置資金、接受匯率觀點，才按需要介紹貨幣掛鈎 SIP。</p></div>
-<div class="card"><h3 style="margin:0 0 6px" data-i18n="s2H">香港企業主</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s2P">熟悉市場、重視效率：直接提供利率與到期安排，定期存款分段配合發薪、租金及報稅時間表。長期家庭資金可商討分紅儲蓄人壽：保費期一筆過／3／5／10／15 年，繳清保費後可靈活提取月派／年派定期非保證收入（可暫停再開始），無須退保；非保證不作保證，正式文件為準。</p></div>
-<div class="card"><h3 style="margin:0 0 6px" data-i18n="s3H">貿易客戶（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s3P">以結算存款與匯率安排為主；如有真實貿易需要才提及 LC，文件與條款以正式審批為準。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s1H">內地企業主來港開設公司</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s1P">先處理開戶、結算、匯率與閒置資金安排；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討長期分紅儲蓄人壽：7 種保單貨幣、第 3 個保單周年日起可轉換，配合跨境家庭安排；第 1 個周年日起可更改受保人作傳承，繳清保費後可安排定期非保證收入；非保證不作保證，提早退保可能損失本金。如客戶持有閒置資金並對匯率有明確觀點，才按需要介紹貨幣掛鈎 SIP。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s2H">香港企業主</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s2P">熟悉市場、重視效率：直接提供利率及到期安排，定期存款分段安排，以配合發薪、租金及報稅時間。長期家庭資金可商討分紅儲蓄人壽：保費期一次繳付／3／5／10／15 年，繳清保費後可靈活提取按月／按年派發的定期非保證收入（可暫停後重新開始），無須退保；非保證不作保證，一切以正式文件為準。</p></div>
+<div class="card"><h3 style="margin:0 0 6px" data-i18n="s3H">貿易客戶（少數）</h3><p style="color:var(--mut);margin:0;font-size:13.5px" data-i18n="s3P">以結算存款與匯率安排為主；僅在有實際貿易需要時才提及 LC，文件與條款以正式審批為準。</p></div>
 </div>
 
 <h2 id="goods" data-i18n="goodsH">國際貿易貨品現況</h2>
-<p class="sub" data-i18n="goodsSub">共八類，點按貨品展開國際市場走勢與寒暄開場白；名稱旁標籤顯示有利／受挫／中性 · 每逢星期一至五早上更新</p>
+<p class="sub" data-i18n="goodsSub">共八類，按貨品名稱可展開國際市場走勢與寒暄開場白；名稱旁標籤顯示有利／受挫／中性 · 每逢星期一至五早上更新</p>
 <div id="goodsList"></div>
 <p class="src" data-i18n="goodsSrc">走勢更新：2026年12月24日，綜合公開行業數據與報道；每逢星期一至五早上隨晨會一併更新。資料只供寒暄參考，並非投資建議。</p>
 
-<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「選股推介」位置靠後（貿易貨品之後、計算工具之前），版面較細、預設摺埋（不記住摺疊狀態，每次開啟均摺埋），不可改為預設展開或放大版面。每日依前一個交易日美股及港股收市與最近消息重新挑選美股4隻、港股4隻（可保留或更換股份，但必須按當日收市與消息判斷，不可照抄舊名單充數）：更新下方 JS 的 STOCKS（繁簡兩版同步），每隻包括名稱、代號、標籤（tag：'buy'=單買為主、'eln'=股票掛鈎為主、'both'=兩者皆宜）、收市價 px、升跌 chg 與 dir（'up'/'dn'，顏色跟隨紅升綠跌／綠升紅跌切換）、消息與走勢 news、揀選理由 why（須寫清為何適合單買／股票掛鈎／兩者，例如波幅、流動性、派息、是否願意接貨）、風險 risk、來源連結 src（srcN 標明日期）。收市價、升跌與消息必須經搜尋核實並標明日期與來源，不可估計或作價；假期休市時用最近一個交易日收市並在 stocksSub 寫明日期。同步更新 stocksSub 的收市日期、stocksSrc 來源說明與 stocksUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步。合規提醒 stocksWarn（只供內部參考、非投資建議、股票掛鈎有敲入／實物交收風險、不保證回報）必須保留，不可刪減；不可承諾回報或使用「穩賺」等字眼。 -->
+<!-- 每日自動更新（星期一至五早上，隨晨會／市場報價一併刷新）：「選股推介」位置靠後（貿易貨品之後、計算工具之前），版面較小、預設收起（不記住摺疊狀態，每次開啟均收起），不可改為預設展開或放大版面。每日按前一個交易日美股及港股收市與最近消息重新挑選美股4隻、港股4隻（可保留或更換股份，但必須按當日收市與消息判斷，不可照抄舊名單）：更新下方 JS 的 STOCKS（繁簡兩版同步），每隻包括名稱、代號、標籤（tag：'buy'=單買為主、'eln'=股票掛鈎為主、'both'=兩者皆宜）、收市價 px、升跌 chg 與 dir（'up'/'dn'，顏色跟隨紅升綠跌／綠升紅跌切換）、消息與走勢 news、挑選理由 why（須清楚說明為何適合單買／股票掛鈎／兩者，例如波幅、流動性、派息、是否願意持有股份）、風險 risk、來源連結 src（srcN 標明日期）。收市價、升跌與消息必須經搜尋核實並標明日期與來源，不可估計或虛構價格；假期休市時使用最近一個交易日收市價，並在 stocksSub 寫明日期。同步更新 stocksSub 的收市日期、stocksSrc 來源說明與 stocksUpdated 最後更新時間（香港時間，實際更新時間），繁簡同步。合規提醒 stocksWarn（只供內部參考、非投資建議、股票掛鈎有敲入／實物交收風險、不保證回報）必須保留，不可刪減；不可承諾回報或使用「穩賺」等表述。 -->
 <h2 id="stocks" class="briefhead stockhead"><button type="button" id="stocksToggle" aria-expanded="false" aria-controls="stocksBody"><span data-i18n="stocksH">選股推介（美股／港股）</span><span class="briefchevwrap"><span class="brieflabel" id="stocksToggleLabel">展開</span><span class="briefchev" aria-hidden="true"><span class="briefchevicon">▾</span></span></span></button></h2>
 <div id="stocksBody" hidden>
-<p class="sub" data-i18n="stocksSub">依2026年12月23日收市及最近消息挑選：美股4隻、港股4隻，標籤標明適合單買、股票掛鈎或兩者皆宜；點按每隻右邊小箭嘴展開詳情與原因 · 每逢星期一至五早上更新</p>
+<p class="sub" data-i18n="stocksSub">按2026年12月23日收市及最近消息挑選：美股4隻、港股4隻，標籤標明適合單買、股票掛鈎或兩者皆宜；按每隻股份右側的小箭頭展開詳情及挑選原因 · 每逢星期一至五早上更新</p>
 <p class="lastupd" data-i18n="stocksUpdated">最後更新：2026年12月24日 09:11（香港時間）</p>
 <div id="stocksList"></div>
-<p class="src" data-i18n="stocksSrc">來源：美股2026年12月23日收市（新華社英文版、Business Times等報道，標普500升0.82%收報7,378.44點）；港股2026年12月23日收市（香港01、信報、經濟通等報道，恒指升1.63%收報22,593點）；中國移動股息率／市盈率為12月23日市場數據。股價為收市價，向客戶介紹前須再核對即時報價。</p>
-<div class="stockwarn" data-i18n="stocksWarn"><b>合規提醒：</b>本欄只供內部參考，並非投資建議、要約或招攬，亦不保證回報；向客戶介紹前須完成適當性評估，並以正式產品文件為準。股票掛鈎產品並非存款：回報有上限，股價跌穿敲入價／行使價可能以實物交收股份（接貨），最嚴重可損失全部本金，並涉及發行人信用風險及不可提早贖回等條款，客戶須本身願意持有該股份才可考慮。</div>
+<p class="src" data-i18n="stocksSrc">來源：美股2026年12月23日收市（新華社英文版、Business Times等媒體報道，標準普爾500指數上升0.82%收報7,378.44點）；港股2026年12月23日收市（香港01、信報、經濟通等媒體報道，恒生指數上升1.63%收報22,593點）；中國移動股息率／市盈率為12月23日市場數據。股價為收市價，向客戶介紹前須再核對即時報價。</p>
+<div class="stockwarn" data-i18n="stocksWarn"><b>合規提醒：</b>本欄只供內部參考，並非投資建議、要約或招攬，亦不保證回報；向客戶介紹前須完成適當性評估，並以正式產品文件為準。股票掛鈎產品並非存款：回報有上限，股價跌至敲入價／行使價或以下，可能以實物交收股份，最嚴重可損失全部本金，並涉及發行人信用風險及不可提早贖回等條款，客戶本身須願意持有該股份，方可考慮。</div>
 </div>
 
 <h2 id="calc" data-i18n="calcH">計算工具（即時試算）</h2>
@@ -661,10 +662,10 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 <div id="fSpot"><label data-i18n="sipSpotFxLabel">定價日即期匯率（假設）</label><input id="sSpotFx" type="number" inputmode="decimal" value="7.85" step="any" min="0"></div>
 <div id="fRange" hidden><label data-i18n="sipLowFxLabel">最低行使匯率</label><input id="sLowFx" type="number" inputmode="decimal" value="7.70" step="any" min="0"></div>
 <div id="fRange2" hidden><label data-i18n="sipHighFxLabel">最高行使匯率</label><input id="sHighFx" type="number" inputmode="decimal" value="7.90" step="any" min="0"></div>
-<div id="fTouched" hidden><label data-i18n="sipTouchedLabel">觀察期內曾否穿出區間（假設）</label><select id="sTouched"><option value="no" data-i18n="sipTouchedNo">未曾穿出（保持在區間內）</option><option value="yes" data-i18n="sipTouchedYes">曾經穿出區間</option></select></div>
+<div id="fTouched" hidden><label data-i18n="sipTouchedLabel">觀察期內曾否突破區間（假設）</label><select id="sTouched"><option value="no" data-i18n="sipTouchedNo">未曾突破（全程保持於區間內）</option><option value="yes" data-i18n="sipTouchedYes">曾突破區間</option></select></div>
 </div>
 <div class="out" id="sOut"></div>
-<p class="src" data-i18n="sipNote">簡化情景估算，並非產品條款：利息按年率 × 年期估算（Performance 按參與升幅公式），Dual Currency 兌換後估值按定價日即期匯率折算，實際匯率報價方式、觀察期、替代貨幣／強制贖回及銀行信用風險，以交易條款書（Termsheet）為準。報價受市場波動影響；不可提早贖回，最嚴重可損失全部本金。</p>
+<p class="src" data-i18n="sipNote">簡化情景試算，並非產品條款：利息按年率 × 年期估算（Performance 按參與升幅公式），Dual Currency 兌換後估值按定價日即期匯率折算，實際匯率報價方式、觀察期、替代貨幣／強制贖回及銀行信用風險，以交易條款書（Termsheet）為準。報價受市場波動影響；不可提早贖回，最嚴重可損失全部本金。</p>
 </details>
 
 <h2 id="ftp" data-l2="ftpH"></h2>
@@ -747,14 +748,14 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 
 <h2 id="compliance" data-i18n="compH">合規提醒</h2>
 <div class="warn">
-<p style="margin:0 0 8px" data-i18n="comp1"><b>先說明清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則有平盤損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。</p>
+<p style="margin:0 0 8px" data-i18n="comp1"><b>先清楚說明，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證回報，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則可能蒙受提早終止損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。</p>
 <p style="margin:0" data-i18n="comp2">不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。</p>
 </div>
 
 <footer>
-<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月24日 09:11（香港時間）。「今日晨會」、話術、貿易貨品走勢、選股推介、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；選股推介依前一個交易日收市及最近消息挑選，只供內部參考、並非投資建議；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
+<p data-i18n="footer">本頁為分享版策略摘要，內容更新時間：2026年12月24日 09:23（香港時間）。「今日晨會」、話術、貿易貨品走勢、選股推介、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場情況更新；選股推介按前一個交易日收市及最近消息挑選，只供內部參考、並非投資建議；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文所列連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。</p>
 <p class="internalnotice footnotice" data-l2="internalOnly">本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。</p>
-<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月24日 09:11（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
+<button type="button" class="badgebtn footbadge" id="histBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="histOverlay"><span data-i18n="badge">分享版 · 內容更新：2026年12月24日 09:23（香港時間）</span><span class="histhint" data-i18n="histBtn">更新歷史 ▾</span></button>
 </footer>
 </div>
 <button type="button" class="totop" id="toTopBtn" aria-label="返回頁頂" title="返回頁頂"><span aria-hidden="true">↑</span></button>
@@ -797,274 +798,274 @@ button.danger:hover{background:#111;border-color:var(--goldbright);color:#e6c877
 var T={
 hant:{
 title:'大中華區 Liabilities RM 策略（分享版）',
-badge:'分享版 · 內容更新：2026年12月24日 09:11（香港時間）',
-histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'重新整理',topLabel:'返回頁頂',
+badge:'分享版 · 內容更新：2026年12月24日 09:23（香港時間）',
+histBtn:'更新歷史 ▾',histH:'更新歷史',histSub:'由新至舊列出本頁過往更新',histClose:'關閉 ✕',refreshLabel:'刷新',topLabel:'返回頁頂',
 h1:'大中華區 Liabilities RM 策略',
-intro:'面向來港開設公司的內地企業主，以及香港企業主的商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內可完整表達。',
-navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navFx:'貨幣走勢',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群打法',navGoods:'貿易貨品',navStocks:'選股推介',navCalc:'計算工具',navCompliance:'合規提醒',
+intro:'服務對象為來港開設公司的內地企業主及香港企業主商業賬戶客戶：先做好存款安排，再規劃長期配置。結論先行，30 秒內即可完整說明。',
+navBrief:'今日晨會',navMarket:'市場報價',navRates:'關鍵利率',navFx:'貨幣走勢',navPush:'近期主打',navTalk:'30 秒話術',navIce:'破冰話術',navSegment:'客群策略',navGoods:'貿易貨品',navStocks:'選股推介',navCalc:'計算工具',navCompliance:'合規提醒',
 briefH:'今日晨會',briefExpand:'展開',briefCollapse:'收起',briefSub:'2026年12月24日（星期四）· 每逢星期一至五早上更新 · 以12月23日收市報價及關鍵利率為準',briefUpdated:'最後更新：2026年12月24日 08:24（香港時間）',
 briefTag:'今日重點',briefHeadline:'利率處於高位，先鎖定定期存款，再規劃長期閒置資金',
 briefDetail:'聯邦基金利率目標區間4.00–4.25%、香港金管局基本利率4.50%、1個月HIBOR 4.152%、內地LPR 1年期3.00%／5年期以上3.50%。人民幣即期匯率為每美元6.7047，交易區間6.7038至6.7079。市場參考美元12個月定期存款年利率3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。',
 briefOrderH:'今日主打次序',
 briefO1:'<b>存款</b><span class="gstatus flat">— 持平</span> — 先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際以銀行最新公佈為準（香港基本利率4.50%、1個月HIBOR 4.152%，存款可即時按年期鎖定利率，續排第一）',
-briefO2:'<b>儲蓄保險</b><span class="gstatus flat">— 持平</span> — 長期分紅儲蓄人壽：商討退休收入、傳承與跨幣種安排，非保證回報不保證（長期需要適合在鎖定存款利率後商討，續排第二）',
+briefO2:'<b>儲蓄保險</b><span class="gstatus flat">— 持平</span> — 長期分紅儲蓄人壽：商討退休收入、傳承與跨幣種安排，非保證回報並非保證（長期配置宜於鎖定存款利率後商討，續排第二）',
 briefO3:'<b>SIP</b><span class="gstatus flat">— 持平</span> — 貨幣掛鈎；只向年期內無須動用閒置資金的客戶按匯率看法分流機制，先試算、後決定（人民幣匯率區間較窄，須先確認匯率看法、年期與合適性，續排第三）',
 briefFollowH:'今日跟進重點',
 briefF1:'<b>到期存款與閒置資金：</b>今日致電持有到期存款或閒置資金的企業主，詢問收款貨幣與可用年期，並試算定期存款利息。',
-briefF2:'<b>退休收入與傳承：</b>今日跟進關注退休收入或傳承的企業主，詢問保費期、提取收入、保單貨幣轉換或更改受保人需要；非保證回報不保證，正式文件為準。',
+briefF2:'<b>退休收入與傳承：</b>今日跟進關注退休收入或傳承的企業主，詢問保費期、提取收入、保單貨幣轉換或更改受保人需要；非保證回報並非保證，一切以正式文件為準。',
 briefF3:'<b>貨幣掛鈎安排：</b>今日只跟進年期內無須動用閒置資金的客戶，確認匯率看法後按需要分流貨幣掛鈎機制，並取得正式報價；回報有上限、不可提早贖回。',
 briefScript:'「您好，近來業務與家人一切安好嗎？今日利率重點為聯邦基金利率目標區間4.00–4.25%、香港金管局基本利率4.50%及1個月HIBOR 4.152%。建議先按資金年期鎖定定期存款利率，其次商討儲蓄保險長期安排，決定由您掌握。」',
 copyBrief:'複製開場白',
-marketH:'市場報價',marketUpdated:'最後更新：2026年12月24日 08:24（香港時間）',marketSub:'2026年12月23日收市／最新報價 · 恒指·盈富基金（2800.HK）、中國大盤股ETF（FXI）、標普500 ETF（SPY）、金價ETF（GLD）',
+marketH:'市場報價',marketUpdated:'最後更新：2026年12月24日 08:24（香港時間）',marketSub:'2026年12月23日收市／最新報價 · 恒生指數 · 盈富基金（2800.HK）、中國大盤股ETF（FXI）、標準普爾500指數 ETF（SPY）、金價ETF（GLD）',
 udLabel:'升跌顏色',udRed:'<span class="swr">▲</span> 紅升 <span class="swg">▼</span> 綠跌',udGreen:'<span class="swg">▲</span> 綠升 <span class="swr">▼</span> 紅跌',
-qHsi:'恒指 · 盈富基金（2800.HK）',qCsi:'中國大盤股 ETF（FXI）',qSpx:'標普500 ETF（SPY）',qGold:'金價 ETF（GLD）',
-marketSrc:'來源：2026年12月24日早上市場簡報報價（2026年12月23日收市／最新）：恒指·盈富基金2800.HK、中國大盤股ETF FXI、標普500 ETF SPY、金價ETF GLD。四項均錄得升幅；對客戶的表達方式：利率處於高位，先按年期鎖定定期存款，再規劃長期閒置資金。',
-ratesH:'關鍵利率',ratesUpdated:'最後更新：2026年12月24日 08:24（香港時間）',ratesSub:'截至2026年12月23日（LPR為12月21日公佈）· 點按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈',
+qHsi:'恒生指數 · 盈富基金（2800.HK）',qCsi:'中國大盤股 ETF（FXI）',qSpx:'標準普爾500指數 ETF（SPY）',qGold:'金價 ETF（GLD）',
+marketSrc:'來源：2026年12月24日早上市場簡報報價（2026年12月23日收市／最新）：恒生指數 · 盈富基金2800.HK、中國大盤股ETF FXI、標準普爾500指數 ETF SPY、金價ETF GLD。四項均錄得升幅；與客戶溝通時可表述為：利率處於高位，先按年期鎖定定期存款，再規劃長期閒置資金。',
+ratesH:'關鍵利率',ratesUpdated:'最後更新：2026年12月24日 08:24（香港時間）',ratesSub:'截至2026年12月23日（LPR為12月21日公佈）· 按每項利率可展開過往紀錄 · 每逢星期一至五早上隨市場報價一併更新 · 向客戶介紹前再核對銀行最新公佈',
 krFedN:'美國聯邦基金利率（目標區間）',krFedD:'目標區間，截至2026年12月23日（FRED）',
-krHkmaN:'香港金管局基本利率',krHkmaD:'截至2026年12月23日（金管局公佈）；12月10日上調後維持4.50%',
+krHkmaN:'香港金管局基本利率',krHkmaD:'截至2026年12月23日（金管局公佈）；自12月10日上調後維持4.50%',
 krHiborN:'1 個月 HIBOR（港元拆息）',krHiborD:'12月23日定盤4.152%；前一日為4.208%（金管局）',
-krLprN:'內地 LPR（貸款市場報價利率）',krLpr1:'1 年期',krLpr5:'5 年期以上',krLprD:'12月21日公佈，兩期限連續19個月保持不變（全國銀行間同業拆借中心）',
+krLprN:'內地 LPR（貸款市場報價利率）',krLpr1:'1 年期',krLpr5:'5 年期以上',krLprD:'12月21日公佈，兩個期限連續19個月保持不變（全國銀行間同業拆借中心）',
 krHistHint:'過往紀錄',
 krFedHist:'<ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.00–4.25%</b><span class="rhc rhflat">— 現行目標區間（調整生效日）</span></li><li><span class="rhd">2026年9月17日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2025年12月11日</span><b>3.50–3.75%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2025年10月30日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2025年9月18日</span><b>4.00–4.25%</b><span class="rhc rhflat">— 調整生效日</span></li><li><span class="rhd">2024年12月19日</span><b>4.25–4.50%</b><span class="rhc rhflat">— 調整生效日</span></li></ul><p class="rhnote">日期為調整生效日；來源：FRED 聯邦基金目標區間，截至2026年12月23日。</p>',
-krHkmaHist:'<ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上調0.25厘</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上調</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2024年12月19日</span><b>4.75%</b><span class="rhc rhdn">▼ 下調</span></li></ul><p class="rhnote">金管局公佈，截至2026年12月23日維持4.50%。</p>',
-krHiborHist:'<ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b>4.152%</b><span class="rhc rhdn">▼ −5.6基點</span></li><li><span class="rhd">2026年12月22日</span><b>4.208%</b><span class="rhc rhup">▲ +19.8基點</span></li><li><span class="rhd">2026年12月21日</span><b>4.010%</b><span class="rhc rhup">▲ +8.8基點</span></li><li><span class="rhd">2026年12月18日</span><b>3.922%</b><span class="rhc rhup">▲ +15.4基點</span></li><li><span class="rhd">2026年12月17日</span><b>3.768%</b><span class="rhc rhup">▲ +3.9基點</span></li><li><span class="rhd">2026年12月16日</span><b>3.730%</b><span class="rhc rhdn">▼ −1.5基點</span></li><li><span class="rhd">2026年12月15日</span><b>3.745%</b><span class="rhc rhflat">— 定盤</span></li></ul><p class="rhnote">金管局每日貨幣統計；升跌與前一交易日比較。</p>',
+krHkmaHist:'<ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上調0.25個百分點</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上調</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下調</span></li><li><span class="rhd">2024年12月19日</span><b>4.75%</b><span class="rhc rhdn">▼ 下調</span></li></ul><p class="rhnote">金管局公佈，截至2026年12月23日維持4.50%。</p>',
+krHiborHist:'<ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b>4.152%</b><span class="rhc rhdn">▼ −5.6基點</span></li><li><span class="rhd">2026年12月22日</span><b>4.208%</b><span class="rhc rhup">▲ +19.8基點</span></li><li><span class="rhd">2026年12月21日</span><b>4.010%</b><span class="rhc rhup">▲ +8.8基點</span></li><li><span class="rhd">2026年12月18日</span><b>3.922%</b><span class="rhc rhup">▲ +15.4基點</span></li><li><span class="rhd">2026年12月17日</span><b>3.768%</b><span class="rhc rhup">▲ +3.9基點</span></li><li><span class="rhd">2026年12月16日</span><b>3.730%</b><span class="rhc rhdn">▼ −1.5基點</span></li><li><span class="rhd">2026年12月15日</span><b>3.745%</b><span class="rhc rhflat">— 無變動</span></li></ul><p class="rhnote">金管局每日貨幣統計；升跌與前一交易日比較。</p>',
 krLprHist:'<ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年7月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年6月22日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li><li><span class="rhd">2026年5月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不變</span></li></ul><p class="rhnote">全國銀行間同業拆借中心公佈；2026年12月21日公佈，連續19個月保持不變。</p>',
 krRmTag:'RM 切入 · 存款定價／鎖息時機',
-krRm:'香港基本利率4.50%、1個月HIBOR 4.152%，利率處於高位：先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準；其後再規劃長期閒置資金。人民幣即期匯率每美元6.7047、區間6.7038至6.7079，區間較窄，年期內無須動用閒置資金才按匯率看法考慮貨幣掛鈎機制。',
+krRm:'香港基本利率4.50%、1個月HIBOR 4.152%，利率處於高位：先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準；其後再規劃長期閒置資金。人民幣即期匯率為每美元6.7047，區間為6.7038至6.7079；由於區間較窄，只宜在年期內無須動用閒置資金時，才按匯率觀點考慮貨幣掛鈎機制。',
 ratesSrc:'來源：<a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,DFEDTARL" target="_blank" rel="noopener">FRED 聯邦基金目標區間（截至12月23日）</a>、<a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=1500&sortby=end_of_date&sortorder=desc&fields=end_of_date,disc_win_base_rate,hibor_fixing_1m" target="_blank" rel="noopener">香港金管局每日貨幣統計（基本利率／1個月HIBOR，12月23日）</a>、<a href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis?lang=CN" target="_blank" rel="noopener">全國銀行間同業拆借中心 LPR 公佈（12月21日）</a>。',
 fxH:'主要貨幣走勢圖',fxUpdated:'最後更新：2026年12月24日 08:28（香港時間）',
-fxSub:'2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 圖例預設顯示今日數據（最新一日對上一交易日的百分比與匯率）；匯率後標示結合今日與過去三個月方向：同升走強、同跌走弱、今日升而三個月跌回升、今日跌而三個月升回落，近乎零持平。點按貨幣名稱旁箭嘴展開過去三個月百分比與指數；點按貨幣名稱突出單一貨幣，拖動圖表查看逐日指數',
+fxSub:'2026年9月24日至12月23日（過去三個月）· 以美元為基準指數化，起點＝100，線上升代表該貨幣兌美元升值 · 圖例預設顯示今日數據（最新一日對上一交易日的百分比與匯率）；匯率後標示結合今日與過去三個月方向：兩者同升為走強、同跌為走弱；今日升而三個月跌為回升，今日跌而三個月升為回落；近乎零則為持平。按貨幣名稱旁的箭頭，可展開過去三個月百分比與指數；按貨幣名稱可突出顯示單一貨幣，拖動圖表可查看逐日指數。',
 fxRmTag:'RM 切入 · 貨幣選擇',fxChgLabel:'三個月',fxTodayLabel:'今日',fxPast3mLabel:'過去三個月',fxIndexLabel:'指數',fxExpandLabel:'展開過去三個月數據',fxCollapseLabel:'收起過去三個月數據',fxBaseLabel:'USD · 基準線',fxStrong:'走強',fxWeak:'走弱',fxRebound:'回升',fxPullback:'回落',fxFlat:'持平',
 fxRmTpl:'過去三個月兌美元最強為{s}（{sp}），最弱為{w}（{wp}）；美元為100基準線，港元因聯繫匯率貼近美元。',
-fxRmTail:'與客戶商討存款貨幣或貨幣掛鈎 SIP 時，利率與匯率須一併考慮：匯率變動可以抵銷甚至超過息差。先確認客戶的結算貨幣與用錢時間，再談貨幣選擇與匯率觀點；SIP 回報有上限、不可提早贖回，風險須先說明。',
+fxRmTail:'與客戶商討存款貨幣或貨幣掛鈎 SIP 時，利率與匯率須一併考慮：匯率變動可以抵銷甚至超過息差。先確認客戶的結算貨幣與資金運用時間，再商討貨幣選擇與匯率觀點；SIP 回報有上限、不可提早贖回，風險須先說明。',
 fxSrc:'來源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">歐洲央行每日參考匯率</a>（經 Frankfurter 取得）；最新為2026年12月23日參考匯率。指數按各貨幣兌美元匯率計算，並以2026年9月24日為100。資料只供參考，並不構成投資建議，實際兌換價以銀行正式報價為準。',
-pushH:'近期主打產品',pushSub:'按照目前市況排序：存款 → 儲蓄保險 → SIP（升跌為與上一日排行的比較）',
+pushH:'近期主打產品',pushSub:'按目前市況排序：存款 → 儲蓄保險 → SIP（升跌標示代表與上一日排名的比較）',
 r1H:'存款<span class="gstatus flat">— 持平</span>',
 r1P:'先按收款貨幣與資金年期鎖定定期存款利率，市場參考美元12個月3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。',
-r1Why:'<b>為何續排第一：</b>香港基本利率4.50%、1個月HIBOR 4.152%，存款可即時按年期鎖定利率，故維持第一位。',
+r1Why:'<b>續排第一的原因：</b>香港基本利率4.50%、1個月HIBOR 4.152%，存款可即時按年期鎖定利率，故維持第一位。',
 r2H:'儲蓄保險<span class="gstatus flat">— 持平</span>',
-r2P:'長期分紅儲蓄人壽適合規劃退休收入、傳承與跨幣種需要；保證現金價值與非保證終期紅利須分開說明，非保證回報不保證，提早退保可能損失本金。',
-r2Why:'<b>為何續排第二：</b>長期收入、傳承及跨幣種需要適合在鎖定存款利率後商討，故維持第二位。',
+r2P:'長期分紅儲蓄人壽適合用於規劃退休收入、傳承及跨幣種需要；保證現金價值與非保證終期紅利須分開說明，非保證回報並非保證，提早退保可能損失本金。',
+r2Why:'<b>續排第二的原因：</b>長期收入、傳承及跨幣種配置宜於鎖定存款利率後商討，故維持第二位。',
 r3H:'SIP<span class="gstatus flat">— 持平</span>',
-r3P:'貨幣掛鈎安排按需要分流機制：重視穩妥選 Fixed Rate Currency，接受兌換貨幣選 Dual Currency，預期匯率區間橫行選 Double No Touch，看升幅選 Performance，看方向選 Bullish / Bearish。只適合年期內無須動用閒置資金的客戶；回報有上限、不可提早贖回，銀行信用風險下最嚴重可損失全部本金。',
-r3Why:'<b>為何續排第三：</b>人民幣匯率區間較窄，須先確認匯率看法、資金年期及合適性評估，故維持第三位。',
-lcNote:'LC（信用證）只供佔約5–10%的現有LC客戶按實際需要跟進，不列為主打，亦不向一般客戶推介。本頁不涉及貸款產品。',
+r3P:'貨幣掛鈎安排按其匯率觀點分流至合適機制：重視穩妥選 Fixed Rate Currency，接受兌換貨幣選 Dual Currency，預期匯率區間橫行選 Double No Touch，看升幅選 Performance，看方向選 Bullish / Bearish。只適合年期內無須動用閒置資金的客戶；回報有上限、不可提早贖回，銀行信用風險下最嚴重可損失全部本金。',
+r3Why:'<b>續排第三的原因：</b>人民幣匯率區間較窄，須先確認匯率觀點、資金年期，並完成適當性評估，故維持第三位。',
+lcNote:'LC（信用證）只供現有 LC 客戶（約佔客戶總數5–10%）按實際需要跟進，不列為主打，亦不向一般客戶推介。本頁不涉及貸款產品。',
 insGuideH:'儲蓄保險主推特色（長期分紅儲蓄人壽）',
-insGuideP:'<p><b>定位：</b>長期分紅儲蓄人壽，把家庭與傳承資金與業務資金分開，作長期累積與保障。</p><ul><li><b>保費期靈活：</b>一筆過／3／5／10／15 年，按現金流選擇；先確認不影響公司營運與家人生活。</li><li><b>累積結構：</b>保證現金價值＋非保證終期紅利；非保證部分視乎分紅表現，<b>並非保證</b>。</li><li><b>靈活提取、無須退保：</b>繳清保費後，可安排定期非保證收入（月派／年派，可暫停、之後再開始），或鎖定終期紅利提取，配合家庭開支與退休現金流。</li><li><b>健康預支：</b>指定危疾及精神疾病預支保障，可鎖定高達 100% 終期紅利（附條款）。</li><li><b>貨幣彈性：</b>7 種保單貨幣可選，第 3 個保單周年日起可轉換保單貨幣，配合子女升學、移民或海外生活安排。</li><li><b>傳承彈性：</b>第 1 個保單周年日起可更改受保人，靈活延續保障與傳承安排（附條款）。</li><li><b>身故賠償：</b>保證現金價值加終期紅利，或已繳保費總額，取較高者（附條件）。</li></ul><p><b>合規必須說明：</b>非保證紅利及收入不作保證；屬長期承諾，提早退保可能損失本金；所有特色、資格與金額以正式計劃文件及條款為準。</p>',
+insGuideP:'<p><b>定位：</b>長期分紅儲蓄人壽，將家庭及傳承資金與業務資金分開，作長期累積與保障。</p><ul><li><b>保費期靈活：</b>一次繳付／3／5／10／15 年，按現金流選擇；先確認不影響公司營運與家人生活。</li><li><b>累積結構：</b>保證現金價值＋非保證終期紅利；非保證部分視乎分紅表現，<b>並非保證</b>。</li><li><b>靈活提取、無須退保：</b>繳清保費後，可安排定期非保證收入（按月／按年派發，可暫停後重新開始），或鎖定終期紅利提取，配合家庭開支與退休現金流。</li><li><b>健康預支：</b>指定危疾及精神疾病預支保障，可鎖定最高達終期紅利的100%（附條款）。</li><li><b>貨幣彈性：</b>7 種保單貨幣可選，第 3 個保單周年日起可轉換保單貨幣，配合子女升學、移民或海外生活安排。</li><li><b>傳承彈性：</b>第 1 個保單周年日起可更改受保人，靈活延續保障與傳承安排（附條款）。</li><li><b>身故賠償：</b>保證現金價值加終期紅利，或已繳保費總額，以較高者為準（附條件）。</li></ul><p><b>合規必須說明：</b>非保證紅利及收入不作保證；屬長期承諾，提早退保可能損失本金；所有特色、資格與金額以正式計劃文件及條款為準。</p>',
 sipGuideH:'SIP 五種機制',
-sipGuideP:'<p>SIP 結合存款與投資性質，利息取決於掛鈎貨幣匯率表現；到期一般取回 100% 本金加協定利息（Dual Currency 到期可能兌換貨幣，見下文）。</p><ul><li><b>Fixed Rate Currency：</b>到期取回 100% 本金＋協定利息，利息＝回報率＋投資貨幣與掛鈎貨幣之匯率差異，回報高於同金額、同年期傳統存款。適合穩健、想鎖定利息的客戶。如涉及人民幣，須留意替代貨幣／強制贖回風險，強制贖回金額可能遠低於本金，最壞情況可為零。</li><li><b>Dual Currency：</b>定價日即期匯率 ≥ 行使匯率，以投資貨幣取回本金＋利息；低於行使匯率，全部本金＋利息按行使匯率兌換成掛鈎貨幣，兌換後金額可能低於本金。適合本身接受持有掛鈎貨幣的客戶。</li><li><b>Double No Touch：</b>觀察期內匯率保持於最低至最高行使匯率區間內，獲高利息；曾經穿出區間，只獲低利息；本金全數取回。適合預期匯率區間橫行的客戶。</li><li><b>Performance：</b>定價日即期匯率 &gt; 行使匯率，取回本金＋參與升幅（本金 × 升幅 × 參與率）；≤ 行使匯率，零利息，本金全數取回。</li><li><b>Bullish / Bearish：</b>看漲或看跌方向達標獲高利息，未達標獲低利息，本金全數取回。</li></ul><p><b>共通風險，必須說明：</b>回報有上限（最高以利息金額為限）；不可提早贖回或終止，否則有平盤損失、無法取回 100% 投資金額；涉及銀行信用風險，銀行無力償還或未能履行付款責任時，可能一無所獲並損失全部本金；報價受市場波動影響，一切以交易條款書（Termsheet）為準。</p>',
+sipGuideP:'<p>SIP 結合存款及投資特點，利息取決於掛鈎貨幣的匯率表現；到期時一般可取回 100% 本金加協定利息（Dual Currency 到期可能兌換貨幣，見下文）。</p><ul><li><b>Fixed Rate Currency：</b>到期取回 100% 本金＋協定利息，利息＝回報率＋投資貨幣與掛鈎貨幣之匯率差異，回報高於同金額、同年期傳統存款。適合穩健、希望鎖定利息的客戶。如涉及人民幣，須留意替代貨幣／強制贖回風險，強制贖回金額可能遠低於本金，最嚴重情況下可為零。</li><li><b>Dual Currency：</b>定價日即期匯率 ≥ 行使匯率，以投資貨幣取回本金＋利息；低於行使匯率，全部本金＋利息按行使匯率兌換成掛鈎貨幣，兌換後金額可能低於本金。適合本身接受持有掛鈎貨幣的客戶。</li><li><b>Double No Touch：</b>觀察期內匯率保持於最低至最高行使匯率區間內，獲高利息；曾突破區間，則只獲低利息，本金全數取回。適合預期匯率區間橫行的客戶。</li><li><b>Performance：</b>定價日即期匯率 &gt; 行使匯率，取回本金＋參與升幅（本金 × 升幅 × 參與率）；≤ 行使匯率，零利息，本金全數取回。</li><li><b>Bullish / Bearish：</b>看漲或看跌方向達標獲高利息，未達標獲低利息，本金全數取回。</li></ul><p><b>共通風險，必須說明：</b>回報有上限（最高以利息金額為限）；不可提早贖回或終止，否則可能蒙受提早終止損失、無法取回 100% 投資金額；涉及銀行信用風險，銀行無力償還或未能履行付款責任時，可能無法收回任何金額並損失全部本金；報價受市場波動影響，一切以交易條款書（Termsheet）為準。</p>',
 
 talkH:'30 秒話術（結論先行）',t1H:'存款',t2H:'儲蓄保險',t3H:'SIP（貨幣掛鈎）',t4H:'新客戶開戶（內地企業主來港）',copy:'複製話術',copied:'已複製 ✓',
-t1P:'「您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，利率處於高位。市場參考美元12個月定期存款年利率3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。如該筆閒置資金短期無須動用，可先按收款貨幣與所需年期鎖定定期存款利率，我可先為您試算利息金額，決定完全由您掌握。」',
-t2P:'「您為公司與家人付出許多，也值得為家人預留一份安心。業務資金與家庭資金宜分開：這類長期分紅儲蓄人壽，保費期可選一筆過或 3／5／10／15 年，累積保證現金價值加非保證終期紅利；繳清保費後，無須退保也可安排月派或年派的定期非保證收入，可暫停再開始，亦可鎖定終期紅利提取。另有 7 種保單貨幣、第 3 個保單周年日起可轉換，第 1 個周年日起可更改受保人，方便傳承。須說明非保證部分並非保證，提早退保可能損失本金，一切以正式文件為準；年期與金額慢慢商討，最重要不影響公司現金流。」',
-t3P:'「您好，近來業務與家人一切安好嗎？人民幣即期匯率為每美元6.7047，交易區間6.7038至6.7079，區間較窄。先確認該筆閒置資金於年期內無須動用，再按匯率看法分流機制：重視穩妥選 Fixed Rate Currency，接受兌換貨幣選 Dual Currency，預期區間橫行選 Double No Touch，看升幅選 Performance，看方向選 Bullish / Bearish。須說明回報有上限、不可提早贖回，並涉及銀行信用風險，最嚴重可損失全部本金，一切以交易條款書（Termsheet）為準；我先陪您逐個情景試算，您理解安心再決定。」',
-t4P:'「歡迎您來港開展業務，初到新環境，事務繁多，辛苦了。開戶之後，我會先陪您把三方面安頓好：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。先處理結算與存款安排，待業務運作順暢、您與家人都適應下來，再慢慢商討長期配置，無須一次決定所有事項。」',
-iceH:'新客戶破冰話術',iceSub:'選擇客戶類型，即時生成切入話術建議 · 每逢星期一至五早上按金融市場更新',
-iceQ1:'客戶風格',iceG:'貼地',iceGd:'日常生意例子',iceV:'離地',iceVd:'宏觀格局角度',
-iceQ2:'決策偏好',iceN:'喜歡看數字',iceNd:'具體利率與金額',iceF:'看感覺',iceFd:'安心、傳承與關係',
+t1P:'「您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，利率處於高位。市場參考美元12個月定期存款年利率3.40%、港元12個月3.10%，實際利率以銀行最新公佈為準。如該筆閒置資金在短期內無須動用，可先按收款貨幣與所需年期鎖定定期存款利率，我可先為您試算利息金額，決定完全由您掌握。」',
+t2P:'「您為公司與家人付出許多，也值得為家人預留一份安心。業務資金與家庭資金宜分開：這類長期分紅儲蓄人壽，保費期可選一次繳付或 3／5／10／15 年，累積保證現金價值加非保證終期紅利；繳清保費後，無須退保也可安排按月或按年派發的定期非保證收入，可暫停後重新開始，亦可鎖定終期紅利提取。另有 7 種保單貨幣、第 3 個保單周年日起可轉換，第 1 個周年日起可更改受保人，方便傳承。須說明非保證部分並非保證，提早退保可能損失本金，一切以正式文件為準；年期與金額可從容商討，最重要的是不影響公司現金流。」',
+t3P:'「您好，近來業務與家人一切安好嗎？人民幣即期匯率為每美元6.7047，交易區間6.7038至6.7079，區間較窄。先確認該筆閒置資金於年期內無須動用，再按匯率觀點分流至合適機制：重視穩妥者可選 Fixed Rate Currency，接受貨幣兌換者可選 Dual Currency，預期區間橫行者可選 Double No Touch，看升幅者可選 Performance，看方向者可選 Bullish / Bearish。須說明回報有上限、不可提早贖回，並涉及銀行信用風險，最嚴重可損失全部本金，一切以交易條款書（Termsheet）為準；我可先陪您逐一試算不同情景，待您充分理解並感到安心後再作決定。」',
+t4P:'「歡迎您來港開展業務，初到新環境，事務繁多，辛苦了。開戶之後，我會先陪您處理好三方面：收付款是否順暢、匯率如何計算、閒置資金能否獲得利息。先處理結算與存款安排，待業務運作順暢、您與家人都適應下來，再從容商討長期配置，無須在一次會面中決定所有事項。」',
+iceH:'新客戶破冰話術',iceSub:'選擇客戶類型，即可生成切入話術建議 · 每逢星期一至五早上按金融市場情況更新',
+iceQ1:'客戶風格',iceG:'貼地',iceGd:'以日常業務為例',iceV:'離地',iceVd:'從宏觀格局切入',
+iceQ2:'決策偏好',iceN:'喜歡看數字',iceNd:'具體利率與金額',iceF:'看感覺',iceFd:'重視安心、傳承與關係',
 iceQ3:'產品方向',iceS:'短線產品',iceSd:'定期存款／貨幣掛鈎 SIP 方向',iceL:'長線產品',iceLd:'儲蓄保險方向',
 iceNextH:'下一步如何接續',copyIce:'複製話術',
-iceNote:'話術為切入建議，利率與產品條款以正式報價及產品文件為準；長線儲蓄保險的非保證紅利及收入不作保證，提早退保可能損失本金；貨幣掛鈎 SIP 涉及銀行信用風險、不可提早贖回。',
-segH:'客群打法',s1H:'內地企業主來港開設公司',
-s1P:'先處理開戶、結算、匯率與閒置資金停泊；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討長期分紅儲蓄人壽：7 種保單貨幣、第 3 個保單周年日起可轉換，配合跨境家庭安排；第 1 個周年日起可更改受保人作傳承，繳清保費後可安排定期非保證收入；非保證不作保證，提早退保可能損失本金。有閒置資金、接受匯率觀點，才按需要介紹貨幣掛鈎 SIP。',
-s2H:'香港企業主',s2P:'熟悉市場、重視效率：直接提供利率與到期安排，定期存款分段配合發薪、租金及報稅時間表。長期家庭資金可商討分紅儲蓄人壽：保費期一筆過／3／5／10／15 年，繳清保費後可靈活提取月派／年派定期非保證收入（可暫停再開始），無須退保；非保證不作保證，正式文件為準。',
-s3H:'貿易客戶（少數）',s3P:'以結算存款與匯率安排為主；如有真實貿易需要才提及 LC，文件與條款以正式審批為準。',
-goodsH:'國際貿易貨品現況',goodsSub:'共八類，點按貨品展開國際市場走勢與寒暄開場白；名稱旁標籤顯示有利／受挫／中性 · 每逢星期一至五早上更新',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
-stocksH:'選股推介（美股／港股）',stocksSub:'依2026年12月23日收市及最近消息挑選：美股4隻、港股4隻，標籤標明適合單買、股票掛鈎或兩者皆宜；點按每隻右邊小箭嘴展開詳情與原因 · 每逢星期一至五早上更新',stocksUpdated:'最後更新：2026年12月24日 09:11（香港時間）',
+iceNote:'以上話術僅為切入建議，利率與產品條款以正式報價及產品文件為準；長線儲蓄保險的非保證紅利及收入不作保證，提早退保可能損失本金；貨幣掛鈎 SIP 涉及銀行信用風險、不可提早贖回。',
+segH:'客群策略',s1H:'內地企業主來港開設公司',
+s1P:'先處理開戶、結算、匯率與閒置資金安排；表達簡潔、結論先行，避免一次介紹過多產品。建立信任後，再商討長期分紅儲蓄人壽：7 種保單貨幣、第 3 個保單周年日起可轉換，配合跨境家庭安排；第 1 個周年日起可更改受保人作傳承，繳清保費後可安排定期非保證收入；非保證不作保證，提早退保可能損失本金。如客戶持有閒置資金並對匯率有明確觀點，才按需要介紹貨幣掛鈎 SIP。',
+s2H:'香港企業主',s2P:'熟悉市場、重視效率：直接提供利率及到期安排，定期存款分段安排，以配合發薪、租金及報稅時間。長期家庭資金可商討分紅儲蓄人壽：保費期一次繳付／3／5／10／15 年，繳清保費後可靈活提取按月／按年派發的定期非保證收入（可暫停後重新開始），無須退保；非保證不作保證，一切以正式文件為準。',
+s3H:'貿易客戶（少數）',s3P:'以結算存款與匯率安排為主；僅在有實際貿易需要時才提及 LC，文件與條款以正式審批為準。',
+goodsH:'國際貿易貨品現況',goodsSub:'共八類，按貨品名稱可展開國際市場走勢與寒暄開場白；名稱旁標籤顯示有利／受挫／中性 · 每逢星期一至五早上更新',gCol1:'貨品',gCol2:'現況',gCol3:'RM 切入',
+stocksH:'選股推介（美股／港股）',stocksSub:'按2026年12月23日收市及最近消息挑選：美股4隻、港股4隻，標籤標明適合單買、股票掛鈎或兩者皆宜；按每隻股份右側的小箭頭展開詳情及挑選原因 · 每逢星期一至五早上更新',stocksUpdated:'最後更新：2026年12月24日 09:11（香港時間）',
 stockUsH:'美股（2026年12月23日收市）',stockHkH:'港股（2026年12月23日收市）',tagBuy:'單買為主',tagEln:'股票掛鈎為主',tagBoth:'兩者皆宜',
-stockNewsH:'消息與走勢',stockWhyH:'揀選理由（單買／股票掛鈎）',stockRiskH:'風險提示',
-stocksSrc:'來源：美股2026年12月23日收市（新華社英文版、Business Times等報道，標普500升0.82%收報7,378.44點）；港股2026年12月23日收市（香港01、信報、經濟通等報道，恒指升1.63%收報22,593點）；中國移動股息率／市盈率為12月23日市場數據。股價為收市價，向客戶介紹前須再核對即時報價。',
-stocksWarn:'<b>合規提醒：</b>本欄只供內部參考，並非投資建議、要約或招攬，亦不保證回報；向客戶介紹前須完成適當性評估，並以正式產品文件為準。股票掛鈎產品並非存款：回報有上限，股價跌穿敲入價／行使價可能以實物交收股份（接貨），最嚴重可損失全部本金，並涉及發行人信用風險及不可提早贖回等條款，客戶須本身願意持有該股份才可考慮。',
-g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span>',g1R:'詢問庫存與收款期，閒置資金不宜鎖定過長',
+stockNewsH:'消息與走勢',stockWhyH:'挑選理由（單買／股票掛鈎）',stockRiskH:'風險提示',
+stocksSrc:'來源：美股2026年12月23日收市（新華社英文版、Business Times等媒體報道，標準普爾500指數上升0.82%收報7,378.44點）；港股2026年12月23日收市（香港01、信報、經濟通等媒體報道，恒生指數上升1.63%收報22,593點）；中國移動股息率／市盈率為12月23日市場數據。股價為收市價，向客戶介紹前須再核對即時報價。',
+stocksWarn:'<b>合規提醒：</b>本欄只供內部參考，並非投資建議、要約或招攬，亦不保證回報；向客戶介紹前須完成適當性評估，並以正式產品文件為準。股票掛鈎產品並非存款：回報有上限，股價跌至敲入價／行使價或以下，可能以實物交收股份，最嚴重可損失全部本金，並涉及發行人信用風險及不可提早贖回等條款，客戶本身須願意持有該股份，方可考慮。',
+g1H:'IC／半導體',g1P:'出口管制消息令晶片股受壓，訂單與價格波動較大 <span class="tag">留意</span>',g1R:'詢問庫存與收款期，閒置資金不宜作過長年期鎖定',
 g2H:'衣物／紡織',g2P:'傳統訂單穩定，毛利受匯率與運費影響',g2R:'結算貨幣與匯率安排',
-g3H:'消費電子',g3P:'新產品周期帶動出貨，年末旺季後回落',g3R:'旺季收款停泊於定期存款',
+g3H:'消費電子',g3P:'新產品周期帶動出貨，年末旺季後回落',g3R:'旺季收款可存放於定期存款',
 g4H:'新能源',g4P:'光伏、電池、電動車產業鏈競爭激烈，價格戰持續',g4R:'現金流保持保守，以存款為基礎',
 g5H:'機械設備',g5P:'訂單周期長、金額大，分期收款',g5R:'分段定期存款配合收款時間',
 g6H:'日用消費品',g6P:'需求平穩、周轉快速，量大而毛利較薄',g6R:'結算效率與賬戶利率',
 calcH:'計算工具（即時試算）',depH:'定期存款試算',principal:'本金',annualRate:'年利率 %',tenor:'年期（月）',currency:'貨幣',
 depNote:'簡單利息估算，未計手續費、稅項及提早贖回條款；實際利率以銀行正式報價為準。',
-sipH:'SIP 情景試算（貨幣掛鈎）',sipTypeLabel:'產品',sipType1:'Fixed Rate Currency',sipType2:'Dual Currency',sipType5:'Double No Touch',sipType3:'Performance',sipType4:'Bullish / Bearish',sipPrincipal:'本金（USD）',sipHighLabel:'回報率／高利息 %（年率）',sipFxDiffLabel:'匯率差異 %（年率，試算假設）',sipLowLabel:'低利息 %（年率）',sipPartLabel:'參與率 %',sipDirLabel:'方向',sipBull:'看漲',sipBear:'看跌',sipStrikeFxLabel:'行使匯率',sipSpotFxLabel:'定價日即期匯率（假設）',sipLowFxLabel:'最低行使匯率',sipHighFxLabel:'最高行使匯率',sipTouchedLabel:'觀察期內曾否穿出區間（假設）',sipTouchedNo:'未曾穿出（保持在區間內）',sipTouchedYes:'曾經穿出區間',
-sipNote:'簡化情景估算，並非產品條款：利息按年率 × 年期估算（Performance 按參與升幅公式），Dual Currency 兌換後估值按定價日即期匯率折算，實際匯率報價方式、觀察期、替代貨幣／強制贖回及銀行信用風險，以交易條款書（Termsheet）為準。報價受市場波動影響；不可提早贖回，最嚴重可損失全部本金。',
+sipH:'SIP 情景試算（貨幣掛鈎）',sipTypeLabel:'產品',sipType1:'Fixed Rate Currency',sipType2:'Dual Currency',sipType5:'Double No Touch',sipType3:'Performance',sipType4:'Bullish / Bearish',sipPrincipal:'本金（USD）',sipHighLabel:'回報率／高利息 %（年率）',sipFxDiffLabel:'匯率差異 %（年率，試算假設）',sipLowLabel:'低利息 %（年率）',sipPartLabel:'參與率 %',sipDirLabel:'方向',sipBull:'看漲',sipBear:'看跌',sipStrikeFxLabel:'行使匯率',sipSpotFxLabel:'定價日即期匯率（假設）',sipLowFxLabel:'最低行使匯率',sipHighFxLabel:'最高行使匯率',sipTouchedLabel:'觀察期內曾否突破區間（假設）',sipTouchedNo:'未曾突破（全程保持於區間內）',sipTouchedYes:'曾突破區間',
+sipNote:'簡化情景試算，並非產品條款：利息按年率 × 年期估算（Performance 按參與升幅公式），Dual Currency 兌換後估值按定價日即期匯率折算，實際匯率報價方式、觀察期、替代貨幣／強制贖回及銀行信用風險，以交易條款書（Termsheet）為準。報價受市場波動影響；不可提早贖回，最嚴重可損失全部本金。',
 compH:'合規提醒',
-comp1:'<b>先說明清楚，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則有平盤損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。',
+comp1:'<b>先清楚說明，再作推介：</b>存款受存款保障計劃保障（上限以計劃為準）；儲蓄保險屬長期承諾：非保證終期紅利及定期非保證收入不應表述為保證回報，提早退保可能損失本金，靈活提取、貨幣轉換、更改受保人、指定危疾／精神疾病預支及身故賠償均附條件，以正式計劃文件為準；貨幣掛鈎 SIP 並非存款：回報有上限、不可提早贖回或終止（否則可能蒙受提早終止損失），涉及銀行信用風險（最嚴重可損失全部本金）、匯率風險及人民幣替代貨幣／強制贖回風險，報價受市場波動影響，只適合理解條款、接受匯率觀點的客戶，一切以交易條款書（Termsheet）為準。',
 comp2:'不應承諾回報，亦不應使用「穩賺」等字眼；所有產品以正式產品文件、條款細則及適當性評估為準。',
-footer:'本頁為分享版策略摘要，內容更新時間：2026年12月24日 09:11（香港時間）。「今日晨會」、話術、貿易貨品走勢、選股推介、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場更新；選股推介依前一個交易日收市及最近消息挑選，只供內部參考、並非投資建議；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
-talkSub:'每逢星期一至五早上按金融市場更新',talkMarketTag:'今日市場切入 · 2026年12月24日',
-talkMarket:'您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金年期內無須動用才按匯率看法考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。',
+footer:'本頁為分享版策略摘要，內容更新時間：2026年12月24日 09:23（香港時間）。「今日晨會」、話術、貿易貨品走勢、選股推介、關鍵利率與主要貨幣走勢每逢星期一至五早上按金融市場情況更新；選股推介按前一個交易日收市及最近消息挑選，只供內部參考、並非投資建議；市場報價為2026年12月23日收市／最新數據，關鍵利率截至2026年12月23日（LPR為12月21日公佈），主要貨幣走勢為過去三個月兌美元指數（歐洲央行參考匯率，最新12月23日），來源見上文所列連結；資料只供參考，並不構成投資建議、要約或招攬，產品詳情以正式產品文件為準。',
+talkSub:'每逢星期一至五早上按金融市場情況更新',talkMarketTag:'今日市場切入 · 2026年12月24日',
+talkMarket:'您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金在年期內無須動用，方可按匯率觀點考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。',
 goodsTrendH:'國際市場走勢',goodsChatH:'寒暄開場白',goodsRmH:'RM 切入角度',
 stUp:'▲ 有利',stDn:'▼ 受挫',stFlat:'◆ 中性',
 goodsSrc:'走勢更新：2026年12月24日，綜合公開行業數據與報道；每逢星期一至五早上隨晨會一併更新。資料只供寒暄參考，並非投資建議。',
 depInterest:'預計利息',depTotal:'到期本利合計：',months:'個月',annualRateWord:'年利率',
-sipItem:'項目',sipAmount:'金額（USD）',sipInterest:'假設利息',sipPrincipalBack:'到期本金取回',sipConverted:'兌換後估值（按定價日即期折算）',sipTotalPnl:'到期合計／盈虧',
-sipSc1:'情景：Fixed Rate Currency，到期取回 100% 本金＋協定利息（回報率＋匯率差異）。如涉及人民幣，留意替代貨幣／強制贖回風險。',
+sipItem:'項目',sipAmount:'金額（USD）',sipInterest:'假設利息',sipPrincipalBack:'到期本金取回',sipConverted:'兌換後估值（按定價日即期匯率折算）',sipTotalPnl:'到期合計／盈虧',
+sipSc1:'情景：Fixed Rate Currency，到期取回 100% 本金＋協定利息（回報率＋匯率差異）。如涉及人民幣，須留意替代貨幣／強制贖回風險。',
 sipSc2a:'情景：Dual Currency，定價日即期匯率 ≥ 行使匯率，以投資貨幣取回本金＋利息。',
 sipSc2b:'情景：Dual Currency，定價日即期匯率低於行使匯率，全部本金＋利息按行使匯率兌換成掛鈎貨幣，兌換後估值可能低於本金。',
 sipSc3a:'情景：Performance，定價日即期匯率高於行使匯率，取回本金＋參與升幅。',
 sipSc3b:'情景：Performance，定價日即期匯率 ≤ 行使匯率，零利息，本金全數取回。',
 sipSc4a:'情景：Bullish / Bearish，方向達標，獲高利息，本金全數取回。',
 sipSc4b:'情景：Bullish / Bearish，方向未達標，獲低利息，本金全數取回。',
-sipSc5a:'情景：Double No Touch，觀察期內匯率保持區間內，獲高利息，本金全數取回。',
-sipSc5b:'情景：Double No Touch，觀察期內匯率曾穿出區間，獲低利息，本金全數取回。'
+sipSc5a:'情景：Double No Touch，觀察期內匯率保持於區間內，獲高利息，本金全數取回。',
+sipSc5b:'情景：Double No Touch，觀察期內匯率曾突破區間，獲低利息，本金全數取回。'
 },
 hans:{
 title:'大中华区 Liabilities RM 策略（分享版）',
-badge:'分享版 · 内容更新：2026年12月24日 09:11（香港时间）',
-histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页过往更新',histClose:'关闭 ✕',refreshLabel:'重新整理',topLabel:'返回页顶',
+badge:'分享版 · 内容更新：2026年12月24日 09:23（香港时间）',
+histBtn:'更新历史 ▾',histH:'更新历史',histSub:'由新至旧列出本页此前更新',histClose:'关闭 ✕',refreshLabel:'刷新',topLabel:'返回顶部',
 h1:'大中华区 Liabilities RM 策略',
-intro:'面向来港开公司的内地老板和香港老板的商业账户客户：先做好存款，再谈长期安排。结论先行，30 秒讲得完。',
-navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navFx:'货币走势',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群打法',navGoods:'贸易货品',navStocks:'选股推介',navCalc:'计算工具',navCompliance:'合规提醒',
+intro:'服务对象为来港开设公司的内地企业主及香港企业主商业账户客户：先做好存款安排，再规划长期配置。结论先行，30 秒内即可完整说明。',
+navBrief:'今日晨会',navMarket:'市场报价',navRates:'关键利率',navFx:'货币走势',navPush:'近期主打',navTalk:'30 秒话术',navIce:'破冰话术',navSegment:'客群策略',navGoods:'贸易商品',navStocks:'选股推荐',navCalc:'计算工具',navCompliance:'合规提醒',
 briefH:'今日晨会',briefExpand:'展开',briefCollapse:'收起',briefSub:'2026年12月24日（星期四）· 每周一至五早上更新 · 以12月23日收盘报价及关键利率为准',briefUpdated:'最后更新：2026年12月24日 08:24（香港时间）',
-briefTag:'今日 headline',briefHeadline:'利率处于高位，先锁定定期存款，再规划长期闲置资金',
+briefTag:'今日要点',briefHeadline:'利率处于高位，先锁定定期存款，再规划长期闲置资金',
 briefDetail:'联邦基金利率目标区间4.00–4.25%、香港金管局基本利率4.50%、1个月HIBOR 4.152%、内地LPR 1年期3.00%／5年期以上3.50%。人民币即期汇率为每美元6.7047，交易区间6.7038至6.7079。市场参考美元12个月定期存款年利率3.40%、港元12个月3.10%，实际利率以银行最新公布为准。',
 briefOrderH:'今日主打次序',
 briefO1:'<b>存款</b><span class="gstatus flat">— 持平</span> — 先按收款货币与资金期限锁定定期存款利率，市场参考美元12个月3.40%、港元12个月3.10%，实际以银行最新公布为准（香港基本利率4.50%、1个月HIBOR 4.152%，存款可即时按期限锁定利率，续排第一）',
-briefO2:'<b>储蓄保险</b><span class="gstatus flat">— 持平</span> — 长期分红储蓄人寿：商讨退休收入、传承与跨币种安排，非保证回报不保证（长期需要适合在锁定存款利率后商讨，续排第二）',
-briefO3:'<b>SIP</b><span class="gstatus flat">— 持平</span> — 货币挂钩；只向期限内无须动用闲置资金的客户按汇率看法分流机制，先试算、后决定（人民币汇率区间较窄，须先确认汇率看法、期限与合适性，续排第三）',
+briefO2:'<b>储蓄保险</b><span class="gstatus flat">— 持平</span> — 长期分红储蓄人寿：商讨退休收入、传承与跨币种安排，非保证回报并非保证（长期配置宜在锁定存款利率后商讨，续排第二）',
+briefO3:'<b>SIP</b><span class="gstatus flat">— 持平</span> — 货币挂钩；只向期限内无需动用闲置资金的客户按汇率看法分流机制，先测算、后决定（人民币汇率区间较窄，须先确认汇率看法、期限与适当性，续排第三）',
 briefFollowH:'今日跟进重点',
-briefF1:'<b>到期存款与闲置资金：</b>今日致电持有到期存款或闲置资金的企业主，询问收款货币与可用期限，并试算定期存款利息。',
-briefF2:'<b>退休收入与传承：</b>今日跟进关注退休收入或传承的企业主，询问保费期、提取收入、保单货币转换或更改受保人需要；非保证回报不保证，正式文件为准。',
-briefF3:'<b>货币挂钩安排：</b>今日只跟进期限内无须动用闲置资金的客户，确认汇率看法后按需要分流货币挂钩机制，并取得正式报价；回报有上限、不可提前赎回。',
+briefF1:'<b>到期存款与闲置资金：</b>今日致电持有到期存款或闲置资金的企业主，询问收款货币与可用期限，并测算定期存款利息。',
+briefF2:'<b>退休收入与传承：</b>今日跟进关注退休收入或传承的企业主，询问缴费期、提取收入、保单货币转换或变更被保险人的需要；非保证回报并非保证，一切以正式文件为准。',
+briefF3:'<b>货币挂钩安排：</b>今日只跟进期限内无需动用闲置资金的客户，确认汇率看法后按需要分流货币挂钩机制，并取得正式报价；回报有上限、不可提前赎回。',
 briefScript:'「您好，近来业务与家人一切安好吗？今日利率重点为联邦基金利率目标区间4.00–4.25%、香港金管局基本利率4.50%及1个月HIBOR 4.152%。建议先按资金期限锁定定期存款利率，其次商讨储蓄保险长期安排，决定由您掌握。」',
 copyBrief:'复制开场白',
-marketH:'市场报价',marketUpdated:'最后更新：2026年12月24日 08:24（香港时间）',marketSub:'2026年12月23日收盘／最新报价 · 恒指·盈富基金（2800.HK）、中国大盘股ETF（FXI）、标普500 ETF（SPY）、金价ETF（GLD）',
+marketH:'市场报价',marketUpdated:'最后更新：2026年12月24日 08:24（香港时间）',marketSub:'2026年12月23日收盘／最新报价 · 恒生指数 · 盈富基金（2800.HK）、中国大盘股ETF（FXI）、标准普尔500指数 ETF（SPY）、金价ETF（GLD）',
 udLabel:'涨跌颜色',udRed:'<span class="swr">▲</span> 红涨 <span class="swg">▼</span> 绿跌',udGreen:'<span class="swg">▲</span> 绿涨 <span class="swr">▼</span> 红跌',
-qHsi:'恒指 · 盈富基金（2800.HK）',qCsi:'中国大盘股 ETF（FXI）',qSpx:'标普500 ETF（SPY）',qGold:'金价 ETF（GLD）',
-marketSrc:'来源：2026年12月24日早上市场简报报价（2026年12月23日收盘／最新）：恒指·盈富基金2800.HK、中国大盘股ETF FXI、标普500 ETF SPY、金价ETF GLD。四项均录得升幅；对客户的表达方式：利率处于高位，先按期限锁定定期存款，再规划长期闲置资金。',
-ratesH:'关键利率',ratesUpdated:'最后更新：2026年12月24日 08:24（香港时间）',ratesSub:'截至2026年12月23日（LPR为12月21日公布）· 点按每项利率可展开过往记录 · 每周一至五早上随市场报价一并更新 · 向客户介绍前再核对银行最新公布',
+qHsi:'恒生指数 · 盈富基金（2800.HK）',qCsi:'中国大盘股 ETF（FXI）',qSpx:'标准普尔500指数 ETF（SPY）',qGold:'金价 ETF（GLD）',
+marketSrc:'来源：2026年12月24日早上市场简报报价（2026年12月23日收盘／最新）：恒生指数 · 盈富基金2800.HK、中国大盘股ETF FXI、标准普尔500指数 ETF SPY、金价ETF GLD。四项均录得涨幅；与客户沟通时可表述为：利率处于高位，先按期限锁定定期存款，再规划长期闲置资金。',
+ratesH:'关键利率',ratesUpdated:'最后更新：2026年12月24日 08:24（香港时间）',ratesSub:'截至2026年12月23日（LPR为12月21日公布）· 点击每项利率可展开历史记录 · 每周一至五早上随市场报价一并更新 · 向客户介绍前再核对银行最新公布',
 krFedN:'美国联邦基金利率（目标区间）',krFedD:'目标区间，截至2026年12月23日（FRED）',
-krHkmaN:'香港金管局基本利率',krHkmaD:'截至2026年12月23日（金管局公布）；12月10日上调后维持4.50%',
+krHkmaN:'香港金管局基本利率',krHkmaD:'截至2026年12月23日（金管局公布）；自12月10日上调后维持4.50%',
 krHiborN:'1 个月 HIBOR（港元拆息）',krHiborD:'12月23日定盘4.152%；前一日为4.208%（金管局）',
-krLprN:'内地 LPR（贷款市场报价利率）',krLpr1:'1 年期',krLpr5:'5 年期以上',krLprD:'12月21日公布，两期限连续19个月保持不变（全国银行间同业拆借中心）',
-krHistHint:'过往记录',
+krLprN:'内地 LPR（贷款市场报价利率）',krLpr1:'1 年期',krLpr5:'5 年期以上',krLprD:'12月21日公布，两个期限连续19个月保持不变（全国银行间同业拆借中心）',
+krHistHint:'历史记录',
 krFedHist:'<ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.00–4.25%</b><span class="rhc rhflat">— 现行目标区间（调整生效日）</span></li><li><span class="rhd">2026年9月17日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 调整生效日</span></li><li><span class="rhd">2025年12月11日</span><b>3.50–3.75%</b><span class="rhc rhflat">— 调整生效日</span></li><li><span class="rhd">2025年10月30日</span><b>3.75–4.00%</b><span class="rhc rhflat">— 调整生效日</span></li><li><span class="rhd">2025年9月18日</span><b>4.00–4.25%</b><span class="rhc rhflat">— 调整生效日</span></li><li><span class="rhd">2024年12月19日</span><b>4.25–4.50%</b><span class="rhc rhflat">— 调整生效日</span></li></ul><p class="rhnote">日期为调整生效日；来源：FRED 联邦基金目标区间，截至2026年12月23日。</p>',
-krHkmaHist:'<ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上调0.25厘</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上调</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下调</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下调</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下调</span></li><li><span class="rhd">2024年12月19日</span><b>4.75%</b><span class="rhc rhdn">▼ 下调</span></li></ul><p class="rhnote">金管局公布，截至2026年12月23日维持4.50%。</p>',
-krHiborHist:'<ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b>4.152%</b><span class="rhc rhdn">▼ −5.6基点</span></li><li><span class="rhd">2026年12月22日</span><b>4.208%</b><span class="rhc rhup">▲ +19.8基点</span></li><li><span class="rhd">2026年12月21日</span><b>4.010%</b><span class="rhc rhup">▲ +8.8基点</span></li><li><span class="rhd">2026年12月18日</span><b>3.922%</b><span class="rhc rhup">▲ +15.4基点</span></li><li><span class="rhd">2026年12月17日</span><b>3.768%</b><span class="rhc rhup">▲ +3.9基点</span></li><li><span class="rhd">2026年12月16日</span><b>3.730%</b><span class="rhc rhdn">▼ −1.5基点</span></li><li><span class="rhd">2026年12月15日</span><b>3.745%</b><span class="rhc rhflat">— 定盘</span></li></ul><p class="rhnote">金管局每日货币统计；升跌与前一交易日比较。</p>',
+krHkmaHist:'<ul class="rhlist"><li><span class="rhd">2026年12月10日</span><b>4.50%</b><span class="rhc rhup">▲ 上调0.25个百分点</span></li><li><span class="rhd">2026年9月17日</span><b>4.25%</b><span class="rhc rhup">▲ 上调</span></li><li><span class="rhd">2025年12月11日</span><b>4.00%</b><span class="rhc rhdn">▼ 下调</span></li><li><span class="rhd">2025年10月30日</span><b>4.25%</b><span class="rhc rhdn">▼ 下调</span></li><li><span class="rhd">2025年9月18日</span><b>4.50%</b><span class="rhc rhdn">▼ 下调</span></li><li><span class="rhd">2024年12月19日</span><b>4.75%</b><span class="rhc rhdn">▼ 下调</span></li></ul><p class="rhnote">金管局公布，截至2026年12月23日维持4.50%。</p>',
+krHiborHist:'<ul class="rhlist"><li><span class="rhd">2026年12月23日</span><b>4.152%</b><span class="rhc rhdn">▼ −5.6基点</span></li><li><span class="rhd">2026年12月22日</span><b>4.208%</b><span class="rhc rhup">▲ +19.8基点</span></li><li><span class="rhd">2026年12月21日</span><b>4.010%</b><span class="rhc rhup">▲ +8.8基点</span></li><li><span class="rhd">2026年12月18日</span><b>3.922%</b><span class="rhc rhup">▲ +15.4基点</span></li><li><span class="rhd">2026年12月17日</span><b>3.768%</b><span class="rhc rhup">▲ +3.9基点</span></li><li><span class="rhd">2026年12月16日</span><b>3.730%</b><span class="rhc rhdn">▼ −1.5基点</span></li><li><span class="rhd">2026年12月15日</span><b>3.745%</b><span class="rhc rhflat">— 无变动</span></li></ul><p class="rhnote">金管局每日货币统计；涨跌与前一交易日比较。</p>',
 krLprHist:'<ul class="rhlist"><li><span class="rhd">2026年12月21日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年11月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年10月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年9月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年8月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年7月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年6月22日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li><li><span class="rhd">2026年5月20日</span><b>1 年期 3.00%／5 年期以上 3.50%</b><span class="rhc rhflat">— 不变</span></li></ul><p class="rhnote">全国银行间同业拆借中心公布；2026年12月21日公布，连续19个月保持不变。</p>',
 krRmTag:'RM 切入 · 存款定价／锁息时机',
-krRm:'香港基本利率4.50%、1个月HIBOR 4.152%，利率处于高位：先按收款货币与资金期限锁定定期存款利率，市场参考美元12个月3.40%、港元12个月3.10%，实际利率以银行最新公布为准；其后再规划长期闲置资金。人民币即期汇率每美元6.7047、区间6.7038至6.7079，区间较窄，期限内无须动用闲置资金才按汇率看法考虑货币挂钩机制。',
+krRm:'香港基本利率4.50%、1个月HIBOR 4.152%，利率处于高位：先按收款货币与资金期限锁定定期存款利率，市场参考美元12个月3.40%、港元12个月3.10%，实际利率以银行最新公布为准；之后再规划长期闲置资金。人民币即期汇率为每美元6.7047，区间为6.7038至6.7079；由于区间较窄，仅当期限内无需动用闲置资金时，才按汇率观点考虑货币挂钩机制。',
 ratesSrc:'来源：<a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,DFEDTARL" target="_blank" rel="noopener">FRED 联邦基金目标区间（截至12月23日）</a>、<a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=1500&sortby=end_of_date&sortorder=desc&fields=end_of_date,disc_win_base_rate,hibor_fixing_1m" target="_blank" rel="noopener">香港金管局每日货币统计（基本利率／1个月HIBOR，12月23日）</a>、<a href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/LprHis?lang=CN" target="_blank" rel="noopener">全国银行间同业拆借中心 LPR 公布（12月21日）</a>。',
 fxH:'主要货币走势图',fxUpdated:'最后更新：2026年12月24日 08:28（香港时间）',
-fxSub:'2026年9月24日至12月23日（过去三个月）· 以美元为基准指数化，起点＝100，线上升代表该货币兑美元升值 · 图例预设显示今日数据（最新一日对上一交易日的百分比与汇率）；汇率后标示结合今日与过去三个月方向：同升走强、同跌走弱、今日升而三个月跌回升、今日跌而三个月升回落，近乎零持平。点按货币名称旁箭嘴展开过去三个月百分比与指数；点按货币名称突出单一货币，拖动图表查看逐日指数',
+fxSub:'2026年9月24日至12月23日（过去三个月）· 以美元为基准指数化，起点＝100，线上升代表该货币兑美元升值 · 图例默认显示今日数据（最新一日对上一交易日的百分比与汇率）；汇率后标示结合今日与过去三个月方向：两者同升为走强、同跌为走弱；今日升而三个月跌为回升，今日跌而三个月升为回落；近乎零则为持平。点击货币名称旁的箭头，可展开过去三个月百分比与指数；点击货币名称可突出显示单一货币，拖动图表可查看逐日指数。',
 fxRmTag:'RM 切入 · 货币选择',fxChgLabel:'三个月',fxTodayLabel:'今日',fxPast3mLabel:'过去三个月',fxIndexLabel:'指数',fxExpandLabel:'展开过去三个月数据',fxCollapseLabel:'收起过去三个月数据',fxBaseLabel:'USD · 基准线',fxStrong:'走强',fxWeak:'走弱',fxRebound:'回升',fxPullback:'回落',fxFlat:'持平',
 fxRmTpl:'过去三个月兑美元最强为{s}（{sp}），最弱为{w}（{wp}）；美元为100基准线，港元因联系汇率贴近美元。',
-fxRmTail:'与客户商讨存款货币或货币挂钩 SIP 时，利率与汇率须一并考虑：汇率变动可以抵销甚至超过息差。先确认客户的结算货币与用钱时间，再谈货币选择与汇率观点；SIP 回报有上限、不可提早赎回，风险须先说明。',
+fxRmTail:'与客户商讨存款货币或货币挂钩 SIP 时，利率与汇率须一并考虑：汇率变动可以抵销甚至超过息差。先确认客户的结算货币与资金使用时间，再商讨货币选择与汇率观点；SIP 回报有上限、不可提前赎回，风险须先说明。',
 fxSrc:'来源：<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行每日参考汇率</a>（经 Frankfurter 取得）；最新为2026年12月23日参考汇率。指数按各货币兑美元汇率计算，并以2026年9月24日为100。资料只供参考，并不构成投资建议，实际兑换价以银行正式报价为准。',
-pushH:'近期主打产品',pushSub:'按当前市况排序：存款 → 储蓄保险 → SIP（涨跌与上一日排行比较）',
+pushH:'近期主打产品',pushSub:'按当前市场情况排序：存款 → 储蓄保险 → SIP（涨跌标志代表与上一日排名的比较）',
 r1H:'存款<span class="gstatus flat">— 持平</span>',
 r1P:'先按收款货币与资金期限锁定定期存款利率，市场参考美元12个月3.40%、港元12个月3.10%，实际利率以银行最新公布为准。',
-r1Why:'<b>为何续排第一：</b>香港基本利率4.50%、1个月HIBOR 4.152%，存款可即时按期限锁定利率，故维持第一位。',
+r1Why:'<b>续排第一的原因：</b>香港基本利率4.50%、1个月HIBOR 4.152%，存款可即时按期限锁定利率，故维持第一位。',
 r2H:'储蓄保险<span class="gstatus flat">— 持平</span>',
-r2P:'长期分红储蓄人寿适合规划退休收入、传承与跨币种需要；保证现金价值与非保证终期红利须分开说明，非保证回报不保证，提前退保可能损失本金。',
-r2Why:'<b>为何续排第二：</b>长期收入、传承及跨币种需要适合在锁定存款利率后商讨，故维持第二位。',
+r2P:'长期分红储蓄人寿适合用于规划退休收入、传承及跨币种需要；保证现金价值与非保证终了红利须分开说明，非保证回报并非保证，提前退保可能损失本金。',
+r2Why:'<b>续排第二的原因：</b>长期收入、传承及跨币种配置宜在锁定存款利率后商讨，故维持第二位。',
 r3H:'SIP<span class="gstatus flat">— 持平</span>',
-r3P:'货币挂钩安排按需要分流机制：重视稳妥选 Fixed Rate Currency，接受兑换货币选 Dual Currency，预期汇率区间横行选 Double No Touch，看升幅选 Performance，看方向选 Bullish / Bearish。只适合期限内无须动用闲置资金的客户；回报有上限、不可提前赎回，银行信用风险下最严重可损失全部本金。',
-r3Why:'<b>为何续排第三：</b>人民币汇率区间较窄，须先确认汇率看法、资金期限及合适性评估，故维持第三位。',
-lcNote:'LC（信用证）只供占约5–10%的现有LC客户按实际需要跟进，不列为主打，亦不向一般客户推介。本页不涉及贷款产品。',
-insGuideH:'储蓄保险主推特色（长期分红储蓄人寿）',
-insGuideP:'<p><b>定位：</b>长期分红储蓄人寿，把家庭与传承资金同业务资金分开，作长期积累与保障。</p><ul><li><b>保费期灵活：</b>一次过／3／5／10／15 年，按现金流选择；先确认不影响公司营运与家人生活。</li><li><b>积累结构：</b>保证现金价值＋非保证终期红利；非保证部分视乎分红表现，<b>并非保证</b>。</li><li><b>灵活提取、无须退保：</b>缴清保费后，可安排定期非保证收入（月派／年派，可暂停、之后再开始），或锁定终期红利提取，配合家庭开支与退休现金流。</li><li><b>健康预支：</b>指定危疾及精神疾病预支保障，可锁定高达 100% 终期红利（附条款）。</li><li><b>货币弹性：</b>7 种保单货币可选，第 3 个保单周年日起可转换保单货币，配合子女升学、移民或海外生活安排。</li><li><b>传承弹性：</b>第 1 个保单周年日起可更改受保人，灵活延续保障与传承安排（附条款）。</li><li><b>身故赔偿：</b>保证现金价值加终期红利，或已缴保费总额，取较高者（附条件）。</li></ul><p><b>合规必须讲明：</b>非保证红利及收入不作保证；属长期承诺，提前退保可能损失本金；所有特色、资格与金额以正式计划文件及条款为准。</p>',
+r3P:'货币挂钩安排按其汇率观点分流至合适机制：重视稳妥选 Fixed Rate Currency，接受兑换货币选 Dual Currency，预期汇率区间横盘选 Double No Touch，看涨幅选 Performance，看方向选 Bullish / Bearish。只适合期限内无需动用闲置资金的客户；回报有上限、不可提前赎回，银行信用风险下最严重可损失全部本金。',
+r3Why:'<b>续排第三的原因：</b>人民币汇率区间较窄，须先确认汇率观点、资金期限，并完成适当性评估，故维持第三位。',
+lcNote:'LC（信用证）只供现有 LC 客户（约占客户总数5–10%）按实际需要跟进，不列为主打，也不向一般客户推荐。本页不涉及贷款产品。',
+insGuideH:'储蓄保险主推特点（长期分红储蓄人寿）',
+insGuideP:'<p><b>定位：</b>长期分红储蓄人寿，将家庭及传承资金与业务资金分开，作长期累积与保障。</p><ul><li><b>缴费期灵活：</b>一次性缴付／3／5／10／15 年，按现金流选择；先确认不影响公司运营与家人生活。</li><li><b>累积结构：</b>保证现金价值＋非保证终了红利；非保证部分取决于分红表现，<b>并非保证</b>。</li><li><b>灵活提取、无需退保：</b>缴清保费后，可安排定期非保证收入（按月／按年派发，可暂停后重新开始），或锁定终了红利提取，配合家庭开支与退休现金流。</li><li><b>健康预支：</b>指定重大疾病及精神疾病预支保障，可锁定最高达终了红利的100%（附条款）。</li><li><b>货币弹性：</b>7 种保单货币可选，第 3 个保单周年日起可转换保单货币，配合子女升学、移民或海外生活安排。</li><li><b>传承弹性：</b>第 1 个保单周年日起可变更被保险人，灵活延续保障与传承安排（附条款）。</li><li><b>身故保险金：</b>保证现金价值加终了红利，或已缴保费总额，以较高者为准（附条件）。</li></ul><p><b>合规须说明：</b>非保证红利及收入不作保证；属长期承诺，提前退保可能损失本金；所有特点、资格与金额以正式计划文件及条款为准。</p>',
 sipGuideH:'SIP 五种机制',
-sipGuideP:'<p>SIP 结合存款与投资性质，利息取决于挂钩货币汇率表现；到期一般取回 100% 本金加协定利息（Dual Currency 到期可能兑换货币，见下）。</p><ul><li><b>Fixed Rate Currency：</b>到期取回 100% 本金＋协定利息，利息＝回报率＋投资货币与挂钩货币之汇率差异，回报高于同金额、同期限传统存款。适合稳健、想锁定利息的客户。如涉及人民币，须留意替代货币／强制赎回风险，强制赎回金额可能远低于本金，最坏情况可为零。</li><li><b>Dual Currency：</b>定价日即期汇率 ≥ 行使汇率，以投资货币取回本金＋利息；低于行使汇率，全部本金＋利息按行使汇率兑换成挂钩货币，兑换后金额可能低于本金。适合本身接受持有挂钩货币的客户。</li><li><b>Double No Touch：</b>观察期内汇率保持于最低至最高行使汇率区间内，获高利息；曾经穿出区间，只获低利息；本金全数取回。适合预期汇率区间横行的客户。</li><li><b>Performance：</b>定价日即期汇率 &gt; 行使汇率，取回本金＋参与升幅（本金 × 升幅 × 参与率）；≤ 行使汇率，零利息，本金全数取回。</li><li><b>Bullish / Bearish：</b>看涨或看跌方向达标获高利息，未达标获低利息，本金全数取回。</li></ul><p><b>共通风险，必须讲明：</b>回报有上限（最高以利息金额为限）；不可提前赎回或终止，否则有平盘损失、无法取回 100% 投资金额；涉及银行信用风险，银行无力偿还或未能履行付款责任时，可能一无所获并损失全部本金；报价受市场波动影响，一切以交易条款书（Termsheet）为准。</p>',
+sipGuideP:'<p>SIP 结合存款及投资特点，利息取决于挂钩货币的汇率表现；到期时一般可取回 100% 本金加协定利息（Dual Currency 到期可能兑换货币，见下）。</p><ul><li><b>Fixed Rate Currency：</b>到期取回 100% 本金＋协定利息，利息＝回报率＋投资货币与挂钩货币之汇率差异，回报高于同金额、同期限传统存款。适合稳健、希望锁定利息的客户。如涉及人民币，须留意替代货币／强制赎回风险，强制赎回金额可能远低于本金，最严重情况下可为零。</li><li><b>Dual Currency：</b>定价日即期汇率 ≥ 行使汇率，以投资货币取回本金＋利息；低于行使汇率，全部本金＋利息按行使汇率兑换成挂钩货币，兑换后金额可能低于本金。适合本身愿意持有挂钩货币的客户。</li><li><b>Double No Touch：</b>观察期内汇率保持于最低至最高行使汇率区间内，获高利息；曾突破区间，则只获低利息，本金全数取回。适合预期汇率区间横盘的客户。</li><li><b>Performance：</b>定价日即期汇率 &gt; 行使汇率，取回本金＋参与涨幅（本金 × 涨幅 × 参与率）；≤ 行使汇率，零利息，本金全数取回。</li><li><b>Bullish / Bearish：</b>看涨或看跌方向达标获高利息，未达标获低利息，本金全数取回。</li></ul><p><b>共同风险，须说明：</b>回报有上限（最高以利息金额为限）；不可提前赎回或终止，否则可能蒙受提前终止损失、无法取回 100% 投资金额；涉及银行信用风险，银行无力偿还或未能履行付款责任时，可能无法收回任何金额并损失全部本金；报价受市场波动影响，一切以交易条款书（Termsheet）为准。</p>',
 
-talkH:'30 秒话术（结论先行）',t1H:'存款',t2H:'储蓄保险',t3H:'SIP（货币挂钩）',t4H:'新客开户（内地老板来港）',copy:'复制话术',copied:'已复制 ✓',
-t1P:'「您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，利率处于高位。市场参考美元12个月定期存款年利率3.40%、港元12个月3.10%，实际利率以银行最新公布为准。如该笔闲置资金短期无须动用，可先按收款货币与所需期限锁定定期存款利率，我可先为您试算利息金额，决定完全由您掌握。」',
-t2P:'「您为公司和家人付出许多，也值得为家人预留一份安心。业务资金和家庭资金宜分开：这类长期分红储蓄人寿，保费期可选一次过或 3／5／10／15 年，积累保证现金价值加非保证终期红利；缴清保费后，无须退保也可安排月派或年派的定期非保证收入，可暂停再开始，亦可锁定终期红利提取。另有 7 种保单货币、第 3 个保单周年日起可转换，第 1 个周年日起可更改受保人，方便传承。须讲明非保证并非保证，提前退保可能损失本金，一切以正式文件为准；期限和金额慢慢商讨，最重要是不影响公司现金流。」',
-t3P:'「您好，近来业务与家人一切安好吗？人民币即期汇率为每美元6.7047，交易区间6.7038至6.7079，区间较窄。先确认该笔闲置资金于期限内无须动用，再按汇率看法分流机制：重视稳妥选 Fixed Rate Currency，接受兑换货币选 Dual Currency，预期区间横行选 Double No Touch，看升幅选 Performance，看方向选 Bullish / Bearish。须说明回报有上限、不可提前赎回，并涉及银行信用风险，最严重可损失全部本金，一切以交易条款书（Termsheet）为准；我先陪您逐个情景试算，您理解安心再决定。」',
-t4P:'「欢迎您来港开展业务，初到新环境，事务繁多，辛苦了。开户之后，我会先陪您把三方面安顿好：收付款是否顺畅、汇率如何计算、闲置资金能否获得利息。先处理结算和存款安排，等业务运作顺畅、您和家人都适应下来，再慢慢商讨长期配置，不必一次决定所有事项。」',
-iceH:'新客户破冰话术',iceSub:'选择客户类型，即时生成切入话术建议 · 每周一至五早上按金融市场更新',
-iceQ1:'客户风格',iceG:'贴地',iceGd:'日常生意例子',iceV:'离地',iceVd:'宏观格局角度',
-iceQ2:'决策偏好',iceN:'喜欢看数字',iceNd:'具体利率与金额',iceF:'看感觉',iceFd:'安心、传承与关系',
+talkH:'30 秒话术（结论先行）',t1H:'存款',t2H:'储蓄保险',t3H:'SIP（货币挂钩）',t4H:'新客户开户（内地企业主来港）',copy:'复制话术',copied:'已复制 ✓',
+t1P:'「您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，利率处于高位。市场参考美元12个月定期存款年利率3.40%、港元12个月3.10%，实际利率以银行最新公布为准。如该笔闲置资金在短期内无需动用，可先按收款货币与所需期限锁定定期存款利率，我可先为您测算利息金额，决定完全由您掌握。」',
+t2P:'「您为公司和家人付出许多，也值得为家人预留一份安心。业务资金和家庭资金宜分开：这类长期分红储蓄人寿，缴费期可选一次性缴付或 3／5／10／15 年，累积保证现金价值加非保证终了红利；缴清保费后，无需退保也可安排按月或按年派发的定期非保证收入，可暂停后重新开始，也可锁定终了红利提取。另有 7 种保单货币、第 3 个保单周年日起可转换，第 1 个周年日起可变更被保险人，方便传承。须说明非保证部分并非保证，提前退保可能损失本金，一切以正式文件为准；期限与金额可从容商讨，最重要的是不影响公司现金流。」',
+t3P:'「您好，近来业务与家人一切安好吗？人民币即期汇率为每美元6.7047，交易区间6.7038至6.7079，区间较窄。先确认该笔闲置资金于期限内无需动用，再按汇率观点分流至合适机制：重视稳妥者可选 Fixed Rate Currency，接受货币兑换者可选 Dual Currency，预期区间横盘者可选 Double No Touch，看涨幅者可选 Performance，看方向者可选 Bullish / Bearish。须说明回报有上限、不可提前赎回，并涉及银行信用风险，最严重可损失全部本金，一切以交易条款书（Termsheet）为准；我可先陪您逐一测算不同情景，待您充分理解并感到安心后再作决定。」',
+t4P:'「欢迎您来港开展业务，初到新环境，事务繁多，辛苦了。开户之后，我会先陪您处理好三方面：收付款是否顺畅、汇率如何计算、闲置资金能否获得利息。先处理结算和存款安排，待业务运作顺畅、您和家人都适应下来，再从容商讨长期配置，无需在一次会面中决定所有事项。」',
+iceH:'新客户破冰话术',iceSub:'选择客户类型，即可生成切入话术建议 · 每周一至五早上按金融市场情况更新',
+iceQ1:'客户风格',iceG:'贴地',iceGd:'以日常业务为例',iceV:'离地',iceVd:'从宏观格局切入',
+iceQ2:'决策偏好',iceN:'喜欢看数字',iceNd:'具体利率与金额',iceF:'看感觉',iceFd:'重视安心、传承与关系',
 iceQ3:'产品方向',iceS:'短线产品',iceSd:'定期存款／货币挂钩 SIP 方向',iceL:'长线产品',iceLd:'储蓄保险方向',
 iceNextH:'下一步如何衔接',copyIce:'复制话术',
-iceNote:'话术为切入建议，利率与产品条款以正式报价及产品文件为准；长线储蓄保险的非保证红利及收入不作保证，提前退保可能损失本金；货币挂钩 SIP 涉及银行信用风险、不可提前赎回。',
-segH:'客群打法',s1H:'内地老板来港开公司',
-s1P:'先解决开户、结算、汇率和闲钱停泊；说话简短、结论先行，不要一次塞太多产品。信任建立后，再谈长期分红储蓄人寿：7 种保单货币、第 3 个保单周年日起可转换，配合跨境家庭安排；第 1 个周年日起可更改受保人作传承，缴清保费后可安排定期非保证收入；非保证不作保证，提前退保可能损失本金。有闲置资金、接受汇率观点，才按需要介绍货币挂钩 SIP。',
-s2H:'香港老板',s2P:'熟悉市场、重效率：直接给利率和到期安排，定存分段配合发薪、交租、报税时间表。长期家庭资金可谈分红储蓄人寿：保费期一次过／3／5／10／15 年，缴清保费后可灵活提取月派／年派定期非保证收入（可暂停再开始），无须退保；非保证不作保证，以正式文件为准。',
-s3H:'贸易客户（少数）',s3P:'以结算存款和汇率为主；有真实贸易需要才提 LC，文件和条款以正式审批为准。',
-goodsH:'国际贸易货品现状',goodsSub:'共八类，点按货品展开国际市场走势与寒暄开场白；名称旁标签显示有利／受挫／中性 · 每周一至五早上更新',gCol1:'货品',gCol2:'现状',gCol3:'RM 切入',
-stocksH:'选股推介（美股／港股）',stocksSub:'依2026年12月23日收盘及最近消息挑选：美股4只、港股4只，标签标明适合单买、股票挂钩或两者皆宜；点按每只右边小箭嘴展开详情与原因 · 每周一至五早上更新',stocksUpdated:'最后更新：2026年12月24日 09:11（香港时间）',
+iceNote:'以上话术仅为切入建议，利率与产品条款以正式报价及产品文件为准；长线储蓄保险的非保证红利及收入不作保证，提前退保可能损失本金；货币挂钩 SIP 涉及银行信用风险、不可提前赎回。',
+segH:'客群策略',s1H:'内地企业主来港开设公司',
+s1P:'先处理开户、结算、汇率与闲置资金安排；表达简洁、结论先行，避免一次介绍过多产品。建立信任后，再商讨长期分红储蓄人寿：7 种保单货币、第 3 个保单周年日起可转换，配合跨境家庭安排；第 1 个周年日起可变更被保险人作传承，缴清保费后可安排定期非保证收入；非保证不作保证，提前退保可能损失本金。如客户持有闲置资金并对汇率有明确观点，才按需要介绍货币挂钩 SIP。',
+s2H:'香港企业主',s2P:'熟悉市场、重视效率：直接提供利率及到期安排，定期存款分段安排，以配合发薪、租金及报税时间。长期家庭资金可商讨分红储蓄人寿：缴费期一次性缴付／3／5／10／15 年，缴清保费后可灵活提取按月／按年派发的定期非保证收入（可暂停后重新开始），无需退保；非保证不作保证，一切以正式文件为准。',
+s3H:'贸易客户（少数）',s3P:'以结算存款与汇率安排为主；仅在有实际贸易需要时才提及 LC，文件与条款以正式审批为准。',
+goodsH:'国际贸易商品现状',goodsSub:'共八类，点击商品名称可展开国际市场走势与寒暄开场白；名称旁标签显示有利／受挫／中性 · 每周一至五早上更新',gCol1:'商品',gCol2:'现状',gCol3:'RM 切入',
+stocksH:'选股推荐（美股／港股）',stocksSub:'按2026年12月23日收盘及最近消息挑选：美股4只、港股4只，标签标明适合单买、股票挂钩或两者皆宜；点击每只股票右侧的小箭头展开详情及挑选原因 · 每周一至五早上更新',stocksUpdated:'最后更新：2026年12月24日 09:11（香港时间）',
 stockUsH:'美股（2026年12月23日收盘）',stockHkH:'港股（2026年12月23日收盘）',tagBuy:'单买为主',tagEln:'股票挂钩为主',tagBoth:'两者皆宜',
 stockNewsH:'消息与走势',stockWhyH:'挑选理由（单买／股票挂钩）',stockRiskH:'风险提示',
-stocksSrc:'来源：美股2026年12月23日收盘（新华社英文版、Business Times等报道，标普500升0.82%收报7,378.44点）；港股2026年12月23日收盘（香港01、信报、经济通等报道，恒指升1.63%收报22,593点）；中国移动股息率／市盈率为12月23日市场数据。股价为收盘价，向客户介绍前须再核对即时报价。',
-stocksWarn:'<b>合规提醒：</b>本栏只供内部参考，并非投资建议、要约或招揽，亦不保证回报；向客户介绍前须完成适当性评估，并以正式产品文件为准。股票挂钩产品并非存款：回报有上限，股价跌穿敲入价／行使价可能以实物交收股份（接货），最严重可损失全部本金，并涉及发行人信用风险及不可提前赎回等条款，客户须本身愿意持有该股份才可考虑。',
-g1H:'IC／半导体',g1P:'出口管制消息令芯片股受压，订单和价格波动大 <span class="tag">留意</span>',g1R:'问库存和收款期，闲钱不要绑太长',
-g2H:'衣物／纺织',g2P:'传统订单稳定，毛利受汇率和运费影响',g2R:'结算货币和汇率安排',
-g3H:'消费电子',g3P:'新品周期带动出货，年尾旺季后回落',g3R:'旺季收款停泊定存',
-g4H:'新能源',g4P:'光伏、电池、电动车链竞争激烈，价格战持续',g4R:'现金流保守，存款打底',
-g5H:'机械设备',g5P:'订单周期长、金额大，收款分期',g5R:'分段定存配合收款时间',
-g6H:'日用消费品',g6P:'需求平稳、周转快，量大毛利薄',g6R:'结算效率和账户利率',
-calcH:'计算工具（纯前端测算）',depH:'定存测算',principal:'本金',annualRate:'年利率 %',tenor:'期限（月）',currency:'货币',
-depNote:'简单利息估算，未计手续费、税项和提前赎回条款；实际利率以银行正式报价为准。',
-sipH:'SIP 情景测算（货币挂钩）',sipTypeLabel:'产品',sipType1:'Fixed Rate Currency',sipType2:'Dual Currency',sipType5:'Double No Touch',sipType3:'Performance',sipType4:'Bullish / Bearish',sipPrincipal:'本金（USD）',sipHighLabel:'回报率／高利息 %（年率）',sipFxDiffLabel:'汇率差异 %（年率，测算假设）',sipLowLabel:'低利息 %（年率）',sipPartLabel:'参与率 %',sipDirLabel:'方向',sipBull:'看涨',sipBear:'看跌',sipStrikeFxLabel:'行使汇率',sipSpotFxLabel:'定价日即期汇率（假设）',sipLowFxLabel:'最低行使汇率',sipHighFxLabel:'最高行使汇率',sipTouchedLabel:'观察期内曾否穿出区间（假设）',sipTouchedNo:'未曾穿出（保持区间内）',sipTouchedYes:'曾经穿出区间',
-sipNote:'简化情景估算，不是产品条款：利息按年率 × 期限估算（Performance 按参与升幅公式），Dual Currency 兑换后估值按定价日即期汇率折算，实际汇率报价方式、观察期、替代货币／强制赎回及银行信用风险，以交易条款书（Termsheet）为准。报价受市场波动影响；不可提前赎回，最严重可损失全部本金。',
+stocksSrc:'来源：美股2026年12月23日收盘（新华社英文版、Business Times等媒体报道，标准普尔500指数上升0.82%收报7,378.44点）；港股2026年12月23日收盘（香港01、信报、经济通等报道，恒生指数上升1.63%，收报22,593点）；中国移动股息率／市盈率为12月23日市场数据。股价为收盘价，向客户介绍前须再核对实时报价。',
+stocksWarn:'<b>合规提醒：</b>本栏只供内部参考，并非投资建议、要约或招揽，也不保证回报；向客户介绍前须完成适当性评估，并以正式产品文件为准。股票挂钩产品并非存款：回报有上限，股价跌至敲入价／行使价或以下，可能以实物交收股份，最严重可损失全部本金，并涉及发行人信用风险及不可提前赎回等条款，客户本身须愿意持有该股份，方可考虑。',
+g1H:'IC／半导体',g1P:'出口管制消息令芯片股受压，订单与价格波动较大 <span class="tag">留意</span>',g1R:'询问库存与收款期，闲置资金不宜作过长期限锁定',
+g2H:'服装／纺织',g2P:'传统订单稳定，毛利润受汇率与运费影响',g2R:'结算货币与汇率安排',
+g3H:'消费电子',g3P:'新产品周期带动出货，年末旺季后回落',g3R:'旺季收款可存入定期存款',
+g4H:'新能源',g4P:'光伏、电池、电动汽车产业链竞争激烈，价格战持续',g4R:'现金流保持保守，以存款为基础',
+g5H:'机械设备',g5P:'订单周期长、金额大，分期收款',g5R:'分段定期存款配合收款时间',
+g6H:'日用消费品',g6P:'需求平稳、周转快，量大而毛利润较薄',g6R:'结算效率与账户利率',
+calcH:'计算工具（即时测算）',depH:'定期存款测算',principal:'本金',annualRate:'年利率 %',tenor:'期限（月）',currency:'货币',
+depNote:'简单利息估算，未计手续费、税费及提前赎回条款；实际利率以银行正式报价为准。',
+sipH:'SIP 情景测算（货币挂钩）',sipTypeLabel:'产品',sipType1:'Fixed Rate Currency',sipType2:'Dual Currency',sipType5:'Double No Touch',sipType3:'Performance',sipType4:'Bullish / Bearish',sipPrincipal:'本金（USD）',sipHighLabel:'回报率／高利息 %（年率）',sipFxDiffLabel:'汇率差异 %（年率，测算假设）',sipLowLabel:'低利息 %（年率）',sipPartLabel:'参与率 %',sipDirLabel:'方向',sipBull:'看涨',sipBear:'看跌',sipStrikeFxLabel:'行使汇率',sipSpotFxLabel:'定价日即期汇率（假设）',sipLowFxLabel:'最低行使汇率',sipHighFxLabel:'最高行使汇率',sipTouchedLabel:'观察期内曾否突破区间（假设）',sipTouchedNo:'未曾突破（全程保持于区间内）',sipTouchedYes:'曾突破区间',
+sipNote:'简化情景测算，并非产品条款：利息按年率 × 期限估算（Performance 按参与涨幅公式），Dual Currency 兑换后估值按定价日即期汇率折算，实际汇率报价方式、观察期、替代货币／强制赎回及银行信用风险，以交易条款书（Termsheet）为准。报价受市场波动影响；不可提前赎回，最严重可损失全部本金。',
 compH:'合规提醒',
-comp1:'<b>先讲清楚再卖：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险属长期承诺：非保证终期红利及定期非保证收入不要当保证讲，提前退保可能损失本金，灵活提取、货币转换、更改受保人、指定危疾／精神疾病预支及身故赔偿均附条件，以正式计划文件为准；货币挂钩 SIP 并非存款：回报有上限、不可提前赎回或终止（否则有平盘损失），涉及银行信用风险（最严重可损失全部本金）、汇率风险及人民币替代货币／强制赎回风险，报价受市场波动影响，只适合明白条款、接受汇率观点的客户，一切以交易条款书（Termsheet）为准。',
-comp2:'不要承诺回报、不要用「稳赚」字眼；所有产品以正式产品文件、条款细则和适当性评估为准。',
-footer:'本页为分享版策略摘要，内容更新时间：2026年12月24日 09:11（香港时间）。「今日晨会」、话术、贸易货品走势、选股推介、关键利率与主要货币走势每周一至五早上按金融市场更新；选股推介依前一个交易日收盘及最近消息挑选，只供内部参考、并非投资建议；市场报价为2026年12月23日收盘／最新数据，关键利率截至2026年12月23日（LPR为12月21日公布），主要货币走势为过去三个月兑美元指数（欧洲央行参考汇率，最新12月23日），来源见上文链接；资料只供参考，并不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
-talkSub:'每周一至五早上按金融市场更新',talkMarketTag:'今日市场切入 · 2026年12月24日',
-talkMarket:'您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，人民币即期汇率为每美元6.7047；建议先按期限锁定定期存款利率，其次商讨储蓄保险，闲置资金期限内无须动用才按汇率看法考虑货币挂钩安排，例如重视稳妥者考虑 Fixed Rate Currency，决定由您掌握。',
+comp1:'<b>先清楚说明，再作推荐：</b>存款受存款保障计划保障（上限以计划为准）；储蓄保险属长期承诺：非保证终了红利及定期非保证收入不应表述为保证回报，提前退保可能损失本金，灵活提取、货币转换、更改受保人、指定重大疾病／精神疾病预支及身故保险金均附条件，以正式计划文件为准；货币挂钩 SIP 并非存款：回报有上限、不可提前赎回或终止（否则可能蒙受提前终止损失），涉及银行信用风险（最严重可损失全部本金）、汇率风险及人民币替代货币／强制赎回风险，报价受市场波动影响，只适合理解条款、接受汇率观点的客户，一切以交易条款书（Termsheet）为准。',
+comp2:'不应承诺回报，也不应使用「稳赚」等表述；所有产品以正式产品文件、条款细则及适当性评估为准。',
+footer:'本页为分享版策略摘要，内容更新时间：2026年12月24日 09:23（香港时间）。「今日晨会」、话术、贸易商品走势、选股推荐、关键利率与主要货币走势每周一至五早上按金融市场情况更新；选股推荐按前一个交易日收盘及最近消息挑选，只供内部参考、并非投资建议；市场报价为2026年12月23日收盘／最新数据，关键利率截至2026年12月23日（LPR为12月21日公布），主要货币走势为过去三个月兑美元指数（欧洲央行参考汇率，最新12月23日），来源见上文所列链接；资料只供参考，并不构成投资建议、要约或招揽，产品详情以正式产品文件为准。',
+talkSub:'每周一至五早上按金融市场情况更新',talkMarketTag:'今日市场切入 · 2026年12月24日',
+talkMarket:'您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，人民币即期汇率为每美元6.7047；建议先按期限锁定定期存款利率，其次商讨储蓄保险，闲置资金在期限内无需动用，方可按汇率观点考虑货币挂钩安排，例如重视稳妥者考虑 Fixed Rate Currency，决定由您掌握。',
 goodsTrendH:'国际市场走势',goodsChatH:'寒暄开场白',goodsRmH:'RM 切入角度',
 stUp:'▲ 有利',stDn:'▼ 受挫',stFlat:'◆ 中性',
 goodsSrc:'走势更新：2026年12月24日，综合公开行业数据与报道；每周一至五早上随晨会一并更新。资料只供寒暄参考，并非投资建议。',
 depInterest:'预计利息',depTotal:'到期本利合计：',months:'个月',annualRateWord:'年利率',
-sipItem:'项目',sipAmount:'金额（USD）',sipInterest:'假设利息',sipPrincipalBack:'到期本金取回',sipConverted:'兑换后估值（按定价日即期折算）',sipTotalPnl:'到期合计／盈亏',
-sipSc1:'情景：Fixed Rate Currency，到期取回 100% 本金＋协定利息（回报率＋汇率差异）。如涉及人民币，留意替代货币／强制赎回风险。',
+sipItem:'项目',sipAmount:'金额（USD）',sipInterest:'假设利息',sipPrincipalBack:'到期本金取回',sipConverted:'兑换后估值（按定价日即期汇率折算）',sipTotalPnl:'到期合计／盈亏',
+sipSc1:'情景：Fixed Rate Currency，到期取回 100% 本金＋协定利息（回报率＋汇率差异）。如涉及人民币，须留意替代货币／强制赎回风险。',
 sipSc2a:'情景：Dual Currency，定价日即期汇率 ≥ 行使汇率，以投资货币取回本金＋利息。',
 sipSc2b:'情景：Dual Currency，定价日即期汇率低于行使汇率，全部本金＋利息按行使汇率兑换成挂钩货币，兑换后估值可能低于本金。',
-sipSc3a:'情景：Performance，定价日即期汇率高于行使汇率，取回本金＋参与升幅。',
+sipSc3a:'情景：Performance，定价日即期汇率高于行使汇率，取回本金＋参与涨幅。',
 sipSc3b:'情景：Performance，定价日即期汇率 ≤ 行使汇率，零利息，本金全数取回。',
 sipSc4a:'情景：Bullish / Bearish，方向达标，获高利息，本金全数取回。',
 sipSc4b:'情景：Bullish / Bearish，方向未达标，获低利息，本金全数取回。',
-sipSc5a:'情景：Double No Touch，观察期内汇率保持区间内，获高利息，本金全数取回。',
-sipSc5b:'情景：Double No Touch，观察期内汇率曾穿出区间，获低利息，本金全数取回。'
+sipSc5a:'情景：Double No Touch，观察期内汇率保持于区间内，获高利息，本金全数取回。',
+sipSc5b:'情景：Double No Touch，观察期内汇率曾突破区间，获低利息，本金全数取回。'
 }};
-/* 每日排程更新：破冰話術「今日市場切入」只需替換此處繁簡標籤日期及各一句，八種組合共用 */
+/* 每日定時更新：破冰話術「今日市場切入」只須替換此處繁簡標籤日期及各自的一句，八種組合共用 */
 var ICE_MARKET={
-hant:{tag:'今日市場切入 · 2026年12月24日',s:'「您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金年期內無須動用才按匯率看法考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。」'},
-hans:{tag:'今日市场切入 · 2026年12月24日',s:'「您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，人民币即期汇率为每美元6.7047；建议先按期限锁定定期存款利率，其次商讨储蓄保险，闲置资金期限内无须动用才按汇率看法考虑货币挂钩安排，例如重视稳妥者考虑 Fixed Rate Currency，决定由您掌握。」'}
+hant:{tag:'今日市場切入 · 2026年12月24日',s:'「您好，近來業務與家人一切安好嗎？今日香港金管局基本利率為4.50%，1個月HIBOR為4.152%，人民幣即期匯率為每美元6.7047；建議先按年期鎖定定期存款利率，其次商討儲蓄保險，閒置資金在年期內無須動用，方可按匯率觀點考慮貨幣掛鈎安排，例如重視穩妥者考慮 Fixed Rate Currency，決定由您掌握。」'},
+hans:{tag:'今日市场切入 · 2026年12月24日',s:'「您好，近来业务与家人一切安好吗？今日香港金管局基本利率为4.50%，1个月HIBOR为4.152%，人民币即期汇率为每美元6.7047；建议先按期限锁定定期存款利率，其次商讨储蓄保险，闲置资金在期限内无需动用，方可按汇率观点考虑货币挂钩安排，例如重视稳妥者考虑 Fixed Rate Currency，决定由您掌握。」'}
 };
 var ICE={
 hant:{
-'gns':{a:'切入角度：貼地 · 看數字 · 短線',s:'「您好，很高興認識您。先了解一下，您公司近來業務是否順利？每月收付款大約多少，賬戶內通常保留多少閒置資金？舉例而言，100萬港元如三個月無須動用，存放活期利息接近零；改為定期存款，按年利率3.5%計算，三個月約有8,750港元利息（實際利率以正式報價為準）。我可按您的收款、付款與家人需要計算分段安排，數字清楚後，您再慢慢決定。」',n:'先關心未來三個月公司與家庭的最大支出及日期，再現場以定期存款試算展示分段到期安排，讓客戶無壓力地比較。'},
-'gnl':{a:'切入角度：貼地 · 看數字 · 長線',s:'「您好，公司經營得好，家人也應分享這份安穩。先看實際安排：盈利如全部留在營運賬戶，業務起伏會直接影響家庭資金。不少企業主會把一筆長期無須動用的資金分開，放入長期分紅儲蓄人壽，保費期可選一筆過或 3／5／10／15 年，累積保證現金價值加非保證終期紅利；繳清保費後，無須退保也可安排月派或年派的定期非保證收入。我們可先比較保費期、供款金額與提取安排，並清楚說明非保證並非保證、提早退保可能損失本金，全部以計劃文件為準。」',n:'確認可分開配置的金額、保費期（一筆過／3／5／10／15 年）與保單貨幣，預約檢視計劃文件，重點說明保證與非保證部分、定期非保證收入及提早退保風險，並預留時間讓客戶與家人商量。'},
-'gfs':{a:'切入角度：貼地 · 看感覺 · 短線',s:'「您好，開設公司賬戶後，我希望先讓您日常運作安心順暢：收款準時、付款方便，閒置資金亦有妥善安排。這些基本事項交給我跟進，您可專注業務與陪伴家人，無須為賬戶瑣事分心。資金停泊方面，我會按您實際用錢時間安排定期存款，到期自動返還賬戶；任何一步，都會先與您確認。」',n:'先確認主要收款貨幣、付款頻率與常用聯絡人，完成結算及定期存款安排，建立初步信任，節奏由客戶掌握。'},
-'gfl':{a:'切入角度：貼地 · 看感覺 · 長線',s:'「您好，經營生意最難得的是安心，您在外打拼，家人生活安穩同樣重要。長期分紅儲蓄人壽的意義，是把一筆資金同業務分開：繳清保費後可安排定期非保證收入，月派或年派、可暫停再開始，配合家人開支；第 1 個保單周年日起可更改受保人，傳承安排更靈活；另有指定危疾及精神疾病預支保障，可鎖定高達 100% 終期紅利。同時要清楚，非保證並非保證，提早退保可能損失本金。年期與金額慢慢商討，最重要不影響公司現金流。」',n:'了解家庭成員、收入提取時間與傳承想法，邀約輕鬆會面，先談家人需要與更改受保人安排，後談產品文件。'},
-'vns':{a:'切入角度：離地 · 看數字 · 短線',s:'「您好，先關心您公司近況，業務與收款是否順利？再看宏觀數字：香港金管局基本利率4.50%、1個月HIBOR 4.152%、人民幣即期匯率每美元6.7047，利率處於高位，閒置資金停留在活期，機會成本相當明顯。短線安排可分兩層：大部分資金以定期存款鎖定利率，市場參考美元12個月3.40%、港元12個月3.10%，實際以銀行最新公佈為準；如您有年期內無須動用的閒置資金、接受匯率觀點，可研究貨幣掛鈎 SIP：穩健選 Fixed Rate Currency，接受到期兌換貨幣選 Dual Currency，預期匯率區間橫行選 Double No Touch；須說明回報有上限、不可提早贖回，並涉及銀行信用風險，先按種類試算，確保不影響公司與家人生活。」',n:'以市場報價開場，先確認是否有閒置資金及匯率觀點，再展示定期存款利息與 SIP 按種類試算（按需要考慮 Fixed Rate Currency、Dual Currency 或 Double No Touch），讓客戶按風險承受能力選擇，不施加壓力。'},
-'vnl':{a:'切入角度：離地 · 看數字 · 長線',s:'「您好，從資產配置角度看，企業資金與家庭財富應分開規劃。公司賬戶負責營運與流動性；家庭層面可用長期分紅儲蓄人壽作累積：保證現金價值加非保證終期紅利，7 種保單貨幣可選、第 3 個保單周年日起可轉換，配合子女升學或海外安排；亦可鎖定終期紅利提取，身故賠償為保證現金價值加終期紅利或已繳保費總額的較高者（附條件）。須留意非保證並非保證，提早退保可能損失本金。我們先以數字比較保費期與貨幣，再決定配置比例。」',n:'邀約作資產盤點，列出營運資金、家庭儲備與長期配置三層，確認貨幣與提取需要，再檢視保險計劃文件，讓客戶與家人有充分時間考慮。'},
-'vfs':{a:'切入角度：離地 · 看感覺 · 短線',s:'「您好，市場消息每日變化，您最需要的或許是一份確定與安心。與其追逐市況，不如先把閒置資金安排妥當：定期存款鎖定利率、到期時間配合業務與家庭需要，讓您在波動環境中保持主動，也多留時間陪伴家人。待市況明朗，再研究其他部署，節奏由您掌握。」',n:'先完成定期存款分段安排，約定下一次檢視市況的時間，保持聯繫而不施加壓力。'},
-'vfl':{a:'切入角度：離地 · 看感覺 · 長線',s:'「您好，企業規模擴大之後，思考的不只是今年盈利，而是家人生活如何安穩、財富如何延續至下一代。這類長期分紅儲蓄人壽正是為傳承而設：把部分財富與業務風險分隔，第 1 個保單周年日起可更改受保人，讓保障延續至下一代；7 種保單貨幣、第 3 個周年日起可轉換，配合家族跨境安排；身故賠償取保證現金價值加終期紅利或已繳保費總額較高者（附條件）。同時要清楚，非保證並非保證，提早退保可能損失本金。這方面值得提早規劃，慢慢商討。」',n:'邀約深入交流傳承目標與家族安排，再按需要介紹更改受保人、貨幣轉換與身故賠償條款，預留時間讓家人共同參與。'}
+'gns':{a:'切入角度：貼地 · 看數字 · 短線',s:'「您好，很高興認識您。先了解一下：您公司近來業務是否順利？每月收付款金額大約多少，賬戶內通常保留多少閒置資金？舉例而言，100萬港元如三個月內無須動用，存放在活期賬戶的利息接近零；改為定期存款，按年利率3.5%計算，三個月約有8,750港元利息（實際利率以正式報價為準）。我可按您的收款、付款與家人需要計算分段安排，待數字清楚後，您再從容決定。」',n:'先關心未來三個月公司與家庭的最大支出及日期，再現場以定期存款試算展示分段到期安排，讓客戶無壓力地比較。'},
+'gnl':{a:'切入角度：貼地 · 看數字 · 長線',s:'「您好，公司經營得好，家人也應分享這份安穩。先看實際安排：盈利如全部留在營運賬戶，業務起伏會直接影響家庭資金。不少企業主會將一筆長期無須動用的資金分開，放入長期分紅儲蓄人壽，保費期可選一次繳付或 3／5／10／15 年，累積保證現金價值加非保證終期紅利；繳清保費後，無須退保也可安排按月派發或按年派發的定期非保證收入。我們可先一同比較保費期、保費金額與提取安排，並清楚說明非保證部分並非保證、提早退保可能損失本金，一切以計劃文件為準。」',n:'確認可分開配置的金額、保費期（一次繳付／3／5／10／15 年）與保單貨幣，預約一同檢視計劃文件，重點說明保證與非保證部分、定期非保證收入及提早退保風險，並預留時間讓客戶與家人商量。'},
+'gfs':{a:'切入角度：貼地 · 看感覺 · 短線',s:'「您好，開設公司賬戶後，我希望先讓您日常運作安心順暢：收款準時、付款方便，閒置資金亦有妥善安排。這些基本事項可交由我跟進，您可專注業務與陪伴家人，無須為賬戶瑣事分心。資金安排方面，我會按您實際運用資金的時間安排定期存款，到期時本息將自動存入賬戶；每一步都會先與您確認。」',n:'先確認主要收款貨幣、付款頻率與常用聯絡人，完成結算及定期存款安排，建立初步信任，節奏由客戶掌握。'},
+'gfl':{a:'切入角度：貼地 · 看感覺 · 長線',s:'「您好，經營業務最難得的是安心，您在外奮鬥，家人生活安穩同樣重要。長期分紅儲蓄人壽的意義，是將一筆資金與業務分開：繳清保費後可安排定期非保證收入，按月或按年派發、可暫停後重新開始，配合家人開支；第 1 個保單周年日起可更改受保人，傳承安排更靈活；另有指定危疾及精神疾病預支保障，可鎖定最高達終期紅利的100%。同時要清楚，非保證並非保證，提早退保可能損失本金。年期與金額可從容商討，最重要的是不影響公司現金流。」',n:'了解家庭成員、收入提取時間與傳承想法，安排一次輕鬆的會面，先談家人需要及更改受保人安排，再談產品文件。'},
+'vns':{a:'切入角度：離地 · 看數字 · 短線',s:'「您好，先關心您公司近況，業務與收款是否順利？再看宏觀數字：香港金管局基本利率4.50%、1個月HIBOR 4.152%、人民幣即期匯率為每美元6.7047，利率處於高位，閒置資金存放在活期賬戶，機會成本相當明顯。短線安排可分兩層：大部分資金以定期存款鎖定利率，市場參考美元12個月3.40%、港元12個月3.10%，實際以銀行最新公佈為準；如您持有年期內無須動用的閒置資金，並對匯率有明確觀點，可研究貨幣掛鈎 SIP：重視穩健者可選 Fixed Rate Currency，接受到期兌換貨幣者可選 Dual Currency，預期匯率區間橫行者可選 Double No Touch；須說明回報有上限、不可提早贖回，並涉及銀行信用風險，先按機制逐一試算，確保不影響公司與家人生活。」',n:'以市場報價開場，先確認是否有閒置資金及匯率觀點，再展示定期存款利息與 SIP 按機制試算（按需要考慮 Fixed Rate Currency、Dual Currency 或 Double No Touch），讓客戶按風險承受能力選擇，不施加壓力。'},
+'vnl':{a:'切入角度：離地 · 看數字 · 長線',s:'「您好，從資產配置角度看，企業資金與家庭財富應分開規劃。公司賬戶負責營運與流動性；家庭資金方面，可運用長期分紅儲蓄人壽作長期累積：保證現金價值加非保證終期紅利，7 種保單貨幣可選、第 3 個保單周年日起可轉換，配合子女升學或海外安排；亦可鎖定終期紅利提取，身故賠償以保證現金價值加終期紅利與已繳保費總額兩者中較高者為準（附條件）。須留意非保證並非保證，提早退保可能損失本金。我們先以數字比較保費期與貨幣，再決定配置比例。」',n:'邀請客戶進行資產盤點，列出營運資金、家庭儲備與長期配置三層，確認貨幣與提取需要，再檢視保險計劃文件，讓客戶與家人有充分時間考慮。'},
+'vfs':{a:'切入角度：離地 · 看感覺 · 短線',s:'「您好，市場消息每日變化，您最需要的或許是一份確定性與安心。與其追逐市況，不如先把閒置資金安排妥當：定期存款鎖定利率、到期時間配合業務與家庭需要，讓您在波動環境中保持主動，亦可騰出更多時間陪伴家人。待市況明朗，再研究其他部署，節奏由您掌握。」',n:'先完成定期存款分段安排，約定下一次檢視市況的時間，保持聯繫而不施加壓力。'},
+'vfl':{a:'切入角度：離地 · 看感覺 · 長線',s:'「您好，企業規模擴大之後，思考的不只是今年盈利，而是家人生活如何安穩、財富如何延續至下一代。這類長期分紅儲蓄人壽正是為傳承而設：將部分財富與業務風險分隔，第 1 個保單周年日起可更改受保人，讓保障延續至下一代；7 種保單貨幣、第 3 個周年日起可轉換，配合家族跨境安排；身故賠償以保證現金價值加終期紅利與已繳保費總額兩者中較高者為準（附條件）。同時要清楚，非保證並非保證，提早退保可能損失本金。這方面值得提早規劃，可慢慢商討。」',n:'邀請客戶深入交流傳承目標與家族安排，再按需要介紹更改受保人、貨幣轉換與身故賠償條款，預留時間讓家人共同參與。'}
 },
 hans:{
-'gns':{a:'切入角度：贴地 · 看数字 · 短线',s:'「您好，很高兴认识您。先了解一下，您公司近来业务是否顺利？每月收付款大约多少，账户里通常保留多少闲置资金？举例来说，100万港元如果三个月用不上，放在活期利息接近零；改为定期存款，按年利率3.5%计算，三个月约有8,750港元利息（实际利率以正式报价为准）。我可以按您的收款、付款和家人需要计算分段安排，数字清楚后，您再慢慢决定。」',n:'先关心未来三个月公司与家庭的最大支出及日期，再现场用定期存款测算展示分段到期安排，让客户无压力地比较。'},
-'gnl':{a:'切入角度：贴地 · 看数字 · 长线',s:'「您好，公司经营得好，家人也应分享这份安稳。先看实际安排：盈利如果全部留在营运账户，生意起伏会直接影响家庭资金。不少企业主会把一笔长期用不上的资金分开，放进长期分红储蓄人寿，保费期可选一次过或 3／5／10／15 年，积累保证现金价值加非保证终期红利；缴清保费后，无须退保也可安排月派或年派的定期非保证收入。我们可以先比较保费期、供款金额与提取安排，并清楚说明非保证并非保证、提前退保可能损失本金，全部以计划文件为准。」',n:'确认可分开配置的金额、保费期（一次过／3／5／10／15 年）与保单货币，预约检视计划文件，重点说明保证与非保证部分、定期非保证收入及提前退保风险，并预留时间让客户与家人商量。'},
-'gfs':{a:'切入角度：贴地 · 看感觉 · 短线',s:'「您好，开设公司账户后，我希望先让您日常运作安心顺畅：收款准时、付款方便，闲置资金也有妥善安排。这些基本事项交给我跟进，您可以专注业务与陪伴家人，不必为账户琐事分心。资金停泊方面，我会按您实际用钱时间安排定期存款，到期自动回到账户；任何一步，都会先与您确认。」',n:'先确认主要收款货币、付款频率与常用联系人，完成结算及定期存款安排，建立初步信任，节奏由客户掌握。'},
-'gfl':{a:'切入角度：贴地 · 看感觉 · 长线',s:'「您好，做生意最难得的是安心，您在外打拼，家人生活安稳同样重要。长期分红储蓄人寿的意义，是把一笔资金同业务分开：缴清保费后可安排定期非保证收入，月派或年派、可暂停再开始，配合家人开支；第 1 个保单周年日起可更改受保人，传承安排更灵活；另有指定危疾及精神疾病预支保障，可锁定高达 100% 终期红利。同时要清楚，非保证并非保证，提前退保可能损失本金。期限和金额慢慢商讨，最重要是不影响公司现金流。」',n:'了解家庭成员、收入提取时间与传承想法，邀约轻松会面，先谈家人需要与更改受保人安排，后谈产品文件。'},
-'vns':{a:'切入角度：离地 · 看数字 · 短线',s:'「您好，先关心您公司近况，业务与收款是否顺利？再看宏观数字：香港金管局基本利率4.50%、1个月HIBOR 4.152%、人民币即期汇率每美元6.7047，利率处于高位，闲置资金停留在活期，机会成本相当明显。短线安排可分两层：大部分资金以定期存款锁定利率，市场参考美元12个月3.40%、港元12个月3.10%，实际以银行最新公布为准；如您有期限内无须动用的闲置资金、接受汇率观点，可研究货币挂钩 SIP：稳健选 Fixed Rate Currency，接受到期兑换货币选 Dual Currency，预期汇率区间横行选 Double No Touch；须说明回报有上限、不可提前赎回，并涉及银行信用风险，先按种类试算，确保不影响公司与家人生活。」',n:'以市场报价开场，先确认是否有闲置资金及汇率观点，再展示定期存款利息与 SIP 按种类测算（按需要看 Fixed Rate Currency、Dual Currency 或 Double No Touch），让客户按风险承受能力选择，不施加压力。'},
-'vnl':{a:'切入角度：离地 · 看数字 · 长线',s:'「您好，从资产配置角度看，企业资金与家庭财富应分开规划。公司账户负责营运与流动性；家庭层面可用长期分红储蓄人寿作积累：保证现金价值加非保证终期红利，7 种保单货币可选、第 3 个保单周年日起可转换，配合子女升学或海外安排；亦可锁定终期红利提取，身故赔偿为保证现金价值加终期红利或已缴保费总额的较高者（附条件）。须留意非保证并非保证，提前退保可能损失本金。我们先以数字比较保费期与货币，再决定配置比例。」',n:'邀约作资产盘点，列出营运资金、家庭储备与长期配置三层，确认货币与提取需要，再检视保险计划文件，让客户与家人有充分时间考虑。'},
-'vfs':{a:'切入角度：离地 · 看感觉 · 短线',s:'「您好，市场消息每天变化，您最需要的或许是一份确定与安心。与其追逐市况，不如先把闲置资金安排妥当：定期存款锁定利率、到期时间配合业务与家庭需要，让您在波动环境中保持主动，也多留时间陪伴家人。待市况明朗，再研究其他部署，节奏由您掌握。」',n:'先完成定期存款分段安排，约定下一次检视市况的时间，保持联系而不施加压力。'},
-'vfl':{a:'切入角度：离地 · 看感觉 · 长线',s:'「您好，企业规模扩大之后，思考的不只是今年盈利，而是家人生活如何安稳、财富如何延续至下一代。这类长期分红储蓄人寿正是为传承而设：把部分财富与生意风险分隔，第 1 个保单周年日起可更改受保人，让保障延续至下一代；7 种保单货币、第 3 个周年日起可转换，配合家族跨境安排；身故赔偿取保证现金价值加终期红利或已缴保费总额较高者（附条件）。同时要清楚，非保证并非保证，提前退保可能损失本金。这方面值得提早规划，慢慢商讨。」',n:'邀约深入交流传承目标与家族安排，再按需要介绍更改受保人、货币转换与身故赔偿条款，预留时间让家人共同参与。'}
+'gns':{a:'切入角度：贴地 · 看数字 · 短线',s:'「您好，很高兴认识您。先了解一下：您公司近来业务是否顺利？每月收付款金额大约多少，账户中通常保留多少闲置资金？举例而言，100万港元如三个月内无需动用，存放在活期账户的利息接近零；改为定期存款，按年利率3.5%计算，三个月约有8,750港元利息（实际利率以正式报价为准）。我可按您的收款、付款及家人需要测算分段安排，待数字清楚后，您再从容决定。」',n:'先关心未来三个月公司与家庭的最大支出及日期，再现场以定期存款测算展示分段到期安排，让客户在无压力下比较。'},
+'gnl':{a:'切入角度：贴地 · 看数字 · 长线',s:'「您好，公司经营得好，家人也应分享这份安稳。先看实际安排：盈利如全部留在运营账户，业务起伏会直接影响家庭资金。不少企业主会将一笔长期无需动用的资金分开，放入长期分红储蓄人寿，缴费期可选一次性缴付或 3／5／10／15 年，累积保证现金价值加非保证终了红利；缴清保费后，无需退保也可安排按月派发或按年派发的定期非保证收入。我们可先一同比较缴费期、缴费金额与提取安排，并清楚说明非保证部分并非保证、提前退保可能损失本金，一切以计划文件为准。」',n:'确认可分开配置的金额、缴费期（一次性缴付／3／5／10／15 年）与保单货币，预约一同检视计划文件，重点说明保证与非保证部分、定期非保证收入及提前退保风险，并预留时间让客户与家人商量。'},
+'gfs':{a:'切入角度：贴地 · 看感觉 · 短线',s:'「您好，开设公司账户后，我希望先让您日常运作安心顺畅：收款准时、付款方便，闲置资金也有妥善安排。这些基本事项交由我跟进，您可专注于业务并陪伴家人，无需为账户琐事分心。资金安排方面，我会按您实际使用资金的时间安排定期存款，到期时本息将自动存入账户；每一步都会先与您确认。」',n:'先确认主要收款货币、付款频率与常用联系人，完成结算及定期存款安排，建立初步信任，节奏由客户掌握。'},
+'gfl':{a:'切入角度：贴地 · 看感觉 · 长线',s:'「您好，经营业务最难得的是安心，您在外奋斗，家人生活安稳同样重要。长期分红储蓄人寿的意义，是将一笔资金与业务分开：缴清保费后可安排定期非保证收入，按月或按年派发、可暂停后重新开始，配合家人开支；第 1 个保单周年日起可变更被保险人，传承安排更灵活；另有指定重大疾病及精神疾病预支保障，可锁定最高达终了红利的100%。同时须清楚说明，非保证部分并非保证，提前退保可能损失本金。期限与金额可从容商讨，最重要的是不影响公司现金流。」',n:'了解家庭成员、收入提取时间与传承想法，安排一次轻松的会面，先谈家人需要及更改受保人安排，再谈产品文件。'},
+'vns':{a:'切入角度：离地 · 看数字 · 短线',s:'「您好，先关心您公司近况，业务与收款是否顺利？再看宏观数字：香港金管局基本利率4.50%、1个月HIBOR 4.152%、人民币即期汇率为每美元6.7047，利率处于高位，闲置资金存放在活期账户，机会成本相当明显。短线安排可分两层：大部分资金以定期存款锁定利率，市场参考美元12个月3.40%、港元12个月3.10%，实际以银行最新公布为准；如您持有期限内无需动用的闲置资金，并对汇率有明确观点，可研究货币挂钩 SIP：重视稳健者可选 Fixed Rate Currency，接受到期兑换货币者可选 Dual Currency，预期汇率区间横盘者可选 Double No Touch；须说明回报有上限、不可提前赎回，并涉及银行信用风险，先按机制逐一测算，确保不影响公司与家人生活。」',n:'以市场报价开场，先确认是否有闲置资金及汇率观点，再展示定期存款利息与 SIP 按机制测算（按需要考虑 Fixed Rate Currency、Dual Currency 或 Double No Touch），让客户按风险承受能力选择，不施加压力。'},
+'vnl':{a:'切入角度：离地 · 看数字 · 长线',s:'「您好，从资产配置角度看，企业资金与家庭财富应分开规划。公司账户负责运营与流动性；家庭资金方面，可运用长期分红储蓄人寿作长期累积：保证现金价值加非保证终了红利，7 种保单货币可选、第 3 个保单周年日起可转换，配合子女升学或海外安排；也可锁定终了红利提取，身故保险金以保证现金价值加终了红利与已缴保费总额两者中较高者为准（附条件）。须留意非保证并非保证，提前退保可能损失本金。我们先以数字比较缴费期与货币，再决定配置比例。」',n:'邀请客户进行资产盘点，列出运营资金、家庭储备与长期配置三层，确认货币与提取需要，再检视保险计划文件，让客户与家人有充分时间考虑。'},
+'vfs':{a:'切入角度：离地 · 看感觉 · 短线',s:'「您好，市场消息每日变化，您最需要的或许是一份确定性与安心。与其追逐市场情况，不如先把闲置资金安排妥当：定期存款锁定利率、到期时间配合业务与家庭需要，让您在波动环境中保持主动，也可腾出更多时间陪伴家人。待市场情况明朗，再研究其他部署，节奏由您掌握。」',n:'先完成定期存款分段安排，约定下一次检视市场情况的时间，保持联系而不施加压力。'},
+'vfl':{a:'切入角度：离地 · 看感觉 · 长线',s:'「您好，企业规模扩大之后，思考的不只是今年盈利，而是家人生活如何安稳、财富如何延续至下一代。这类长期分红储蓄人寿正是为传承而设：将部分财富与业务风险分隔，第 1 个保单周年日起可变更被保险人，让保障延续至下一代；7 种保单货币、第 3 个周年日起可转换，配合家族跨境安排；身故保险金以保证现金价值加终了红利与已缴保费总额两者中较高者为准（附条件）。同时须清楚说明，非保证部分并非保证，提前退保可能损失本金。这方面值得提前规划，可慢慢商讨。」',n:'邀请客户深入交流传承目标与家族安排，再按需要介绍变更被保险人、货币转换与身故保险金条款，预留时间让家人共同参与。'}
 }};
 
-/* 每日排程更新貨品走勢時，八類一齊刷新（包括獨立成類的「3C 產品」與「環球二級市場產品」，不要歸納入機械設備），同步按最新走勢判斷並更新每項 st：'up'=▲有利、'dn'=▼受挫、'flat'=◆中性（繁簡兩邊保持一致）。3C 產品看電腦／通訊／消費電子硬件與配件的產品周期、換機需求與配件生態，與「消費電子」（整體出貨、AI 伺服器等）分工；環球二級市場產品按金融定義：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場，優先覆蓋香港、美國、中國市場的港股／美股／A股、債券、ETF、期權期貨走勢、流動性、成交與資金流向。 */
+/* 每日定時更新貨品走勢時，八類一併刷新（包括獨立成類的「3C 產品」與「環球二級市場產品」，切勿歸納入機械設備），同步按最新走勢判斷並更新每項 st：'up'=▲有利、'dn'=▼受挫、'flat'=◆中性（繁簡兩版保持一致）。3C 產品關注電腦／通訊／消費電子硬件與配件的產品周期、換機需求與配件生態，與「消費電子」（整體出貨、AI 伺服器等）分工；環球二級市場產品按金融定義：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場，優先覆蓋香港、美國、中國市場的港股／美股／A股、債券、ETF、期權期貨走勢、流動性、成交與資金流向。 */
 var GOODS={
 hant:[
-{h:'IC／半導體',st:'up',s:'出口金額大升，價格帶動',trend:'截至2026年12月24日（數據見來源）：2026年1至11月中國IC出口金額按年上升102.6%，數量只上升3.1%，升幅主要由價格帶動；11月出口金額按年上升110.2%。 留意：出口價格波動、晶片貿易緊張及關稅變化可能影響訂單與收款金額。',chat:'「您好，近來訂單、收款與交貨期是否順利？出口價格變化較大，家人與團隊近況一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://www.vlsi.kr/en/china-ic-exports-nov26-mb-en/',srcN:'www.vlsi.kr（12月24日簡報來源）'},
-{h:'衣物／紡織',st:'up',s:'11月出口按年上升8.9%',trend:'截至2026年12月24日（數據見來源）：2026年11月中國紡織品及衣物出口為259.9億美元，按年上升8.9%；其中衣物出口為127.3億美元，按年上升9.8%。 留意：原材料價格、關稅、交貨期及庫存變化可能影響訂單利潤。',chat:'「您好，近來訂單、收款與交貨期是否順利？季節性訂單安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://hongtexus.cn/en/blog/china-textile-exports-november-2026-data',srcN:'hongtexus.cn（12月24日簡報來源）'},
-{h:'消費電子',st:'dn',s:'記憶體價格上升，手機需求受抑',trend:'截至2026年12月24日（數據見來源）：消費電子供應鏈受記憶體價格上升影響，智能手機需求受抑；家電、影音及智能家居整機方面，資料未有提及具體銷售數字。 留意：零部件價格、庫存、交貨期及整機換機周期變化。',chat:'「您好，近來訂單、庫存與交貨期是否順利？零部件價格變化對業務有否影響，家人一切安好嗎？」',rm:'先商討貨款結算存款與營運流動性，再將年期內無須動用的閒置資金安排定期存款，並按收款貨幣確認匯率安排。',src:'https://news.futunn.com/en/post/1007865074/the-long-winter-of-consumer-electronics?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1007865074%22%7D',srcN:'news.futunn.com（12月24日簡報來源）'},
-{h:'3C 產品',st:'dn',s:'換機周期延長，PC出貨預測下跌',trend:'截至2026年12月24日（數據見來源）：電腦、通訊設備、穿戴與周邊配件受記憶體及零部件價格上升影響，換機周期延長；2026年全球個人電腦出貨量預測按年下跌13%。 留意：產品周期、換機需求、配件生態、庫存及零部件價格變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？換機需求與配件銷售近況如何，家人一切安好嗎？」',rm:'以換機需求與配件生態為切入，先商討貨款結算存款及閒置資金定期存款，並按收款貨幣確認匯率安排。',src:'https://www.macrostream.ai/articles/6b061d47cdb682e4b86a2e58',srcN:'www.macrostream.ai（12月24日簡報來源）'},
-{h:'環球二級市場產品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收市：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場，優先涵蓋香港、美國、中國，絕非二手貨品。12月23日港股上升1.63%，成交額為1,825.86億港元；美國標準普爾500指數上升0.82%，收報7,378.44點，上證綜合指數下跌0.68%，債券ETF於截至12月11日一週錄得52億美元流入，資料未有提及期權及期貨成交。 留意：市場波動、流動性、利率與匯率變化，以及期權及期貨槓桿風險。',chat:'「您好，近來港股、美股與A股波動有否影響您的閒置資金部署與流動資金需要？家人一切安好嗎？」',rm:'商討閒置資金如何配合定期存款與儲蓄保險；年期內無須動用才按匯率看法提及貨幣掛鈎機制，不推介個別證券，亦不保證回報。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日簡報來源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（債券ETF）'},
-{h:'新能源',st:'dn',s:'出口退稅將下調及取消',trend:'截至2026年12月24日（數據見來源）：新能源汽車出口退稅率將於2027年4月1日由13%降至9%，電池退稅將於2027年1月1日取消，企業須處理成本轉嫁或利潤受壓。 留意：退稅時間表、關稅、出口價格及交貨期變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？退稅安排變化對出貨計劃有否影響，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://capitaltimes.asia/asia/china/how-china-export-vat-rebates-work-solar-batteries-evs/',srcN:'capitaltimes.asia（12月24日簡報來源）'},
-{h:'機械設備',st:'up',s:'3D打印機出口按年上升95%',trend:'截至2026年12月24日（數據見來源）：2026年1至11月中國3D打印機出口771萬台，按年上升95%，金額為人民幣200.8億元，設備需求表現強勁。 留意：設備價格、零部件供應、交貨期及關稅變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？設備出貨安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://nozzle4.com/blog/china-3d-printer-exports-7-71-million-units-11-months/',srcN:'nozzle4.com（12月24日簡報來源）'},
-{h:'日用消費品',st:'up',s:'玩具、家具、鞋類出口上升',trend:'截至2026年12月24日（數據見來源）：2026年11月中國玩具出口按年上升15.8%，家具出口上升5.9%，鞋類出口上升5.0%，日用消費品出口表現改善。 留意：季節性訂單、庫存、價格波動及關稅變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？季節性庫存安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://www.uobgroup.com/assets/web-resources/research/pdf/MN_261208D.pdf?utm_source=openai',srcN:'www.uobgroup.com（12月24日簡報來源）'}
+{h:'IC／半導體',st:'up',s:'出口金額大幅上升，由價格帶動',trend:'截至2026年12月24日（數據見來源）：2026年1至11月中國IC出口金額按年上升102.6%，數量僅上升3.1%，升幅主要由價格帶動；11月出口金額按年上升110.2%。須留意：出口價格波動、晶片貿易緊張及關稅變化可能影響訂單與收款金額。',chat:'「您好，近來訂單、收款與交貨期是否順利？出口價格變化較大，家人與團隊近況一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://www.vlsi.kr/en/china-ic-exports-nov26-mb-en/',srcN:'www.vlsi.kr（12月24日簡報來源）'},
+{h:'衣物／紡織',st:'up',s:'11月出口按年上升8.9%',trend:'截至2026年12月24日（數據見來源）：2026年11月中國紡織品及衣物出口為259.9億美元，按年上升8.9%；其中服装出口為127.3億美元，按年上升9.8%。須留意：原材料價格、關稅、交貨期及庫存變化可能影響訂單利潤。',chat:'「您好，近來訂單、收款與交貨期是否順利？季節性訂單安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://hongtexus.cn/en/blog/china-textile-exports-november-2026-data',srcN:'hongtexus.cn（12月24日簡報來源）'},
+{h:'消費電子',st:'dn',s:'記憶體價格上升，手機需求受抑',trend:'截至2026年12月24日（數據見來源）：消費電子供應鏈受記憶體價格上升影響，智能手機需求受抑；家電、影音及智能家居整機方面，資料未提及具體銷售數字。須留意：零部件價格、庫存、交貨期及整機換機周期變化。',chat:'「您好，近來訂單、庫存與交貨期是否順利？零部件價格變化對業務有否影響，家人一切安好嗎？」',rm:'先商討貨款結算存款與營運流動性，再將年期內無須動用的閒置資金安排定期存款，並按收款貨幣確認匯率安排。',src:'https://news.futunn.com/en/post/1007865074/the-long-winter-of-consumer-electronics?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1007865074%22%7D',srcN:'news.futunn.com（12月24日簡報來源）'},
+{h:'3C 產品',st:'dn',s:'換機周期延長，個人電腦出貨量預測下跌',trend:'截至2026年12月24日（數據見來源）：電腦、通訊設備、穿戴與周邊配件受記憶體及零部件價格上升影響，換機周期延長；2026年全球個人電腦出貨量預測按年下跌13%。須留意：產品周期、換機需求、配件生態、庫存及零部件價格變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？換機需求與配件銷售近況如何，家人一切安好嗎？」',rm:'以換機需求與配件生態為切入，先商討貨款結算存款及閒置資金定期存款，並按收款貨幣確認匯率安排。',src:'https://www.macrostream.ai/articles/6b061d47cdb682e4b86a2e58',srcN:'www.macrostream.ai（12月24日簡報來源）'},
+{h:'環球二級市場產品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收市：二級市場（又稱次級市場，Secondary Market）指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的市場，優先涵蓋香港、美國、中國，絕非二手貨品。12月23日港股上升1.63%，成交額為1,825.86億港元；美國標準普爾500指數上升0.82%，收報7,378.44點，上證綜合指數下跌0.68%，債券ETF在截至12月11日的一週內錄得52億美元流入，資料未提及期權及期貨成交。須留意：市場波動、流動性、利率與匯率變化，以及期權及期貨槓桿風險。',chat:'「您好，近來港股、美股與A股波動有否影響您的閒置資金部署與流動資金需要？家人一切安好嗎？」',rm:'商討閒置資金如何配合定期存款與儲蓄保險；僅在年期內無須動用時，才按匯率觀點提及貨幣掛鈎機制，不推介個別證券，亦不保證回報。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日簡報來源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（債券ETF）'},
+{h:'新能源',st:'dn',s:'出口退稅率將下調，電池退稅將取消',trend:'截至2026年12月24日（數據見來源）：新能源汽車出口退稅率將於2027年4月1日由13%降至9%，電池退稅將於2027年1月1日取消，企業須處理成本轉嫁或利潤受壓。須留意：退稅時間表、關稅、出口價格及交貨期變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？退稅安排變化對出貨計劃有否影響，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://capitaltimes.asia/asia/china/how-china-export-vat-rebates-work-solar-batteries-evs/',srcN:'capitaltimes.asia（12月24日簡報來源）'},
+{h:'機械設備',st:'up',s:'3D打印機出口按年上升95%',trend:'截至2026年12月24日（數據見來源）：2026年1至11月中國3D打印機出口771萬台，按年上升95%，金額為人民幣200.8億元，設備需求表現強勁。須留意：設備價格、零部件供應、交貨期及關稅變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？設備出貨安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://nozzle4.com/blog/china-3d-printer-exports-7-71-million-units-11-months/',srcN:'nozzle4.com（12月24日簡報來源）'},
+{h:'日用消費品',st:'up',s:'玩具、家具、鞋類出口均告上升',trend:'截至2026年12月24日（數據見來源）：2026年11月中國玩具出口按年上升15.8%，家具出口上升5.9%，鞋類出口上升5.0%，日用消費品出口表現改善。須留意：季節性訂單、庫存、價格波動及關稅變化。',chat:'「您好，近來訂單、收款與交貨期是否順利？季節性庫存安排進展如何，家人一切安好嗎？」',rm:'先商討美元、人民幣或港元貨款結算存款，再將年期內無須動用的閒置資金安排定期存款，並確認匯率需要。',src:'https://www.uobgroup.com/assets/web-resources/research/pdf/MN_261208D.pdf?utm_source=openai',srcN:'www.uobgroup.com（12月24日簡報來源）'}
 ],
 hans:[
-{h:'IC／半导体',st:'up',s:'出口金额大升，价格带动',trend:'截至2026年12月24日（数据见来源）：2026年1至11月中国IC出口金额同比上升102.6%，数量只上升3.1%，升幅主要由价格带动；11月出口金额同比上升110.2%。 留意：出口价格波动、芯片贸易紧张及关税变化可能影响订单与收款金额。',chat:'「您好，近来订单、收款与交货期是否顺利？出口价格变化较大，家人与团队近况一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://www.vlsi.kr/en/china-ic-exports-nov26-mb-en/',srcN:'www.vlsi.kr（12月24日简报来源）'},
-{h:'衣物／纺织',st:'up',s:'11月出口同比上升8.9%',trend:'截至2026年12月24日（数据见来源）：2026年11月中国纺织品及衣物出口为259.9亿美元，同比上升8.9%；其中衣物出口为127.3亿美元，同比上升9.8%。 留意：原材料价格、关税、交货期及库存变化可能影响订单利润。',chat:'「您好，近来订单、收款与交货期是否顺利？季节性订单安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://hongtexus.cn/en/blog/china-textile-exports-november-2026-data',srcN:'hongtexus.cn（12月24日简报来源）'},
-{h:'消费电子',st:'dn',s:'存储价格上升，手机需求受抑',trend:'截至2026年12月24日（数据见来源）：消费电子供应链受存储价格上升影响，智能手机需求受抑；家电、影音及智能家居整机方面，资料未有提及具体销售数字。 留意：零部件价格、库存、交货期及整机换机周期变化。',chat:'「您好，近来订单、库存与交货期是否顺利？零部件价格变化对业务有否影响，家人一切安好吗？」',rm:'先商讨货款结算存款与营运流动性，再将期限内无须动用的闲置资金安排定期存款，并按收款货币确认汇率安排。',src:'https://news.futunn.com/en/post/1007865074/the-long-winter-of-consumer-electronics?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1007865074%22%7D',srcN:'news.futunn.com（12月24日简报来源）'},
-{h:'3C 产品',st:'dn',s:'换机周期延长，PC出货预测下跌',trend:'截至2026年12月24日（数据见来源）：电脑、通讯设备、穿戴与周边配件受存储及零部件价格上升影响，换机周期延长；2026年全球个人电脑出货量预测同比下跌13%。 留意：产品周期、换机需求、配件生态、库存及零部件价格变化。',chat:'「您好，近来订单、收款与交货期是否顺利？换机需求与配件销售近况如何，家人一切安好吗？」',rm:'以换机需求与配件生态为切入，先商讨货款结算存款及闲置资金定期存款，并按收款货币确认汇率安排。',src:'https://www.macrostream.ai/articles/6b061d47cdb682e4b86a2e58',srcN:'www.macrostream.ai（12月24日简报来源）'},
-{h:'环球二级市场产品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收盘：二级市场（又称次级市场，Secondary Market）指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的市场，优先涵盖香港、美国、中国，绝非二手货品。12月23日港股上升1.63%，成交额为1,825.86亿港元；美国标准普尔500指数上升0.82%，收报7,378.44点，上证综合指数下跌0.68%，债券ETF于截至12月11日一周录得52亿美元流入，资料未有提及期权及期货成交。 留意：市场波动、流动性、利率与汇率变化，以及期权及期货杠杆风险。',chat:'「您好，近来港股、美股与A股波动有否影响您的闲置资金部署与流动资金需要？家人一切安好吗？」',rm:'商讨闲置资金如何配合定期存款与储蓄保险；期限内无须动用才按汇率看法提及货币挂钩机制，不推介个别证券，亦不保证回报。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日简报来源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（债券ETF）'},
-{h:'新能源',st:'dn',s:'出口退税将下调及取消',trend:'截至2026年12月24日（数据见来源）：新能源汽车出口退税率将于2027年4月1日由13%降至9%，电池退税将于2027年1月1日取消，企业须处理成本转嫁或利润受压。 留意：退税时间表、关税、出口价格及交货期变化。',chat:'「您好，近来订单、收款与交货期是否顺利？退税安排变化对出货计划有否影响，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://capitaltimes.asia/asia/china/how-china-export-vat-rebates-work-solar-batteries-evs/',srcN:'capitaltimes.asia（12月24日简报来源）'},
-{h:'机械设备',st:'up',s:'3D打印机出口同比上升95%',trend:'截至2026年12月24日（数据见来源）：2026年1至11月中国3D打印机出口771万台，同比上升95%，金额为人民币200.8亿元，设备需求表现强劲。 留意：设备价格、零部件供应、交货期及关税变化。',chat:'「您好，近来订单、收款与交货期是否顺利？设备出货安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://nozzle4.com/blog/china-3d-printer-exports-7-71-million-units-11-months/',srcN:'nozzle4.com（12月24日简报来源）'},
-{h:'日用消费品',st:'up',s:'玩具、家具、鞋类出口上升',trend:'截至2026年12月24日（数据见来源）：2026年11月中国玩具出口同比上升15.8%，家具出口上升5.9%，鞋类出口上升5.0%，日用消费品出口表现改善。 留意：季节性订单、库存、价格波动及关税变化。',chat:'「您好，近来订单、收款与交货期是否顺利？季节性库存安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无须动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://www.uobgroup.com/assets/web-resources/research/pdf/MN_261208D.pdf?utm_source=openai',srcN:'www.uobgroup.com（12月24日简报来源）'}
+{h:'IC／半导体',st:'up',s:'出口金额大幅上升，由价格带动',trend:'截至2026年12月24日（数据见来源）：2026年1至11月中国IC出口金额同比上升102.6%，数量仅上升3.1%，涨幅主要由价格带动；11月出口金额同比上升110.2%。须留意：出口价格波动、芯片贸易紧张及关税变化可能影响订单与收款金额。',chat:'「您好，近来订单、收款与交货期是否顺利？出口价格变化较大，家人与团队近况一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无需动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://www.vlsi.kr/en/china-ic-exports-nov26-mb-en/',srcN:'www.vlsi.kr（12月24日简报来源）'},
+{h:'服装／纺织',st:'up',s:'11月出口同比上升8.9%',trend:'截至2026年12月24日（数据见来源）：2026年11月中国纺织品及服装出口为259.9亿美元，同比上升8.9%；其中服装出口为127.3亿美元，同比上升9.8%。须留意：原材料价格、关税、交货期及库存变化可能影响订单利润。',chat:'「您好，近来订单、收款与交货期是否顺利？季节性订单安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无需动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://hongtexus.cn/en/blog/china-textile-exports-november-2026-data',srcN:'hongtexus.cn（12月24日简报来源）'},
+{h:'消费电子',st:'dn',s:'存储价格上升，手机需求受抑',trend:'截至2026年12月24日（数据见来源）：消费电子供应链受存储价格上升影响，智能手机需求受抑；家电、影音及智能家居整机方面，资料未提及具体销售数字。须留意：零部件价格、库存、交货期及整机换机周期变化。',chat:'「您好，近来订单、库存与交货期是否顺利？零部件价格变化对业务是否有影响，家人一切安好吗？」',rm:'先商讨货款结算存款与运营流动性，再将期限内无需动用的闲置资金安排定期存款，并按收款货币确认汇率安排。',src:'https://news.futunn.com/en/post/1007865074/the-long-winter-of-consumer-electronics?level=0&global_content=%7B%22promote_content%22%3A%22nn%3A1007865074%22%7D',srcN:'news.futunn.com（12月24日简报来源）'},
+{h:'3C 产品',st:'dn',s:'换机周期延长，个人电脑出货量预测下跌',trend:'截至2026年12月24日（数据见来源）：电脑、通信设备、可穿戴设备与外围配件受存储及零部件价格上升影响，换机周期延长；2026年全球个人电脑出货量预测同比下跌13%。须留意：产品周期、换机需求、配件生态、库存及零部件价格变化。',chat:'「您好，近来订单、收款与交货期是否顺利？换机需求与配件销售近况如何，家人一切安好吗？」',rm:'以换机需求与配件生态为切入，先商讨货款结算存款及闲置资金定期存款，并按收款货币确认汇率安排。',src:'https://www.macrostream.ai/articles/6b061d47cdb682e4b86a2e58',srcN:'www.macrostream.ai（12月24日简报来源）'},
+{h:'环球二级市场产品',st:'flat',s:'港股升1.63%，美股升、A股回落',trend:'截至2026年12月23日收盘：二级市场（又称次级市场，Secondary Market）指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的市场，优先涵盖香港、美国、中国，绝非二手商品。12月23日港股上升1.63%，成交额为1,825.86亿港元；美国标准普尔500指数上升0.82%，收报7,378.44点，上证综合指数下跌0.68%，债券ETF在截至12月11日的一周内录得52亿美元流入，资料未提及期权及期货成交。须留意：市场波动、流动性、利率与汇率变化，以及期权及期货杠杆风险。',chat:'「您好，近来港股、美股与A股波动是否影响您的闲置资金部署与流动资金需要？家人一切安好吗？」',rm:'商讨闲置资金如何配合定期存款与储蓄保险；仅在期限内无需动用时，才按汇率观点提及货币挂钩机制，不推介个别证券，也不保证回报。',src:'https://mpf.hk/en/hsi-close-fade-mpf/',srcN:'mpf.hk（12月24日简报来源）',src2:'https://etfiq.com/research/daily/2026-12-11-bond-etfs-in-buffer-etfs-out/',src2N:'etfiq.com（债券ETF）'},
+{h:'新能源',st:'dn',s:'出口退税率将下调，电池退税将取消',trend:'截至2026年12月24日（数据见来源）：新能源汽车出口退税率将于2027年4月1日由13%降至9%，电池退税将于2027年1月1日取消，企业须处理成本转嫁或利润受压。须留意：退税时间表、关税、出口价格及交货期变化。',chat:'「您好，近来订单、收款与交货期是否顺利？退税安排变化对出货计划是否有影响，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无需动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://capitaltimes.asia/asia/china/how-china-export-vat-rebates-work-solar-batteries-evs/',srcN:'capitaltimes.asia（12月24日简报来源）'},
+{h:'机械设备',st:'up',s:'3D打印机出口同比上升95%',trend:'截至2026年12月24日（数据见来源）：2026年1至11月中国3D打印机出口771万台，同比上升95%，金额为人民币200.8亿元，设备需求表现强劲。须留意：设备价格、零部件供应、交货期及关税变化。',chat:'「您好，近来订单、收款与交货期是否顺利？设备出货安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无需动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://nozzle4.com/blog/china-3d-printer-exports-7-71-million-units-11-months/',srcN:'nozzle4.com（12月24日简报来源）'},
+{h:'日用消费品',st:'up',s:'玩具、家具、鞋类出口均有所上升',trend:'截至2026年12月24日（数据见来源）：2026年11月中国玩具出口同比上升15.8%，家具出口上升5.9%，鞋类出口上升5.0%，日用消费品出口表现改善。须留意：季节性订单、库存、价格波动及关税变化。',chat:'「您好，近来订单、收款与交货期是否顺利？季节性库存安排进展如何，家人一切安好吗？」',rm:'先商讨美元、人民币或港元货款结算存款，再将期限内无需动用的闲置资金安排定期存款，并确认汇率需要。',src:'https://www.uobgroup.com/assets/web-resources/research/pdf/MN_261208D.pdf?utm_source=openai',srcN:'www.uobgroup.com（12月24日简报来源）'}
 ]};
 function renderGoods(){
  var t=T[lang];
@@ -1079,93 +1080,93 @@ function renderGoods(){
  }).join('');
 }
 
-/* 每日排程更新選股推介：依前一個交易日美股／港股收市及最近消息重新挑選美股4隻、港股4隻，繁簡同步；tag：'buy'=單買為主、'eln'=股票掛鈎為主、'both'=兩者皆宜；px/chg/dir 必須經核實並標明收市日期與來源，不可估計。維護方式見欄目上方 HTML 註解。 */
+/* 每日定時更新選股推介：按前一個交易日美股／港股收市及最近消息重新挑選美股4隻、港股4隻，繁簡同步；tag：'buy'=單買為主、'eln'=股票掛鈎為主、'both'=兩者皆宜；px/chg/dir 必須經核實並標明收市日期與來源，不可估計。維護方式見欄目上方 HTML 註解。 */
 var STOCKS={
 hant:{us:[
 {n:'英偉達 NVIDIA',code:'NVDA',tag:'buy',px:'US$140.81',chg:'▲ +4.36%',dir:'up',
-news:'12月23日美股晶片股反彈，英偉達升4.36%收報140.81美元，收復周二（12月22日）大部分跌幅；周二跌市源於美國國會通過收緊AI晶片出口限制，標普並將英偉達評級下調至AA-、展望負面。中美貿易休戰延長六個月亦支持大市，標普500升0.82%收報7,378.44點。',
-why:'AI晶片龍頭、成交活躍，適合看好AI資本開支、能承受大幅波動的客戶分段單買；波幅大，股票掛鈎敲入／實物交收機會高，除非行使價折讓夠深、客戶本身願意接貨，否則不建議作掛鈎標的。',
-risk:'出口管制進一步收緊、估值偏高，單日波幅可達數個百分點；通脹數據偏熱，聯儲局明年政策取向仍可能令科技股受壓。',
+news:'12月23日美股晶片股反彈，英偉達上升4.36%，收報140.81美元，收復星期二（12月22日）大部分跌幅；星期二股市下跌源於美國國會通過收緊AI晶片出口限制，標準普爾並將英偉達評級下調至 AA-，展望為負面。中美貿易休戰延長六個月亦為大市提供支持，標準普爾500指數上升0.82%，收報7,378.44點。',
+why:'AI晶片龍頭、成交活躍，適合看好AI資本開支、能承受大幅波動的客戶分段單買；波幅較大，股票掛鈎出現敲入／實物交收的可能性較高，除非行使價折讓足夠，且客戶本身願意持有股份，否則不建議用作掛鈎標的。',
+risk:'出口管制進一步收緊、估值偏高，單日波幅可達數個百分點；通脹數據偏高，聯儲局明年的政策取向仍可能令科技股受壓。',
 src:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',srcN:'新華社英文版（12月23日美股收市）'},
 {n:'微軟 Microsoft',code:'MSFT',tag:'both',px:'US$460.21',chg:'▲ +0.28%',dir:'up',
-news:'12月23日升0.28%收報460.21美元，表現平穩；當日晶片股領漲、大型科技股個別發展，市場同時消化偏熱的通脹數據與聯儲局明年或進一步收緊政策的預期。',
-why:'業務分散、現金流穩定，長線單買可作核心持倉；走勢相對平穩、流動性高，亦適合願意接貨的客戶作股票掛鈎標的，以折讓行使價換取票息。',
-risk:'估值不低，AI投資回報與雲業務增長放緩均可能觸發調整；股票掛鈎回報有上限，股價急升時只能收取票息。',
+news:'12月23日上升0.28%，收報460.21美元，表現平穩；當日晶片股領漲，大型科技股表現不一，市場同時消化偏高的通脹數據，以及聯儲局明年可能進一步收緊政策的預期。',
+why:'業務多元化、現金流穩定，長線單買可作為核心持倉；走勢相對平穩、流動性高，亦適合願意持有股份的客戶用作股票掛鈎標的，以較低行使價換取票息。',
+risk:'估值偏高，AI投資回報與雲業務增長放緩均可能觸發調整；股票掛鈎回報有上限，股價急升時只能收取票息。',
 src:'https://stockanalysis.com/stocks/msft/history/?p=1',srcN:'stockanalysis.com（12月23日收市）',src2:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',src2N:'新華社英文版（市況）'},
 {n:'蘋果 Apple',code:'AAPL',tag:'both',px:'US$342.43',chg:'▲ +0.26%',dir:'up',
-news:'12月23日升0.26%收報342.43美元，晶片股領漲之日表現穩健；消費電子供應鏈受記憶體價格上升影響，智能手機需求受抑（見上方貿易貨品欄）。',
-why:'品牌與生態系統強、回購及派息紀錄穩定，單買適合長線持有；波幅相對溫和、流動性高，亦適合用作股票掛鈎標的。',
-risk:'手機換機周期延長、零部件成本上升及中國市場競爭；關稅與匯率變化亦會影響毛利。',
+news:'12月23日上升0.26%，收報342.43美元，在晶片股領漲當日表現穩健；消費電子供應鏈受記憶體價格上升影響，智能手機需求受抑（見上方貿易貨品欄）。',
+why:'品牌及生態系統實力雄厚，回購及派息紀錄穩定，單買適合長線持有；波幅相對溫和、流動性高，亦適合用作股票掛鈎標的。',
+risk:'手機換機周期延長、零部件成本上升及中國市場競爭加劇；關稅與匯率變化亦可能影響毛利。',
 src:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',srcN:'Business Times（12月23日美股收市）'},
 {n:'摩根大通',code:'JPM',tag:'eln',px:'US$308.99',chg:'▲ +0.48%',dir:'up',
-news:'12月23日升0.48%收報308.99美元，銀行股普遍造好；利率處於高位、通脹偏熱令市場預期聯儲局明年或進一步收緊，淨息差環境相對有利大型銀行。',
-why:'大型銀行龍頭、流動性高、派息紀錄穩定，走勢相對區間化，適合願意接貨的客戶以股票掛鈎方式收取票息、折讓入市；單買則適合看好美國銀行業的長線資金。',
-risk:'信貸周期轉差、市場波動影響投行與交易收入；若聯儲局轉向減息，淨息差優勢收窄。股票掛鈎有敲入及實物交收風險。',
+news:'12月23日上升0.48%，收報308.99美元，銀行股普遍上升；利率處於高位，通脹偏高，令市場預期聯儲局明年可能進一步收緊政策，淨息差環境相對有利大型銀行。',
+why:'大型銀行龍頭股、流動性高、派息紀錄穩定，股價走勢相對呈區間波動，適合願意持有股份的客戶透過股票掛鈎收取票息，並以折讓價入市；單買則適合看好美國銀行業的長線資金。',
+risk:'信貸周期轉弱，市場波動亦可能影響投資銀行及交易收入；若聯儲局轉向減息，淨息差優勢將收窄。股票掛鈎有敲入及實物交收風險。',
 src:'https://stockanalysis.com/stocks/jpm/history/',srcN:'stockanalysis.com（12月23日收市）',src2:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',src2N:'Business Times（市況）'}
 ],hk:[
 {n:'騰訊控股',code:'0700.HK',tag:'both',px:'HK$360.60',chg:'▲ +4.64%',dir:'up',
-news:'12月23日港股四連升，恒指升1.63%收報22,593點；騰訊升4.64%收報360.60港元，成交約143億港元居首，為表現最好藍籌。報道指騰訊、阿里巴巴等中國主要雲服務商擬採購英特爾Crescent Island AI晶片，科網股領漲大市。',
-why:'港股流動性最高的科技龍頭之一，單買適合看好雲業務與AI部署的客戶；成交活躍，願意接貨者亦可作股票掛鈎標的，惟急升後宜以較深折讓設定行使價。',
-risk:'單日急升後短線回吐風險高；監管、遊戲版號及AI晶片供應（出口管制）均為變數。',
+news:'12月23日港股連升四日，恒生指數上升1.63%，收報22,593點；騰訊上升4.64%，收報360.60港元，成交額約143億港元，居首位，為表現最佳的藍籌股。報道指出，騰訊、阿里巴巴等中國主要雲服務商擬採購英特爾 Crescent Island AI 晶片，科技網絡股領漲大市。',
+why:'港股中流動性最高的科技龍頭股之一，單買適合看好雲業務與 AI 部署的客戶；成交活躍，願意持有股份者亦可將其用作股票掛鈎標的，惟股價急升後，宜以較大折讓設定行使價。',
+risk:'股價單日急升後，短線回吐風險較高；監管、遊戲版號及 AI 晶片供應（出口管制）均屬不確定因素。',
 src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收市）',src2:'https://www.hkej.com/landing/articleprint/id/4599005',src2N:'信報（AI晶片消息）'},
 {n:'阿里巴巴',code:'9988.HK',tag:'buy',px:'HK$83.85',chg:'▲ +2.88%',dir:'up',
-news:'12月23日升2.88%收報83.85港元，成交逾75億港元；與騰訊同受雲服務商擬採購AI晶片消息帶動，科網股全日造好。',
-why:'估值修復與雲業務AI部署為主要看點，適合能承受波動的客戶分段單買；股價波幅較大，作股票掛鈎標的敲入機會較高，須折讓夠深且願意接貨才考慮。',
-risk:'中國消費復蘇步伐、電商競爭及監管消息均可令股價大幅波動；中美關係變化亦影響估值。',
+news:'12月23日上升2.88%，收報83.85港元，成交額逾75億港元；與騰訊同受雲服務商擬採購 AI 晶片的消息帶動，科技網絡股全日表現向好。',
+why:'估值修復及雲業務的 AI 部署為主要看點，適合能承受波動的客戶分段單買；股價波幅較大，用作股票掛鈎標的時敲入可能性較高，須在折讓足夠且客戶願意持有股份時才可考慮。',
+risk:'中國消費復蘇步伐、電子商務競爭及監管消息，均可能令股價大幅波動；中美關係變化亦影響估值。',
 src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收市）'},
 {n:'匯豐控股',code:'0005.HK',tag:'eln',px:'HK$123.00',chg:'▲ +1.74%',dir:'up',
-news:'12月23日升1.74%收報123.00港元，金融股造好；匯豐12月22日在港回購約18萬股，涉資約2,171萬港元，回購提供支持。香港基本利率4.50%、1個月HIBOR 4.152%，高利率環境有利淨息差。',
-why:'高息銀行股、走勢相對區間化，適合願意接貨的客戶以股票掛鈎收取票息；單買適合追求股息收入的長線資金。',
-risk:'利率見頂回落將收窄淨息差；信貸質素、英國及亞洲業務監管與匯率均為風險。股票掛鈎有敲入及實物交收風險。',
+news:'12月23日上升1.74%，收報123.00港元，金融股表現向好；匯豐於12月22日在港回購約18萬股，涉及金額約2,171萬港元，回購為股價提供支持。香港基本利率4.50%、1個月HIBOR 4.152%，高利率環境有利淨息差。',
+why:'高股息銀行股，股價走勢相對呈區間波動，適合願意持有股份的客戶透過股票掛鈎收取票息；單買適合追求股息收入的長線資金。',
+risk:'利率見頂回落將收窄淨息差；信貸質素、英國及亞洲業務的監管及匯率均屬風險因素。股票掛鈎有敲入及實物交收風險。',
 src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收市）',src2:'https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news_detail.php?newsid=2026122323&page=1&section=related&code=5',src2N:'經濟通（回購消息）'},
 {n:'中國移動',code:'0941.HK',tag:'eln',px:'HK$79.30',chg:'▲ +1.54%',dir:'up',
-news:'12月23日升1.54%收報79.30港元，隨大市造好；股息率約6.9厘、市盈率約11.1倍（12月23日市場數據），屬高息低波幅的電訊股。',
-why:'派息吸引、波幅低、流動性充足，是典型的股票掛鈎標的，適合願意接貨、以收息為目標的客戶；單買亦適合追求穩定股息收入的資金。',
-risk:'增長相對平穩，股價爆發力有限；派息政策、資本開支及人民幣匯率變化會影響回報。股票掛鈎回報有上限，股價急升時只能收取票息。',
+news:'12月23日上升1.54%，收報79.30港元，隨大市上升；股息率約6.9%、市盈率約11.1倍（12月23日市場數據），屬高股息、低波幅的電訊股。',
+why:'股息吸引、波幅較低、流動性充足，是典型的股票掛鈎標的，適合願意持有股份、以收取股息為目標的客戶；單買亦適合追求穩定股息收入的資金。',
+risk:'增長相對平穩，股價上升動力有限；派息政策、資本開支及人民幣匯率變化均可能影響回報。股票掛鈎回報有上限，股價急升時只能收取票息。',
 src:'https://stockanalysis.com/quote/hkg/0941/history/',srcN:'stockanalysis.com（12月23日收市）',src2:'https://www.jpmhkwarrants.com/zh-hk/market-statistics/underlying/underlying-terms/code/941',src2N:'摩根大通認股證網站（股息率／市盈率）'}
 ]},
 hans:{us:[
 {n:'英伟达 NVIDIA',code:'NVDA',tag:'buy',px:'US$140.81',chg:'▲ +4.36%',dir:'up',
-news:'12月23日美股芯片股反弹，英伟达升4.36%收报140.81美元，收复周二（12月22日）大部分跌幅；周二跌市源于美国国会通过收紧AI芯片出口限制，标普并将英伟达评级下调至AA-、展望负面。中美贸易休战延长六个月亦支持大市，标普500升0.82%收报7,378.44点。',
-why:'AI芯片龙头、成交活跃，适合看好AI资本开支、能承受大幅波动的客户分段单买；波幅大，股票挂钩敲入／实物交收机会高，除非行使价折让够深、客户本身愿意接货，否则不建议作挂钩标的。',
-risk:'出口管制进一步收紧、估值偏高，单日波幅可达数个百分点；通胀数据偏热，美联储明年政策取向仍可能令科技股受压。',
+news:'12月23日美股芯片股反弹，英伟达上升4.36%，收报140.81美元，收复周二（12月22日）大部分跌幅；周二股市下跌源于美国国会通过收紧AI芯片出口限制，标准普尔并将英伟达评级下调至 AA-，展望为负面。中美贸易休战延长六个月也为大盘提供支持，标准普尔500指数上升0.82%，收报7,378.44点。',
+why:'AI芯片龙头、成交活跃，适合看好AI资本开支、能承受大幅波动的客户分批买入；波动较大，股票挂钩出现敲入／实物交收的可能性较高，除非行使价折价足够，且客户本身愿意持有股份，否则不建议用作挂钩标的。',
+risk:'出口管制进一步收紧、估值偏高，单日波动可达数个百分点；通胀数据偏高，美联储明年的政策取向仍可能令科技股受压。',
 src:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',srcN:'新华社英文版（12月23日美股收盘）'},
 {n:'微软 Microsoft',code:'MSFT',tag:'both',px:'US$460.21',chg:'▲ +0.28%',dir:'up',
-news:'12月23日升0.28%收报460.21美元，表现平稳；当日芯片股领涨、大型科技股个别发展，市场同时消化偏热的通胀数据与美联储明年或进一步收紧政策的预期。',
-why:'业务分散、现金流稳定，长线单买可作核心持仓；走势相对平稳、流动性高，亦适合愿意接货的客户作股票挂钩标的，以折让行使价换取票息。',
-risk:'估值不低，AI投资回报与云业务增长放缓均可能触发调整；股票挂钩回报有上限，股价急升时只能收取票息。',
-src:'https://stockanalysis.com/stocks/msft/history/?p=1',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',src2N:'新华社英文版（市况）'},
+news:'12月23日上升0.28%，收报460.21美元，表现平稳；当日芯片股领涨，大型科技股表现不一，市场同时消化偏高的通胀数据，以及美联储明年可能进一步收紧政策的预期。',
+why:'业务多元化、现金流稳定，长期直接买入可作为核心持仓；走势相对平稳、流动性高，也适合愿意持有股份的客户用作股票挂钩标的，以较低行使价换取票息。',
+risk:'估值偏高，AI投资回报与云业务增长放缓均可能触发调整；股票挂钩回报有上限，股价急升时只能收取票息。',
+src:'https://stockanalysis.com/stocks/msft/history/?p=1',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://english.news.cn/20261224/33bf2be9c30b4333874538a5da31dfaf/c.html',src2N:'新华社英文版（市场情况）'},
 {n:'苹果 Apple',code:'AAPL',tag:'both',px:'US$342.43',chg:'▲ +0.26%',dir:'up',
-news:'12月23日升0.26%收报342.43美元，芯片股领涨之日表现稳健；消费电子供应链受存储价格上升影响，智能手机需求受抑（见上方贸易货品栏）。',
-why:'品牌与生态系统强、回购及派息记录稳定，单买适合长线持有；波幅相对温和、流动性高，亦适合用作股票挂钩标的。',
-risk:'手机换机周期延长、零部件成本上升及中国市场竞争；关税与汇率变化亦会影响毛利。',
+news:'12月23日上升0.26%，收报342.43美元，在芯片股领涨当日表现稳健；消费电子供应链受存储价格上升影响，智能手机需求受抑（见上方贸易商品栏）。',
+why:'品牌及生态系统实力雄厚，回购及分红记录稳定，直接买入适合长期持有；波动相对温和、流动性高，也适合用作股票挂钩标的。',
+risk:'手机换机周期延长、零部件成本上升及中国市场竞争加剧；关税与汇率变化也可能影响毛利润。',
 src:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',srcN:'Business Times（12月23日美股收盘）'},
 {n:'摩根大通',code:'JPM',tag:'eln',px:'US$308.99',chg:'▲ +0.48%',dir:'up',
-news:'12月23日升0.48%收报308.99美元，银行股普遍造好；利率处于高位、通胀偏热令市场预期美联储明年或进一步收紧，净息差环境相对有利大型银行。',
-why:'大型银行龙头、流动性高、派息记录稳定，走势相对区间化，适合愿意接货的客户以股票挂钩方式收取票息、折让入市；单买则适合看好美国银行业的长线资金。',
-risk:'信贷周期转差、市场波动影响投行与交易收入；若美联储转向减息，净息差优势收窄。股票挂钩有敲入及实物交收风险。',
-src:'https://stockanalysis.com/stocks/jpm/history/',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',src2N:'Business Times（市况）'}
+news:'12月23日上升0.48%，收报308.99美元，银行股普遍上升；利率处于高位，通胀偏高，令市场预期美联储明年可能进一步收紧政策，净息差环境相对有利大型银行。',
+why:'大型银行龙头股、流动性高、分红记录稳定，股价走势相对呈区间波动，适合愿意持有股份的客户通过股票挂钩收取票息，并以折价入场；直接买入则适合看好美国银行业的长线资金。',
+risk:'信贷周期转弱，市场波动也可能影响投资银行及交易收入；若美联储转向降息，净息差优势将收窄。股票挂钩有敲入及实物交收风险。',
+src:'https://stockanalysis.com/stocks/jpm/history/',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://www.businesstimes.com.sg/companies-markets/us-wall-street-ends-higher-nvidia-trade-choppy-inflation-data-spurs-caution',src2N:'Business Times（市场情况）'}
 ],hk:[
 {n:'腾讯控股',code:'0700.HK',tag:'both',px:'HK$360.60',chg:'▲ +4.64%',dir:'up',
-news:'12月23日港股四连升，恒指升1.63%收报22,593点；腾讯升4.64%收报360.60港元，成交约143亿港元居首，为表现最好蓝筹。报道指腾讯、阿里巴巴等中国主要云服务商拟采购英特尔Crescent Island AI芯片，科网股领涨大市。',
-why:'港股流动性最高的科技龙头之一，单买适合看好云业务与AI部署的客户；成交活跃，愿意接货者亦可作股票挂钩标的，惟急升后宜以较深折让设定行使价。',
-risk:'单日急升后短线回吐风险高；监管、游戏版号及AI芯片供应（出口管制）均为变数。',
+news:'12月23日港股连续四个交易日上涨，恒生指数上升1.63%，收报22,593点；腾讯上升4.64%，收报360.60港元，成交额约143亿港元，居首位，为表现最佳的蓝筹股。报道指出，腾讯、阿里巴巴等中国主要云服务商拟采购英特尔Crescent Island AI芯片，互联网科技股领涨大盘。',
+why:'港股中流动性最高的科技龙头股之一，直接买入适合看好云业务与 AI 部署的客户；成交活跃，愿意持有股份者也可将其用作股票挂钩标的，但股价急升后宜以较大折价设定行使价。',
+risk:'股价单日急升后，短线回调风险较高；监管、游戏版号及 AI 芯片供应（出口管制）均属不确定因素。',
 src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收盘）',src2:'https://www.hkej.com/landing/articleprint/id/4599005',src2N:'信报（AI芯片消息）'},
 {n:'阿里巴巴',code:'9988.HK',tag:'buy',px:'HK$83.85',chg:'▲ +2.88%',dir:'up',
-news:'12月23日升2.88%收报83.85港元，成交逾75亿港元；与腾讯同受云服务商拟采购AI芯片消息带动，科网股全日造好。',
-why:'估值修复与云业务AI部署为主要看点，适合能承受波动的客户分段单买；股价波幅较大，作股票挂钩标的敲入机会较高，须折让够深且愿意接货才考虑。',
-risk:'中国消费复苏步伐、电商竞争及监管消息均可令股价大幅波动；中美关系变化亦影响估值。',
+news:'12月23日上升2.88%，收报83.85港元，成交额逾75亿港元；与腾讯同受云服务商拟采购 AI 芯片的消息带动，互联网科技股全日表现向好。',
+why:'估值修复及云业务的 AI 部署为主要看点，适合能承受波动的客户分批买入；股价波动较大，用作股票挂钩标的时敲入可能性较高，须在折价足够且客户愿意持有股份时才可考虑。',
+risk:'中国消费复苏步伐、电商竞争及监管消息，均可能令股价大幅波动；中美关系变化也影响估值。',
 src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收盘）'},
 {n:'汇丰控股',code:'0005.HK',tag:'eln',px:'HK$123.00',chg:'▲ +1.74%',dir:'up',
-news:'12月23日升1.74%收报123.00港元，金融股造好；汇丰12月22日在港回购约18万股，涉资约2,171万港元，回购提供支持。香港基本利率4.50%、1个月HIBOR 4.152%，高利率环境有利净息差。',
-why:'高息银行股、走势相对区间化，适合愿意接货的客户以股票挂钩收取票息；单买适合追求股息收入的长线资金。',
-risk:'利率见顶回落将收窄净息差；信贷质素、英国及亚洲业务监管与汇率均为风险。股票挂钩有敲入及实物交收风险。',
+news:'12月23日上升1.74%，收报123.00港元，金融股表现向好；汇丰于12月22日在港回购约18万股，涉及金额约2,171万港元，回购为股价提供支持。香港基本利率4.50%、1个月HIBOR 4.152%，高利率环境有利净息差。',
+why:'高股息银行股，股价走势相对呈区间波动，适合愿意持有股份的客户通过股票挂钩收取票息；直接买入适合追求股息收入的长线资金。',
+risk:'利率见顶回落将收窄净息差；信贷质量、英国及亚洲业务的监管及汇率均属风险因素。股票挂钩有敲入及实物交收风险。',
 src:'https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60424976/%E8%81%96%E8%AA%95%E5%89%8D%E6%81%92%E6%8C%87%E6%94%B6%E6%BC%B21-6-%E6%9B%BE%E9%A3%86600%E9%BB%9E-%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%88%AA-%E9%A8%B0%E8%A8%8A%E9%98%BF%E9%87%8C%E9%BD%8A%E9%80%A0%E5%A5%BD',srcN:'香港01（12月23日港股收盘）',src2:'https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news_detail.php?newsid=2026122323&page=1&section=related&code=5',src2N:'经济通（回购消息）'},
 {n:'中国移动',code:'0941.HK',tag:'eln',px:'HK$79.30',chg:'▲ +1.54%',dir:'up',
-news:'12月23日升1.54%收报79.30港元，随大市造好；股息率约6.9厘、市盈率约11.1倍（12月23日市场数据），属高息低波幅的电讯股。',
-why:'派息吸引、波幅低、流动性充足，是典型的股票挂钩标的，适合愿意接货、以收息为目标的客户；单买亦适合追求稳定股息收入的资金。',
-risk:'增长相对平稳，股价爆发力有限；派息政策、资本开支及人民币汇率变化会影响回报。股票挂钩回报有上限，股价急升时只能收取票息。',
-src:'https://stockanalysis.com/quote/hkg/0941/history/',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://www.jpmhkwarrants.com/zh-hk/market-statistics/underlying/underlying-terms/code/941',src2N:'摩根大通认股证网站（股息率／市盈率）'}
+news:'12月23日上升1.54%，收报79.30港元，随大盘上升；股息率约6.9%、市盈率约11.1倍（12月23日市场数据），属高股息、低波动的电信股。',
+why:'股息吸引、波动较低、流动性充足，是典型的股票挂钩标的，适合愿意持有股份、以收取股息为目标的客户；直接买入也适合追求稳定股息收入的资金。',
+risk:'增长相对平稳，股价上升动力有限；股息政策、资本开支及人民币汇率变化均可能影响回报。股票挂钩回报有上限，股价急升时只能收取票息。',
+src:'https://stockanalysis.com/quote/hkg/0941/history/',srcN:'stockanalysis.com（12月23日收盘）',src2:'https://www.jpmhkwarrants.com/zh-hk/market-statistics/underlying/underlying-terms/code/941',src2N:'摩根大通权证网站（股息率／市盈率）'}
 ]}};
 function renderStocks(){
  var t=T[lang],d=STOCKS[lang];
@@ -1183,7 +1184,7 @@ function renderStocks(){
   '<p class="stockgroup">'+t.stockHkH+'</p>'+d.hk.map(row).join('');
 }
 
-/* 主要貨幣走勢圖：與主空間儲存的 FX trend 快照完全相同（baseDate 2026-09-24、latestDate 2026-12-23、fetchedAt 2026-12-23T23:55:33Z），來源為歐洲央行每日參考匯率（經 Frankfurter）。FXINDEX 為主空間逐日指數序列（窗口首日＝100，美元為基準線），FXSPOT 為主空間圖例最新匯率。每日更新須直接同步主空間快照的逐日序列，唔好自行以其他基準重取匯率再計算，以免與主空間不一致。圖例預設顯示今日數據（百分比、pairing 匯率標明「今日」；匯率後標示結合今日（FXINDEX 最新一日對上一交易日）與過去三個月方向自動判斷：同升走強、同跌走弱、今日升而三個月跌回升、今日跌而三個月升回落、近乎零持平），名稱旁箭嘴預設摺埋、點按展開過去三個月百分比與指數（標明「過去三個月」，fxOpen 記錄每種貨幣開關、不持久保存）；指數已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 報價跌＝該貨幣走強，反轉已包含在指數內，不可再反轉）。維護方式見欄目上方 HTML 註解。 */
+/* 主要貨幣走勢圖：與主空間儲存的 FX trend 快照完全相同（baseDate 2026-09-24、latestDate 2026-12-23、fetchedAt 2026-12-23T23:55:33Z），來源為歐洲央行每日參考匯率（經 Frankfurter）。FXINDEX 為主空間逐日指數序列（窗口首日＝100，美元為基準線），FXSPOT 為主空間圖例最新匯率。每日更新須直接同步主空間快照的逐日序列，切勿自行以其他基準重新取得匯率再計算，以免與主空間不一致。圖例預設顯示今日數據（百分比、貨幣對匯率標明「今日」；匯率後標示結合今日（FXINDEX 最新一日對上一交易日）與過去三個月方向自動判斷：同升走強、同跌走弱、今日升而三個月跌回升、今日跌而三個月升回落、近乎零持平），名稱旁箭頭預設收起、按下展開過去三個月百分比與指數（標明「過去三個月」，fxOpen 記錄每種貨幣開關、不持久保存）；指數已按該貨幣兌美元計算，USD/CAD、USD/HKD、USD/CNY 報價跌＝該貨幣走強，反轉已包含在指數內，不可再反轉）。維護方式見欄目上方 HTML 註解。 */
 var FXDATES=['09-24','09-25','09-28','09-29','09-30','10-01','10-02','10-05','10-06','10-07','10-08','10-09','10-12','10-13','10-14','10-15','10-16','10-19','10-20','10-21','10-22','10-23','10-26','10-27','10-28','10-29','10-30','11-02','11-03','11-04','11-05','11-06','11-09','11-10','11-11','11-12','11-13','11-16','11-17','11-18','11-19','11-20','11-23','11-24','11-25','11-26','11-27','11-30','12-01','12-02','12-03','12-04','12-07','12-08','12-09','12-10','12-11','12-14','12-15','12-16','12-17','12-18','12-21','12-22','12-23'];
 var FXINDEX={
 EUR:[100,100.32,100.1,99.89,99.89,99.39,98.75,98.57,99.14,98.33,98.41,98.58,98.36,98.43,98.49,98.6,99,98.75,98.66,98.83,98.57,98.47,98.43,98.09,97.94,97.92,98.29,98.67,98.35,99.12,98.74,98.22,98.47,98.65,97.89,97.48,97.23,96.89,96.67,96.49,96.7,96.68,96.23,96.45,96.2,96.55,96.39,95.84,95.95,95.5,95.25,95.02,95.58,95.42,95.72,95.5,95.19,94.61,94.42,94.17,94.23,94.17,94.19,94.04,93.94],
@@ -1330,55 +1331,57 @@ function renderFx(){
  svg.addEventListener('pointerleave',scrubEnd);
 }
 
-/* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不寫版面／logo 改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。 */
+/* 更新歷史：由新至舊，只記錄功能與內容更新（晨會、市況、話術、貨品走勢、新功能），不記錄版面／標誌改動。每日自動更新時，在 hant 與 hans 兩個陣列最前各加入一條 {d:日期,t:標題,p:當日更新摘要}，並同步更新 badge 日期。內容更新後、發佈前，必須完成繁體（正式書面語）與簡體（內地書面用詞）校訂，兩版意思一致，未完成校訂不得發佈。 */
 var HISTORY={
 hant:[
-{d:'2026年12月24日',t:'加入「選股推介」欄目（預設摺埋）',p:'貿易貨品之後、計算工具之前新增選股推介，版面較細、預設摺埋：依前一日收市及最近消息挑選美股4隻（英偉達、微軟、蘋果、摩根大通）與港股4隻（騰訊控股、阿里巴巴、匯豐控股、中國移動），每隻標明適合單買、股票掛鈎或兩者皆宜，點按小箭嘴展開收市價、升跌、消息、揀選理由與風險，並附合規提醒（只供內部參考、非投資建議、股票掛鈎有敲入／實物交收風險、不保證回報）。繁簡同步，每逢星期一至五早上按前一個交易日收市及最近消息更新。'},
-{d:'2026年12月24日',t:'貨幣標示改為走強／走弱／回升／回落四種',p:'「主要貨幣走勢圖」圖例匯率後的標示不再只有走強／走弱，而是結合今日（最新一日對上一交易日）與過去三個月兩個方向：今日升、三個月都升為「走強」；今日跌、三個月都跌為「走弱」；今日升但三個月整體跌為「回升」；今日跌但三個月整體升為「回落」；近乎零為「持平」。例如澳元今日微升、三個月跌7.54%，標示「澳元回升」；港元今日微跌、三個月升0.07%，標示「港元回落」。一眼分清順勢與反彈。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
-{d:'2026年12月24日',t:'貨幣圖例預設顯示今日數據，三個月數據按箭嘴展開',p:'「主要貨幣走勢圖」圖例每種貨幣預設只顯示今日數據：今日（最新一日對上一交易日）百分比、pairing 匯率與走強／走弱／持平，百分比上方標明「今日」；貨幣名稱旁加入小箭嘴，預設摺埋，點按才展開過去三個月百分比與指數（標明「過去三個月」，附指數起點日期），每種貨幣獨立開關。走勢圖保留，點按貨幣名稱仍可突出單一貨幣。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
-{d:'2026年12月24日',t:'貨幣走強／走弱改按最新一日判斷',p:'「主要貨幣走勢圖」圖例匯率後的走強／走弱／持平標示，改按最新一日對上一交易日的升跌判斷，不再按過去三個月；圖例百分比維持顯示過去三個月升跌。USD/CAD、USD/HKD、USD/CNY 等美元行先的報價下跌代表該貨幣走強、上升代表走弱，標示已按此反轉計算，不會寫反。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
-{d:'2026年12月24日',t:'貨幣圖例加入走強／走弱標示',p:'「主要貨幣走勢圖」圖例每對貨幣 pairing 匯率後加入小字，標示該貨幣過去三個月兌美元走強、走弱或持平（例如 EUR/USD 匯率後標示「歐元走弱」）。標示按三個月兌美元指數升跌自動計算：EUR/USD、GBP/USD、AUD/USD、NZD/USD 跌代表該貨幣走弱；USD/CAD、USD/HKD、USD/CNY 等美元行先的報價已在指數中反轉處理，報價升代表該貨幣走弱，不會寫反。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
+{d:'2026年12月24日',t:'繁體與簡體書面語全面校訂',p:'全頁繁體與簡體一併校訂：繁體改為正式書面語，簡體改用內地書面用詞，兩版意思保持一致；清除口語、重複字句及繁簡混雜，並順通句子。此後每逢星期一至五早上內容更新後，發佈前均須先完成繁簡校訂。'},
+{d:'2026年12月24日',t:'加入「選股推介」欄目（預設收起）',p:'貿易貨品之後、計算工具之前新增選股推介，版面較小、預設收起：按前一日收市及最近消息挑選美股4隻（英偉達、微軟、蘋果、摩根大通）與港股4隻（騰訊控股、阿里巴巴、匯豐控股、中國移動），每隻標明適合單買、股票掛鈎或兩者皆宜，按小箭頭展開收市價、升跌、消息、挑選理由與風險，並附合規提醒（只供內部參考、非投資建議、股票掛鈎有敲入／實物交收風險、不保證回報）。繁簡同步，每逢星期一至五早上按前一個交易日收市及最近消息更新。'},
+{d:'2026年12月24日',t:'貨幣標示改為走強／走弱／回升／回落四種',p:'「主要貨幣走勢圖」圖例匯率後的標示不再只有走強／走弱，而是結合今日（最新一日對上一交易日）與過去三個月兩個方向：今日升、三個月都升為「走強」；今日跌、三個月都跌為「走弱」；今日升但三個月整體跌為「回升」；今日跌但三個月整體升為「回落」；近乎零為「持平」。例如澳元今日微升、三個月跌7.54%，標示「澳元回升」；港元今日微跌、三個月升0.07%，標示「港元回落」。可一眼分辨順勢與反彈。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
+{d:'2026年12月24日',t:'貨幣圖例預設顯示今日數據，三個月數據按箭頭展開',p:'「主要貨幣走勢圖」圖例每種貨幣預設只顯示今日數據：今日（最新一日對上一交易日）百分比、貨幣對匯率與走強／走弱／持平，百分比上方標明「今日」；貨幣名稱旁加入小箭頭，預設收起，按下才展開過去三個月百分比與指數（標明「過去三個月」，附指數起點日期），每種貨幣獨立開關。走勢圖保留，按貨幣名稱仍可突出顯示單一貨幣。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
+{d:'2026年12月24日',t:'貨幣走強／走弱改按最新一日判斷',p:'「主要貨幣走勢圖」圖例匯率後的走強／走弱／持平標示，改按最新一日對上一交易日的升跌判斷，不再按過去三個月；圖例百分比維持顯示過去三個月升跌。USD/CAD、USD/HKD、USD/CNY 等美元在前的報價下跌代表該貨幣走強、上升代表走弱，標示已按此反轉計算，不會寫反。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
+{d:'2026年12月24日',t:'貨幣圖例加入走強／走弱標示',p:'「主要貨幣走勢圖」圖例每組貨幣對匯率後加入小字標示，標示該貨幣過去三個月兌美元走強、走弱或持平（例如 EUR/USD 匯率後標示「歐元走弱」）。標示按三個月兌美元指數升跌自動計算：EUR/USD、GBP/USD、AUD/USD、NZD/USD 跌代表該貨幣走弱；USD/CAD、USD/HKD、USD/CNY 等美元在前的報價已在指數中反轉處理，報價上升代表該貨幣走弱，不會寫反。繁簡同步，每逢星期一至五早上隨貨幣數據更新自動重計。'},
 {d:'2026年12月24日',t:'晨會、市況、利率與貨品走勢更新',p:'今日晨會、市場報價（12月23日收市）、關鍵利率、主要貨幣走勢圖（最新12月23日參考匯率）、今日市場切入、話術市況引用與國際貿易貨品八類走勢／寒暄／RM切入／標籤一併更新；主打次序維持存款、儲蓄保險、SIP，全部持平。繁簡同步。'},
-{d:'2026年12月23日',t:'加入「主要貨幣走勢圖」欄目',p:'關鍵利率之後新增主要貨幣走勢圖，可展開摺疊、預設展開：歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣八種貨幣放在同一幅圖，顯示過去三個月（2026年9月23日至12月22日）兌美元指數化走勢（起點＝100，美元為基準線，港元因聯繫匯率貼近美元）。圖例列明每種貨幣最新匯率與三個月升跌，點按圖例可突出單一貨幣，拖動圖表可查看逐日指數；附貨幣選擇的 RM 切入。數據為歐洲央行每日參考匯率並經核對，繁簡同步，每逢星期一至五早上隨市場報價一併刷新滾動三個月窗口。'},
-{d:'2026年12月23日',t:'利率與市況更新，欄目顯示最後更新時間',p:'市場報價更新至12月23日港股／A股收市（恒生指數22,593點、升1.63%；滬深300收報3,929.45點、跌0.69%），標普500與金價維持12月22日收市；關鍵利率經核實維持不變（1 個月 HIBOR 4.152%）。今日晨會、市場報價與關鍵利率三個欄目新增「最後更新」日期與時間（香港時間），每日自動更新時同步改為該欄目數據的實際更新時間。繁簡同步。'},
-{d:'2026年12月23日',t:'關鍵利率可逐項展開過往紀錄',p:'「關鍵利率」四項（聯邦基金利率、金管局基本利率、1 個月 HIBOR、內地 LPR）預設摺埋，點按每項即可展開過往幾次紀錄：聯邦基金利率列近幾次 FOMC 決定、金管局基本利率列近幾次調整、HIBOR 列近幾日定價、LPR 列近幾個月公佈，均附日期、利率與升跌。繁簡同步，紀錄每逢星期一至五早上隨關鍵利率一併維護。'},
-{d:'2026年12月23日',t:'主打產品次序加入升跌標示與排行理由',p:'今日晨會「今日主打次序」與「近期主打產品」每樣產品加入升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平），代表與上一日排行比較的變化，並加一句為何排這個位置：存款持平第一（美港剛加息、年末 HIBOR 高位，鎖息窗口最緊迫）、儲蓄保險升上第二（年末盤點帶動長線家庭與傳承配置）、SIP 跌至第三（假期前交投偏靜、匯率方向未明，客戶多先觀望）。繁簡同步，標示與理由每逢星期一至五早上按當日市況更新。'},
+{d:'2026年12月23日',t:'加入「主要貨幣走勢圖」欄目',p:'關鍵利率之後新增主要貨幣走勢圖，可展開摺疊、預設展開：歐元、英鎊、澳元、紐元、美元、加元、港元、人民幣八種貨幣置於同一圖表，顯示過去三個月（2026年9月23日至12月22日）兌美元指數化走勢（起點＝100，美元為基準線，港元因聯繫匯率貼近美元）。圖例列明每種貨幣最新匯率與三個月升跌，按圖例可突出顯示單一貨幣，拖動圖表可查看逐日指數；附貨幣選擇的 RM 切入。數據為歐洲央行每日參考匯率並經核對，繁簡同步，每逢星期一至五早上隨市場報價一併刷新滾動三個月窗口。'},
+{d:'2026年12月23日',t:'利率與市況更新，欄目顯示最後更新時間',p:'市場報價更新至12月23日港股／A股收市（恒生指數22,593點、升1.63%；滬深300收報3,929.45點、跌0.69%），標準普爾500指數與金價維持12月22日收市；關鍵利率經核實維持不變（1 個月 HIBOR 4.152%）。今日晨會、市場報價與關鍵利率三個欄目新增「最後更新」日期與時間（香港時間），每日自動更新時同步改為該欄目數據的實際更新時間。繁簡同步。'},
+{d:'2026年12月23日',t:'關鍵利率可逐項展開過往紀錄',p:'「關鍵利率」四項（聯邦基金利率、金管局基本利率、1 個月 HIBOR、內地 LPR）預設收起，按每項即可展開此前的紀錄：聯邦基金利率列出近幾次 FOMC 決定、金管局基本利率列出近幾次調整、HIBOR 列出近幾日定價、LPR 列出近幾個月公佈，均附日期、利率及升跌。繁簡同步，紀錄每逢星期一至五早上隨關鍵利率一併維護。'},
+{d:'2026年12月23日',t:'主打產品次序加入升跌標示與排行理由',p:'今日晨會「今日主打次序」與「近期主打產品」每項產品均加入升跌標示（▲ 上升／▼ 下跌／— 持平，固定綠升、紅跌、金持平），代表與上一日排名比較的變化，並加一句說明排名原因：存款持平居首（美國及香港剛加息，年末 HIBOR 處於高位，鎖息窗口最為緊迫）、儲蓄保險升至第二（年末盤點帶動長線家庭及傳承配置）、SIP 跌至第三（假期前交投偏淡、匯率方向未明，客戶多先觀望）。繁簡同步，標示與理由每逢星期一至五早上按當日市況更新。'},
 {d:'2026年12月23日',t:'加入「關鍵利率」欄目',p:'市場報價之後新增關鍵利率：美國聯邦基金利率目標區間、香港金管局基本利率、1 個月 HIBOR、內地 LPR（1 年期及 5 年期以上），每項標明日期、變動與來源連結，並附存款定價／鎖息時機的 RM 切入。繁簡同步，每逢星期一至五早上隨市場報價一併刷新。'},
-{d:'2026年12月23日',t:'貿易貨品新增 3C 產品與環球二級市場產品（更正）',p:'國際貿易貨品由六類增至八類：「3C 產品」獨立成類（不歸納入機械設備），專注於電腦、通訊、消費電子硬件與配件的產品周期、換機需求與配件生態，與「消費電子」分工；新增「環球二級市場產品」，按金融定義指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的次級市場，優先涵蓋香港、美國、中國市場的港股／美股／A股、債券、ETF、期權期貨走勢、流動性、成交與資金流向。兩類同樣附有利／受挫／中性標籤、可展開走勢（附日期與來源）、寒暄開場白與 RM 切入角度，繁簡同步，每逢星期一至五早上隨晨會一併更新。'},
-{d:'2026年12月23日',t:'Face ID／生物認證解鎖',p:'支援的裝置可啟用 Face ID／指紋等生物認證解鎖本頁，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定該部裝置，登記資料只存於本機、不會上傳，更換裝置後須重新啟用。'},
-{d:'2026年12月23日',t:'FTP 記錄匯出／匯入備份',p:'FTP／Revenue 本機版加入「匯出備份」與「匯入備份」：備份只包含 FTP 記錄、不包含密碼，檔案只下載至用戶裝置、不會上傳；匯入時可選擇覆蓋或合併現有記錄。更換裝置或重設密碼前，請先備份。'},
-{d:'2026年12月23日',t:'每部裝置自訂密碼與 FTP／Revenue 本機版',p:'首次開啟可為該部裝置設定專屬密碼，之後每次開啟或重新整理均須輸入；新增 FTP／Revenue 本機版，記錄只存於該部裝置，不會上傳。'},
-{d:'2026年12月23日',t:'指數升跌顏色切換與貨品狀態標籤',p:'市場報價可切換紅升綠跌／綠升紅跌並保存選擇；貿易貨品名稱旁加入有利／受挫／中性標籤，隨每日走勢更新。'},
-{d:'2026年12月23日',t:'貿易貨品展開與今日市場切入',p:'六個貿易貨品類別可逐個展開國際市場走勢、寒暄開場白與 RM 切入角度；話術加入「今日市場切入」，並隨金融市場每日更新。'},
-{d:'2026年12月23日',t:'話術改得更親切',p:'繁體與簡體話術一併調整：先關心生意與家人、減少推銷感，合規提醒保持清晰。'},
-{d:'2026年12月23日',t:'繁體轉全書面語，加入破冰話術生成',p:'繁體版全頁改為正式書面語；新增「新客戶破冰話術」，按貼地／離地、看數字／看感覺、短線／長線生成八種組合話術。'},
-{d:'2026年12月23日',t:'加入「今日晨會」欄目',p:'頁頂新增今日重點、主打次序、30 秒開場白與跟進重點，每逢星期一至五早上更新。'},
+{d:'2026年12月23日',t:'貿易貨品新增 3C 產品與環球二級市場產品（更正）',p:'國際貿易貨品由六類增至八類：「3C 產品」獨立成類（不歸納入機械設備），專注於電腦、通訊及消費電子硬件與配件的產品周期、換機需求與配件生態，與「消費電子」分工；新增「環球二級市場產品」，按金融定義指已發行金融工具（股票、債券、ETF、期權、期貨）在投資者之間轉手買賣的次級市場，優先涵蓋香港、美國、中國市場的港股／美股／A股、債券、ETF、期權期貨走勢、流動性、成交與資金流向。兩類同樣附有利／受挫／中性標籤、可展開走勢（附日期與來源）、寒暄開場白與 RM 切入角度，繁簡同步，每逢星期一至五早上隨晨會一併更新。'},
+{d:'2026年12月23日',t:'Face ID／生物認證解鎖',p:'支援的裝置可啟用 Face ID／指紋等生物認證解鎖本頁，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定該裝置，登記資料只存於本機，不會上傳；更換裝置後須重新啟用。'},
+{d:'2026年12月23日',t:'FTP 記錄匯出／匯入備份',p:'FTP／Revenue 本機版加入「匯出備份」及「匯入備份」：備份只包含 FTP 記錄，不包含密碼；檔案只下載至用戶裝置，不會上傳。匯入時可選擇覆蓋或合併現有記錄。更換裝置或重設密碼前，請先備份。'},
+{d:'2026年12月23日',t:'每部裝置自訂密碼與 FTP／Revenue 本機版',p:'首次開啟時可為該裝置設定專屬密碼，其後每次開啟或刷新均須輸入；新增 FTP／Revenue 本機版，記錄只存於該裝置，不會上傳。'},
+{d:'2026年12月23日',t:'指數升跌顏色切換與貨品狀態標籤',p:'市場報價可切換紅升綠跌／綠升紅跌並儲存選擇；貿易貨品名稱旁加入有利／受挫／中性標籤，隨每日走勢更新。'},
+{d:'2026年12月23日',t:'貿易貨品展開與今日市場切入',p:'六個貿易貨品類別可逐一展開國際市場走勢、寒暄開場白與 RM 切入角度；話術加入「今日市場切入」，並隨金融市場每日更新。'},
+{d:'2026年12月23日',t:'話術改為更親切',p:'繁體與簡體話術一併調整：先關心業務與家人，減少推銷感，合規提醒保持清晰。'},
+{d:'2026年12月23日',t:'繁體改為全書面語，加入破冰話術生成',p:'繁體版全頁改為正式書面語；新增「新客戶破冰話術」，按貼地／離地、看數字／看感覺、短線／長線生成八種組合話術。'},
+{d:'2026年12月23日',t:'加入「今日晨會」欄目',p:'頁面頂部新增今日重點、主打次序、30 秒開場白與跟進重點，每逢星期一至五早上更新。'},
 {d:'2026年12月23日',t:'加入繁體／簡體切換',p:'全頁內容可切換繁體中文與簡體中文。'},
-{d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群打法、國際貿易貨品現況與計算工具。'}
+{d:'2026年12月23日',t:'分享版上線',p:'首版推出：近期主打存款 → 儲蓄保險 → SIP、30 秒話術、客群策略、國際貿易貨品現況與計算工具。'}
 ],
 hans:[
-{d:'2026年12月24日',t:'加入「选股推介」栏目（预设折叠）',p:'贸易货品之后、计算工具之前新增选股推介，版面较细、预设折叠：依前一日收盘及最近消息挑选美股4只（英伟达、微软、苹果、摩根大通）与港股4只（腾讯控股、阿里巴巴、汇丰控股、中国移动），每只标明适合单买、股票挂钩或两者皆宜，点按小箭嘴展开收盘价、涨跌、消息、挑选理由与风险，并附合规提醒（只供内部参考、非投资建议、股票挂钩有敲入／实物交收风险、不保证回报）。繁简同步，每周一至五早上按前一个交易日收盘及最近消息更新。'},
-{d:'2026年12月24日',t:'货币标示改为走强／走弱／回升／回落四种',p:'「主要货币走势图」图例汇率后的标示不再只有走强／走弱，而是结合今日（最新一日对上一交易日）与过去三个月两个方向：今日升、三个月都升为「走强」；今日跌、三个月都跌为「走弱」；今日升但三个月整体跌为「回升」；今日跌但三个月整体升为「回落」；近乎零为「持平」。例如澳元今日微升、三个月跌7.54%，标示「澳元回升」；港元今日微跌、三个月升0.07%，标示「港元回落」。一眼分清顺势与反弹。繁简同步，每周一至五早上随货币数据更新自动重算。'},
-{d:'2026年12月24日',t:'货币图例预设显示今日数据，三个月数据按箭嘴展开',p:'「主要货币走势图」图例每种货币预设只显示今日数据：今日（最新一日对上一交易日）百分比、pairing 汇率与走强／走弱／持平，百分比上方标明「今日」；货币名称旁加入小箭嘴，预设折叠，点按才展开过去三个月百分比与指数（标明「过去三个月」，附指数起点日期），每种货币独立开关。走势图保留，点按货币名称仍可突出单一货币。繁简同步，每周一至五早上随货币数据更新自动重算。'},
-{d:'2026年12月24日',t:'货币走强／走弱改按最新一日判断',p:'「主要货币走势图」图例汇率后的走强／走弱／持平标示，改按最新一日对上一交易日的涨跌判断，不再按过去三个月；图例百分比维持显示过去三个月涨跌。USD/CAD、USD/HKD、USD/CNY 等美元在前的报价下跌代表该货币走强、上升代表走弱，标示已按此反转计算，不会写反。繁简同步，每周一至五早上随货币数据更新自动重算。'},
-{d:'2026年12月24日',t:'货币图例加入走强／走弱标示',p:'「主要货币走势图」图例每对货币 pairing 汇率后加入小字，标示该货币过去三个月兑美元走强、走弱或持平（例如 EUR/USD 汇率后标示「欧元走弱」）。标示按三个月兑美元指数涨跌自动计算：EUR/USD、GBP/USD、AUD/USD、NZD/USD 跌代表该货币走弱；USD/CAD、USD/HKD、USD/CNY 等美元在前的报价已在指数中反转处理，报价升代表该货币走弱，不会写反。繁简同步，每周一至五早上随货币数据更新自动重算。'},
-{d:'2026年12月24日',t:'晨会、市况、利率与货品走势更新',p:'今日晨会、市场报价（12月23日收盘）、关键利率、主要货币走势图（最新12月23日参考汇率）、今日市场切入、话术市况引用与国际贸易货品八类走势／寒暄／RM切入／标签一并更新；主打次序维持存款、储蓄保险、SIP，全部持平。繁简同步。'},
-{d:'2026年12月23日',t:'加入「主要货币走势图」栏目',p:'关键利率之后新增主要货币走势图，可展开折叠、预设展开：欧元、英镑、澳元、纽元、美元、加元、港元、人民币八种货币放在同一幅图，显示过去三个月（2026年9月23日至12月22日）兑美元指数化走势（起点＝100，美元为基准线，港元因联系汇率贴近美元）。图例列明每种货币最新汇率与三个月涨跌，点按图例可突出单一货币，拖动图表可查看逐日指数；附货币选择的 RM 切入。数据为欧洲央行每日参考汇率并经核对，繁简同步，每周一至五早上随市场报价一并刷新滚动三个月窗口。'},
-{d:'2026年12月23日',t:'利率与市况更新，栏目显示最后更新时间',p:'市场报价更新至12月23日港股／A股收盘（恒生指数22,593点、升1.63%；沪深300收报3,929.45点、跌0.69%），标普500与金价维持12月22日收盘；关键利率经核实维持不变（1 个月 HIBOR 4.152%）。今日晨会、市场报价与关键利率三个栏目新增「最后更新」日期与时间（香港时间），每日自动更新时同步改为该栏目数据的实际更新时间。繁简同步。'},
-{d:'2026年12月23日',t:'关键利率可逐项展开过往记录',p:'「关键利率」四项（联邦基金利率、金管局基本利率、1 个月 HIBOR、内地 LPR）预设折叠，点按每项即可展开过往几次记录：联邦基金利率列近几次 FOMC 决定、金管局基本利率列近几次调整、HIBOR 列近几日定价、LPR 列近几个月公布，均附日期、利率与涨跌。繁简同步，记录每周一至五早上随关键利率一并维护。'},
-{d:'2026年12月23日',t:'主打产品次序加入涨跌标示与排行理由',p:'今日晨会「今日主打次序」与「近期主打产品」每样产品加入涨跌标示（▲ 上升／▼ 下跌／— 持平，固定绿升、红跌、金持平），代表与上一日排行比较的变化，并加一句为何排这个位置：存款持平第一（美港刚加息、年末 HIBOR 高位，锁息窗口最紧迫）、储蓄保险升上第二（年尾盘点带动长线家庭与传承配置）、SIP 跌至第三（假期前交投偏静、汇率方向未明，客户多先观望）。繁简同步，标示与理由每周一至五早上按当日市况更新。'},
+{d:'2026年12月24日',t:'繁体与简体书面语全面校订',p:'全页繁体与简体一并校订：繁体改为正式书面语，简体改用内地书面用词，两版意思保持一致；清除口语、重复字句及繁简混杂，并顺通句子。此后每周一至五早上内容更新后，发布前均须先完成繁简校订。'},
+{d:'2026年12月24日',t:'加入「选股推荐」栏目（默认收起）',p:'贸易商品之后、计算工具之前新增选股推荐，版面较小、默认收起：按前一日收盘及最近消息挑选美股4只（英伟达、微软、苹果、摩根大通）与港股4只（腾讯控股、阿里巴巴、汇丰控股、中国移动），每只标明适合单买、股票挂钩或两者皆宜，点击小箭头展开收盘价、涨跌、消息、挑选理由与风险，并附合规提醒（只供内部参考、非投资建议、股票挂钩有敲入／实物交收风险、不保证回报）。繁简同步，每周一至五早上按前一个交易日收盘及最近消息更新。'},
+{d:'2026年12月24日',t:'货币标识改为走强／走弱／回升／回落四种',p:'「主要货币走势图」图例汇率后的标识不再只有走强／走弱，而是结合今日（最新一日对上一交易日）与过去三个月两个方向：今日升、三个月都升为「走强」；今日跌、三个月都跌为「走弱」；今日升但三个月整体跌为「回升」；今日跌但三个月整体升为「回落」；近乎零为「持平」。例如澳元今日微升、三个月跌7.54%，标识为「澳元回升」；港元今日微跌、三个月升0.07%，标识为「港元回落」。可一眼分辨顺势与反弹。繁简同步，每周一至五早上随货币数据更新自动重算。'},
+{d:'2026年12月24日',t:'货币图例默认显示今日数据，三个月数据按箭头展开',p:'「主要货币走势图」图例每种货币默认只显示今日数据：今日（最新一日对上一交易日）百分比、货币对汇率与走强／走弱／持平，百分比上方标明「今日」；货币名称旁加入小箭头，默认收起，点击才展开过去三个月百分比与指数（标明「过去三个月」，附指数起点日期），每种货币独立开关。走势图保留，点击货币名称仍可突出显示单一货币。繁简同步，每周一至五早上随货币数据更新自动重算。'},
+{d:'2026年12月24日',t:'货币走强／走弱改按最新一日判断',p:'「主要货币走势图」图例汇率后的走强／走弱／持平标识，改按最新一日对上一交易日的涨跌判断，不再按过去三个月；图例百分比维持显示过去三个月涨跌。USD/CAD、USD/HKD、USD/CNY 等美元在前的报价下跌代表该货币走强、上升代表走弱，标识已按此反转计算，不会写反。繁简同步，每周一至五早上随货币数据更新自动重算。'},
+{d:'2026年12月24日',t:'货币图例加入走强／走弱标识',p:'「主要货币走势图」图例每组货币对汇率后加入小字标识，标示该货币过去三个月兑美元走强、走弱或持平（例如 EUR/USD 汇率后标示「欧元走弱」）。标示按三个月兑美元指数涨跌自动计算：EUR/USD、GBP/USD、AUD/USD、NZD/USD 跌代表该货币走弱；USD/CAD、USD/HKD、USD/CNY 等美元在前的报价已在指数中反转处理，报价升代表该货币走弱，不会写反。繁简同步，每周一至五早上随货币数据更新自动重算。'},
+{d:'2026年12月24日',t:'晨会、市场情况、利率与商品走势更新',p:'今日晨会、市场报价（12月23日收盘）、关键利率、主要货币走势图（最新12月23日参考汇率）、今日市场切入、话术市场情况引用与国际贸易商品八类走势／寒暄／RM切入／标签一并更新；主打次序维持存款、储蓄保险、SIP，全部持平。繁简同步。'},
+{d:'2026年12月23日',t:'加入「主要货币走势图」栏目',p:'关键利率之后新增主要货币走势图，可展开折叠、默认展开：欧元、英镑、澳元、纽元、美元、加元、港元、人民币八种货币置于同一图表，显示过去三个月（2026年9月23日至12月22日）兑美元指数化走势（起点＝100，美元为基准线，港元因联系汇率贴近美元）。图例列明每种货币最新汇率与三个月涨跌，点击图例可突出显示单一货币，拖动图表可查看逐日指数；附货币选择的 RM 切入。数据为欧洲央行每日参考汇率并经核对，繁简同步，每周一至五早上随市场报价一并刷新滚动三个月窗口。'},
+{d:'2026年12月23日',t:'利率与市场情况更新，栏目显示最后更新时间',p:'市场报价更新至12月23日港股／A股收盘（恒生指数22,593点、升1.63%；沪深300收报3,929.45点、跌0.69%），标准普尔500指数与金价维持12月22日收盘；关键利率经核实维持不变（1 个月 HIBOR 4.152%）。今日晨会、市场报价与关键利率三个栏目新增「最后更新」日期与时间（香港时间），每日自动更新时同步改为该栏目数据的实际更新时间。繁简同步。'},
+{d:'2026年12月23日',t:'关键利率可逐项展开历史记录',p:'「关键利率」四项（联邦基金利率、金管局基本利率、1 个月 HIBOR、内地 LPR）默认收起，点击每项即可展开此前的记录：联邦基金利率列出近几次 FOMC 决定、金管局基本利率列出近几次调整、HIBOR 列出近几日定价、LPR 列出近几个月公布，均附日期、利率及涨跌。繁简同步，记录每周一至五早上随关键利率一并维护。'},
+{d:'2026年12月23日',t:'主打产品次序加入涨跌标示与排行理由',p:'今日晨会「今日主打次序」与「近期主打产品」每项产品均加入涨跌标志（▲ 上升／▼ 下跌／— 持平，固定绿升、红跌、金持平），代表与上一日排名比较的变化，并加一句说明排名原因：存款持平居首（美国及香港刚加息，年末 HIBOR 处于高位，锁定利率的窗口最为紧迫）、储蓄保险升至第二（年末盘点带动长线家庭及传承配置）、SIP 跌至第三（假期前成交清淡、汇率方向未明，客户多先观望）。繁简同步，标示与理由每周一至五早上按当日市场情况更新。'},
 {d:'2026年12月23日',t:'加入「关键利率」栏目',p:'市场报价之后新增关键利率：美国联邦基金利率目标区间、香港金管局基本利率、1 个月 HIBOR、内地 LPR（1 年期及 5 年期以上），每项标明日期、变动与来源链接，并附存款定价／锁息时机的 RM 切入。繁简同步，每周一至五早上随市场报价一并刷新。'},
-{d:'2026年12月23日',t:'贸易货品新增 3C 产品与环球二级市场产品（更正）',p:'国际贸易货品由六类增至八类：「3C 产品」独立成类（不归纳入机械设备），专看电脑、通讯、消费电子硬件与配件的产品周期、换机需求与配件生态，与「消费电子」分工；新增「环球二级市场产品」，按金融定义指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的次级市场，优先香港、美国、中国市场，看港股／美股／A股、债券、ETF、期权期货走势、流动性、成交与资金流向。两类同样附有利／受挫／中性标签、可展开走势（附日期与来源）、寒暄开场白与 RM 切入角度，繁简同步，每周一至五早上随晨会一并更新。'},
-{d:'2026年12月23日',t:'Face ID／生物认证解锁',p:'支持的设备可启用 Face ID／指纹等生物认证解锁本页，无须每次输入密码；本机密码保留作后备。生物认证只绑定该台设备，登记资料只存于本机、不会上传，换机后须重新启用。'},
-{d:'2026年12月23日',t:'FTP 记录导出／导入备份',p:'FTP／Revenue 本机版加入「导出备份」与「导入备份」：备份只包含 FTP 记录、不包含密码，文件只下载至用户设备、不会上传；导入时可选择覆盖或合并现有记录。换机或重设密码前，请先备份。'},
-{d:'2026年12月23日',t:'每台设备自定义密码与 FTP／Revenue 本机版',p:'首次打开可为该台设备设定专属密码，之后每次打开或刷新均须输入；新增 FTP／Revenue 本机版，记录只存于该台设备，不会上传。'},
-{d:'2026年12月23日',t:'指数涨跌颜色切换与货品状态标签',p:'市场报价可切换红涨绿跌／绿涨红跌并记住选择；贸易货品名称旁加入有利／受挫／中性标签，随每日走势更新。'},
-{d:'2026年12月23日',t:'贸易货品展开与今日市场切入',p:'六个贸易货品类别可逐个展开国际市场走势、寒暄开场白与 RM 切入角度；话术加入「今日市场切入」，并随金融市场每日更新。'},
-{d:'2026年12月23日',t:'话术改得更亲切',p:'繁体与简体话术一并调整：先关心生意与家人、减少推销感，合规提醒保持清晰。'},
-{d:'2026年12月23日',t:'繁体转全书面语，加入破冰话术生成',p:'繁体版全页改为正式书面语；新增「新客户破冰话术」，按贴地／离地、看数字／看感觉、短线／长线生成八种组合话术。'},
-{d:'2026年12月23日',t:'加入「今日晨会」栏目',p:'页顶新增今日 headline、主打次序、30 秒开场白与跟进重点，每周一至五早上更新。'},
+{d:'2026年12月23日',t:'贸易商品新增 3C 产品与环球二级市场产品（更正）',p:'国际贸易商品由六类增至八类：「3C 产品」独立成类（不归纳入机械设备），专注于电脑、通信及消费电子硬件与配件的产品周期、换机需求与配件生态，与「消费电子」分工；新增「环球二级市场产品」，按金融定义指已发行金融工具（股票、债券、ETF、期权、期货）在投资者之间转手买卖的次级市场，优先涵盖香港、美国、中国市场，关注港股／美股／A股、债券、ETF、期权期货走势、流动性、成交与资金流向。两类同样附有利／受挫／中性标签、可展开走势（附日期与来源）、寒暄开场白与 RM 切入角度，繁简同步，每周一至五早上随晨会一并更新。'},
+{d:'2026年12月23日',t:'Face ID／生物认证解锁',p:'支持的设备可启用 Face ID／指纹等生物认证解锁本页，无需每次输入密码；本地密码保留作为备用。生物认证只绑定该设备，登记信息只存于本地，不会上传；更换设备后须重新启用。'},
+{d:'2026年12月23日',t:'FTP 记录导出／导入备份',p:'FTP／Revenue 本地版加入「导出备份」及「导入备份」：备份只包含 FTP 记录，不包含密码；文件只下载至用户设备，不会上传。导入时可选择覆盖或合并现有记录。更换设备或重置密码前，请先备份。'},
+{d:'2026年12月23日',t:'每台设备自定义密码与 FTP／Revenue 本地版',p:'首次打开时可为该设备设置专属密码，之后每次打开或刷新均须输入；新增 FTP／Revenue 本地版，记录只存于该设备，不会上传。'},
+{d:'2026年12月23日',t:'指数涨跌颜色切换与商品状态标签',p:'市场报价可切换红涨绿跌／绿涨红跌并保存选择；贸易商品名称旁加入有利／受挫／中性标签，随每日走势更新。'},
+{d:'2026年12月23日',t:'贸易商品展开与今日市场切入',p:'六个贸易商品类别可逐一展开国际市场走势、寒暄开场白与 RM 切入角度；话术加入「今日市场切入」，并随金融市场每日更新。'},
+{d:'2026年12月23日',t:'话术改为更亲切',p:'繁体与简体话术一并调整：先关心业务与家人，减少推销感，合规提醒保持清晰。'},
+{d:'2026年12月23日',t:'繁体改为全书面语，加入破冰话术生成',p:'繁体版全页改为正式书面语；新增「新客户破冰话术」，按贴地／离地、看数字／看感觉、短线／长线生成八种组合话术。'},
+{d:'2026年12月23日',t:'加入「今日晨会」栏目',p:'页面顶部新增今日要点、主打次序、30 秒开场白与跟进重点，每周一至五早上更新。'},
 {d:'2026年12月23日',t:'加入繁体／简体切换',p:'全页内容可切换繁体中文与简体中文。'},
-{d:'2026年12月23日',t:'分享版上线',p:'首版推出：近期主打存款 → 储蓄保险 → SIP、30 秒话术、客群打法、国际贸易货品现状与计算工具。'}
+{d:'2026年12月23日',t:'分享版上线',p:'首版推出：近期主打存款 → 储蓄保险 → SIP、30 秒话术、客群策略、国际贸易商品现状与计算工具。'}
 ]};
 function renderHistory(){
  document.getElementById('histList').innerHTML=HISTORY[lang].map(function(e){
@@ -1506,129 +1509,129 @@ document.querySelectorAll('[data-ice]').forEach(function(btn){
 /* ===== 本機密碼門 + FTP／Revenue 本機版（數據只存此裝置 localStorage，不上傳） ===== */
 var L2={
 hant:{
-lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：請為這部裝置設定專屬密碼。',lockUnlockSub:'請輸入這部裝置的密碼以繼續。',
+lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：請為本裝置設定專屬密碼。',lockUnlockSub:'請輸入本裝置的密碼以繼續。',
 pwLabel:'密碼',pw2Label:'再次輸入密碼確認',setupBtn:'設定密碼並進入',unlockBtn:'解鎖進入',forgotBtn:'忘記密碼／重設',
-resetTitle:'重設本機密碼？',resetWarn:'重設會清除這部裝置儲存的密碼、生物認證登記及全部 FTP 本機記錄，之後須重新設定密碼。此操作無法復原。如仍記得密碼，請先取消並解鎖，在 FTP／Revenue 匯出備份後再重設。',
-resetConfirm:'確認清除並重設',resetCancel:'取消',pwTooShort:'密碼須最少 4 個字元。',pwMismatch:'兩次輸入的密碼不一致，請再試一次。',
+resetTitle:'重設本機密碼？',resetWarn:'重設將清除本裝置儲存的密碼、生物認證登記及全部 FTP 本機記錄，其後須重新設定密碼。此操作無法復原。如仍記得密碼，請先取消並解鎖，於 FTP／Revenue 匯出備份後再進行重設。',
+resetConfirm:'確認清除並重設',resetCancel:'取消',pwTooShort:'密碼長度須至少為 4 個字元。',pwMismatch:'兩次輸入的密碼不一致，請再試一次。',
 pwWrong:'密碼不正確，請再試一次。',resetDone:'已清除本機密碼、生物認證登記與 FTP 記錄，請設定新密碼。',lockNow:'鎖定',
-lockUnlockBioSub:'請使用 Face ID／生物認證，或輸入這部裝置的密碼以繼續。',bioUnlockBtn:'用 Face ID／生物認證解鎖',bioOrPw:'或輸入密碼',
+lockUnlockBioSub:'請使用 Face ID／生物認證，或輸入本裝置的密碼以繼續。',bioUnlockBtn:'使用 Face ID／生物認證解鎖',bioOrPw:'或輸入密碼',
 bioFailed:'生物認證未完成或已取消，請再試一次，或輸入密碼解鎖。',
 bioSettingsTitle:'解鎖設定',bioEnableTitle:'啟用 Face ID／生物認證解鎖',
-bioEnableDesc:'啟用後，開啟本頁可使用這部裝置的 Face ID、指紋或裝置密碼解鎖，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定這部裝置，更換裝置或清除瀏覽器資料後須重新啟用；登記資料只存於本機，不會上傳雲端，亦不會分享予創作者。',
-bioEnabledDesc:'這部裝置已啟用 Face ID／生物認證解鎖；本機密碼保留作後備。生物認證只綁定這部裝置，更換裝置後須重新啟用，登記資料不會上傳。',
+bioEnableDesc:'啟用後，開啟本頁時可使用本裝置的 Face ID、指紋或裝置密碼解鎖，無須每次輸入密碼；本機密碼保留作後備。生物認證只綁定本裝置；更換裝置或清除瀏覽器資料後須重新啟用。登記資料只存於本機，不會上傳至雲端，亦不會提供予任何第三方。',
+bioEnabledDesc:'本裝置已啟用 Face ID／生物認證解鎖；本機密碼保留作後備。生物認證只綁定本裝置，更換裝置後須重新啟用，登記資料不會上傳。',
 bioEnableBtn:'啟用生物認證',bioDisableBtn:'停用生物認證',bioLater:'稍後',bioClose:'知道了',
 bioEnabledTitle:'已啟用 Face ID／生物認證解鎖',
-bioUnsupported:'此瀏覽器不支援生物認證。請使用 iPhone Safari（或已加入主畫面的版本）開啟本頁再啟用；密碼解鎖不受影響。',
+bioUnsupported:'此瀏覽器不支援生物認證。請使用 iPhone Safari（或已加入主畫面的版本）開啟本頁後再啟用；密碼解鎖不受影響。',
 bioEnrollDone:'已啟用生物認證，下次開啟本頁即可使用 Face ID／生物認證解鎖。',
-bioEnrollFailed:'未能啟用生物認證。請確認已在 iPhone Safari（或已加入主畫面的版本）開啟本頁、裝置已設定 Face ID／指紋，然後再試一次；密碼解鎖不受影響。',
-bioDisabledDone:'已停用這部裝置的生物認證解鎖，之後請輸入密碼；可隨時重新啟用。',
-a2hsTitle:'加入主畫面，一按即開',a2hsIntro:'請在 Safari 開啟本頁，依以下步驟加入主畫面，之後可如 App 般開啟，無須再找連結。',
-a2hsStep1:'按 Safari 底部的「分享」按鈕（iPad 在右上角）',a2hsStep2:'在選單中向下滑，選擇「加入主畫面」',a2hsStep3:'按右上角「加入」完成',
-a2hsDone:'完成後，主畫面會出現左側的 Liabilities RM 標誌圖示，按它即可開啟本頁。',
-a2hsNever:'以後不用提示',a2hsNeverNote:'勾選後，這部裝置不會再顯示此提示（已加入主畫面的用戶請勾選）。',a2hsOk:'知道了',a2hsClose:'關閉',
+bioEnrollFailed:'未能啟用生物認證。請確認已於 iPhone Safari（或已加入主畫面的版本）開啟本頁，且裝置已設定 Face ID／指紋，然後再試一次；密碼解鎖不受影響。',
+bioDisabledDone:'已停用本裝置的生物認證解鎖，其後請輸入密碼；可隨時重新啟用。',
+a2hsTitle:'加入主畫面，隨時開啟',a2hsIntro:'請在 Safari 開啟本頁，按以下步驟加入主畫面；其後可如應用程式般開啟，無須再尋找連結。',
+a2hsStep1:'按 Safari 底部的「分享」按鈕（iPad 位於右上角）',a2hsStep2:'在選單中向下捲動，選擇「加入主畫面」',a2hsStep3:'按右上角「加入」完成',
+a2hsDone:'完成後，主畫面將出現左側的 Liabilities RM 標誌圖示，按該圖示即可開啟本頁。',
+a2hsNever:'以後不用提示',a2hsNeverNote:'勾選後，本裝置將不再顯示此提示（已加入主畫面的用戶請勾選）。',a2hsOk:'知道了',a2hsClose:'關閉',
 internalOnly:'本頁僅供內部人員使用，內容嚴禁向客戶披露或外傳。',
-lockNote:'密碼只會存於本機，只有您自己知道，不會分享予創作者，亦不會上傳雲端。每部裝置可設定不同密碼，密碼只以加密雜湊（hash）存於這部裝置的瀏覽器。請勿使用其他帳戶的密碼；忘記密碼時只能重設，並會同時清除生物認證登記與本機 FTP 記錄。生物認證（如已啟用）只綁定這部裝置，登記資料只存於本機、不會上傳。',
-ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵所載的 FTP 與客戶利率，即時計算港幣 Revenue。記錄只存於這部裝置，不會上傳；FTP 不應向客戶展示。',
-ftpDate:'記錄日期',ftpToday:'今日',ftpHistory:'歷史日期',ftpPickDate:'選擇日期…',
-ftpCopyPrev:'複製 {date} 記錄',ftpCopyConfirm:'確認複製 {date}？',ftpCopyConfirmExisting:'此日已有 {n} 行，仍要加入？',ftpCopiedDay:'已由 {from} 複製 {n} 行至 {to}，修改有變動的數字即可。',
-ftpTotal:'{date} Revenue 總數（按年期）',ftpAnnual:'年化',ftpRows:'行',ftpUsdSub:'USD 小計',ftpHkdSub:'HKD 小計',ftpCasaSub:'活期 CASA 小計',ftpTdSub:'定期 TD 小計',
+lockNote:'密碼只存於本機，只有您本人知悉，不會提供予任何第三方，亦不會上傳至雲端。每台裝置可設定不同密碼；密碼只以加密雜湊（hash）形式存於本裝置的瀏覽器。請勿使用其他帳戶的密碼；如忘記密碼，只能重設，並會同時清除生物認證登記及本機 FTP 記錄。生物認證（如已啟用）只綁定本裝置，登記資料只存於本機，不會上傳。',
+ftpH:'FTP／Revenue（本機版）',ftpSub:'輸入公司電郵所載的 FTP 及客戶利率，即時計算港幣 Revenue。記錄只存於本裝置，不會上傳；FTP 不應向客戶展示。',
+ftpDate:'記錄日期',ftpToday:'今天',ftpHistory:'歷史日期',ftpPickDate:'選擇日期…',
+ftpCopyPrev:'複製 {date} 記錄',ftpCopyConfirm:'確認複製 {date}？',ftpCopyConfirmExisting:'該日已有 {n} 行記錄，仍要加入嗎？',ftpCopiedDay:'已將 {from} 的 {n} 行記錄複製至 {to}，修改有變動的數字即可。',
+ftpTotal:'{date} Revenue 總額（按年期）',ftpAnnual:'年化',ftpRows:'行',ftpUsdSub:'USD 小計',ftpHkdSub:'HKD 小計',ftpCasaSub:'活期 CASA 小計',ftpTdSub:'定期 TD 小計',
 ftpFormNew:'輸入 {date} 的 FTP',ftpFormEdit:'編輯此行',ftpCurrency:'貨幣',ftpCategory:'存款類別',ftpTd:'定期 TD',ftpCasa:'活期 CASA',
 ftpTenor:'年期',ftpTenorName:'年期名稱（可自訂）',ftpTenorNamePh:'例如 3M、45D',ftpDays:'日數（日）',
-ftpDaysNote:'月數日數為約數（1M＝30 日、3M＝90 日…）；如有實際到期日，請修改日數。',
+ftpDaysNote:'按月計算的日數為約數（1M＝30 日、3M＝90 日…）；如有實際到期日，請修改日數。',
 ftpRate:'FTP（公司電郵）% p.a.',ftpClientCasa:'客戶活期利率 % p.a.',ftpClientTd:'客戶定期利率 % p.a.',
-ftpMarket:'市場利率（可選）% p.a.',ftpMarketPh:'供比較，可留空',ftpAmount:'存款金額（{ccy}）',ftpFx:'USD/HKD 匯率',ftpDayCount:'日數基準',
+ftpMarket:'市場利率（可選）% p.a.',ftpMarketPh:'供比較之用，可留空',ftpAmount:'存款金額（{ccy}）',ftpFx:'USD/HKD 匯率',ftpDayCount:'日數基準',
 ftpCasaNote:'客戶活期利率預設參考 <a href="https://www.dbs.com.hk/sme/standard-savings-rate" target="_blank" rel="noopener">DBS 香港中小企 Standard Savings Interest Rates</a>：HKD／USD 均為 0.001% p.a.（2026-01-01 生效），可手動修改；並非個人 e$aver 推廣利率。',
-ftpPreviewEmpty:'填寫 FTP、客戶利率與金額，即時計算息差與港幣 Revenue。',
+ftpPreviewEmpty:'填寫 FTP、客戶利率及金額後，即時計算息差及港幣 Revenue。',
 ftpFormula:'公式：Revenue ＝ 金額 ×（FTP − 客戶利率）× 日數 ÷ 日數基準',ftpFormulaFx:'，再乘 USD/HKD 換算港幣',
 ftpSpread:'息差',ftpRevenue:'Revenue',ftpDaysWord:'日',
-ftpMarketLine:'如按市場利率 {rate} 支付客戶：Revenue {rev}；目前客戶利率{dir}。',
+ftpMarketLine:'如按市場利率 {rate} 向客戶支付：Revenue 為 {rev}；目前客戶利率{dir}。',
 ftpVsMore:'低於市場利率，額外收益 {amt}',ftpVsCost:'高於市場利率，讓息成本 {amt}',
 ftpAdd:'加入當日記錄',ftpSaveEdit:'儲存修改',ftpCancelEdit:'取消編輯',
-ftpEmpty:'{date} 尚無記錄。請按公司電郵輸入 FTP 與客戶利率',ftpEmptyCopy:'，或複製 {date} 的記錄再修改',ftpEmptyEnd:'。',
+ftpEmpty:'{date} 尚無記錄。請按公司電郵所載資料輸入 FTP 及客戶利率',ftpEmptyCopy:'，或複製 {date} 的記錄再修改',ftpEmptyEnd:'。',
 ftpEdit:'編輯',ftpCopyRow:'複製一行',ftpDelete:'刪除',ftpConfirmDelete:'確認刪除？',
-ftpNote:'FTP 與 Revenue 為內部估算，不應向客戶展示；實際以公司電郵、FTP 規則、結餘計算方法（平均／每日結餘等）及財務確認為準。活期 Revenue 按所選估算日數計算，不代表實際入賬。',
+ftpNote:'FTP 與 Revenue 為內部估算，不應向客戶展示；實際數字以公司電郵、FTP 規則、結餘計算方法（平均／每日結餘等）及財務確認為準。活期 Revenue 按所選估算日數計算，並不代表實際入賬金額。',
 ftpClearAll:'清除全部本機數據（密碼＋生物認證登記＋FTP 記錄）',ftpClearConfirm:'確認清除？清除後須重新設定密碼',
 ftpBackupTitle:'備份 FTP 記錄',
-ftpBackupDesc:'「匯出備份」會下載一個 JSON 檔案至這部裝置，只包含 FTP 記錄，不包含密碼，檔案不會上傳至任何地方。更換裝置、清除瀏覽器資料或重設密碼前，請先匯出備份；之後可在新裝置以「匯入備份」還原。備份檔案載有內部 FTP 數字，請妥善保管，不要向客戶展示。',
+ftpBackupDesc:'「匯出備份」將下載一個 JSON 檔案至本裝置；檔案只包含 FTP 記錄，不包含密碼，亦不會上傳至任何地方。更換裝置、清除瀏覽器資料或重設密碼前，請先匯出備份；其後可在新裝置使用「匯入備份」還原。備份檔案載有內部 FTP 數字，請妥善保管，切勿向客戶展示。',
 ftpExport:'匯出備份',ftpImport:'匯入備份',
 ftpExportEmpty:'目前尚無 FTP 記錄可匯出。',ftpExportDone:'已匯出 {n} 行記錄（{file}），請妥善保管備份檔案。',
-ftpImportInvalid:'無法匯入：檔案格式不正確，或並非本頁匯出的 FTP 備份。現有記錄未有變更。',
-ftpImportTooLarge:'無法匯入：檔案過大。現有記錄未有變更。',
-ftpImportEmpty:'無法匯入：備份檔案內沒有 FTP 記錄。現有記錄未有變更。',
-ftpImportReadErr:'無法讀取所選檔案，請再試一次。現有記錄未有變更。',
-ftpImportReady:'已選擇「{file}」：備份內有 {n} 行記錄；這部裝置目前有 {m} 行。請選擇匯入方式：',
+ftpImportInvalid:'無法匯入：檔案格式不正確，或並非由本頁匯出的 FTP 備份。現有記錄並無變更。',
+ftpImportTooLarge:'無法匯入：檔案過大。現有記錄並無變更。',
+ftpImportEmpty:'無法匯入：備份檔案內沒有 FTP 記錄。現有記錄並無變更。',
+ftpImportReadErr:'無法讀取所選檔案，請再試一次。現有記錄並無變更。',
+ftpImportReady:'已選擇「{file}」：備份內有 {n} 行記錄；本裝置目前有 {m} 行。請選擇匯入方式：',
 ftpImportExported:'備份匯出日期：{date}。',
 ftpImportReplace:'覆蓋現有全部記錄',ftpImportMerge:'合併加入（保留現有）',ftpImportCancel:'取消匯入',
 ftpImportDoneReplace:'已匯入 {n} 行記錄，並覆蓋原有記錄。',
 ftpImportDoneMerge:'已合併匯入 {n} 行記錄，現有記錄已保留。',
-ftpImportCancelled:'已取消匯入，現有記錄未有變更。',
+ftpImportCancelled:'已取消匯入，現有記錄並無變更。',
 errDate:'請選擇日期。',errTenor:'請填寫年期（例如 3M）。',errFtp:'請填寫公司電郵所載的 FTP（% p.a.）。',
 errClientCasa:'請填寫客戶活期利率（% p.a.）。',errClientTd:'請填寫客戶定期利率（% p.a.）。',
-errDays:'日數最少 1 日。',errAmount:'存款金額須大於 0。',errFx:'請填寫 USD/HKD 匯率。',errMarket:'市場利率格式不正確；如不填寫可留空。',
-noticeAdded:'已加入此日。表格內容已保留，修改年期／FTP 即可輸入下一行。',noticeSaved:'已儲存修改。',noticeCopiedRow:'已複製一行，請按「編輯」修改數字。',
+errDays:'日數須至少為 1 日。',errAmount:'存款金額須大於 0。',errFx:'請填寫 USD/HKD 匯率。',errMarket:'市場利率格式不正確；如無須填寫，可留空。',
+noticeAdded:'已加入該日記錄。表格內容已保留，修改年期／FTP 後即可輸入下一行。',noticeSaved:'已儲存修改。',noticeCopiedRow:'已複製一行，請按「編輯」修改數字。',
 casaWord:'活期',tdWord:'定期',amountWord:'金額',clientWord:'客戶',marketWord:'市場利率',sourceWord:'客戶利率來源',effectiveWord:'生效'
 },
 hans:{
-lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：请为这台设备设定专属密码。',lockUnlockSub:'请输入这台设备的密码以继续。',
-pwLabel:'密码',pw2Label:'再次输入密码确认',setupBtn:'设定密码并进入',unlockBtn:'解锁进入',forgotBtn:'忘记密码／重设',
-resetTitle:'重设本机密码？',resetWarn:'重设会清除这台设备储存的密码、生物认证登记及全部 FTP 本机记录，之后须重新设定密码。此操作无法复原。如仍记得密码，请先取消并解锁，在 FTP／Revenue 导出备份后再重设。',
-resetConfirm:'确认清除并重设',resetCancel:'取消',pwTooShort:'密码最少 4 个字元。',pwMismatch:'两次输入的密码不一致，请再试一次。',
-pwWrong:'密码不正确，请再试一次。',resetDone:'已清除本机密码、生物认证登记与 FTP 记录，请设定新密码。',lockNow:'锁定',
-lockUnlockBioSub:'请使用 Face ID／生物认证，或输入这台设备的密码以继续。',bioUnlockBtn:'用 Face ID／生物认证解锁',bioOrPw:'或输入密码',
-bioFailed:'生物认证未完成或已取消，请再试一次，或输入密码解锁。',
-bioSettingsTitle:'解锁设定',bioEnableTitle:'启用 Face ID／生物认证解锁',
-bioEnableDesc:'启用后，打开本页可使用这台设备的 Face ID、指纹或设备密码解锁，无须每次输入密码；本机密码保留作后备。生物认证只绑定这台设备，换机或清除浏览器资料后须重新启用；登记资料只存于本机，不会上传云端，也不会分享予创作者。',
-bioEnabledDesc:'这台设备已启用 Face ID／生物认证解锁；本机密码保留作后备。生物认证只绑定这台设备，换机后须重新启用，登记资料不会上传。',
+lockTitle:'Liabilities RM 策略',lockSetupSub:'首次使用：请为本设备设置专属密码。',lockUnlockSub:'请输入本设备的密码以继续。',
+pwLabel:'密码',pw2Label:'再次输入密码确认',setupBtn:'设置密码并进入',unlockBtn:'解锁进入',forgotBtn:'忘记密码／重置',
+resetTitle:'重置本地密码？',resetWarn:'重置将清除本设备存储的密码、生物认证登记及全部 FTP 本地记录，之后须重新设置密码。此操作无法恢复。如仍记得密码，请先取消并解锁，在 FTP／Revenue 导出备份后再进行重置。',
+resetConfirm:'确认清除并重置',resetCancel:'取消',pwTooShort:'密码长度须至少为 4 个字符。',pwMismatch:'两次输入的密码不一致，请重试。',
+pwWrong:'密码不正确，请重试。',resetDone:'已清除本地密码、生物认证登记与 FTP 记录，请设置新密码。',lockNow:'锁定',
+lockUnlockBioSub:'请使用 Face ID／生物认证，或输入本设备的密码以继续。',bioUnlockBtn:'使用 Face ID／生物认证解锁',bioOrPw:'或输入密码',
+bioFailed:'生物认证未完成或已取消，请重试，或输入密码解锁。',
+bioSettingsTitle:'解锁设置',bioEnableTitle:'启用 Face ID／生物认证解锁',
+bioEnableDesc:'启用后，打开本页时可使用本设备的 Face ID、指纹或设备密码解锁，无需每次输入密码；本地密码保留作为备用。生物认证只绑定本设备；更换设备或清除浏览器数据后须重新启用。登记信息只存于本地，不会上传至云端，也不会提供给任何第三方。',
+bioEnabledDesc:'本设备已启用 Face ID／生物认证解锁；本地密码保留作为备用。生物认证只绑定本设备，更换设备后须重新启用，登记信息不会上传。',
 bioEnableBtn:'启用生物认证',bioDisableBtn:'停用生物认证',bioLater:'稍后',bioClose:'知道了',
 bioEnabledTitle:'已启用 Face ID／生物认证解锁',
-bioUnsupported:'此浏览器不支持生物认证。请使用 iPhone Safari（或已加入主画面的版本）打开本页再启用；密码解锁不受影响。',
+bioUnsupported:'此浏览器不支持生物认证。请使用 iPhone Safari（或已添加到主屏幕的版本）打开本页后再启用；密码解锁不受影响。',
 bioEnrollDone:'已启用生物认证，下次打开本页即可使用 Face ID／生物认证解锁。',
-bioEnrollFailed:'未能启用生物认证。请确认已在 iPhone Safari（或已加入主画面的版本）打开本页、设备已设定 Face ID／指纹，然后再试一次；密码解锁不受影响。',
-bioDisabledDone:'已停用这台设备的生物认证解锁，之后请输入密码；可随时重新启用。',
-a2hsTitle:'加入主画面，一按即开',a2hsIntro:'请在 Safari 打开本页，依以下步骤加入主画面，之后像 App 一样打开，无须再找链接。',
-a2hsStep1:'按 Safari 底部的「分享」按钮（iPad 在右上角）',a2hsStep2:'在菜单中向下滑，选择「加入主画面」',a2hsStep3:'按右上角「加入」完成',
-a2hsDone:'完成后，主画面会出现左边这个 Liabilities RM 的 logo 图示，按它即可打开本页。',
-a2hsNever:'以后不用提示',a2hsNeverNote:'勾选后，这台设备不会再显示此提示（已加入主画面的用户请勾选）。',a2hsOk:'知道了',a2hsClose:'关闭',
+bioEnrollFailed:'未能启用生物认证。请确认已在 iPhone Safari（或已添加到主屏幕的版本）打开本页，且设备已设置 Face ID／指纹，然后重试；密码解锁不受影响。',
+bioDisabledDone:'已停用本设备的生物认证解锁，之后请输入密码；可随时重新启用。',
+a2hsTitle:'添加到主屏幕，一键打开',a2hsIntro:'请在 Safari 打开本页，按以下步骤添加到主屏幕；之后可像应用程序一样打开，无需再查找链接。',
+a2hsStep1:'点击 Safari 底部的「分享」按钮（iPad 位于右上角）',a2hsStep2:'在菜单中向下滑动，选择「添加到主屏幕」',a2hsStep3:'点击右上角「添加」完成',
+a2hsDone:'完成后，主屏幕将出现左侧的 Liabilities RM 标志图标，点击该图标即可打开本页。',
+a2hsNever:'以后不再提示',a2hsNeverNote:'勾选后，本设备将不再显示此提示（已添加到主屏幕的用户请勾选）。',a2hsOk:'知道了',a2hsClose:'关闭',
 internalOnly:'本页仅供内部人员使用，内容严禁向客户披露或外传。',
-lockNote:'密码只会存于本机，只有您自己知道，不会分享予创作者，也不会上传云端。每台设备可设定不同密码，密码只以加密杂凑（hash）存于这台设备的浏览器。请勿使用其他账户的密码；忘记密码时只能重设，并会同时清除生物认证登记与本机 FTP 记录。生物认证（如已启用）只绑定这台设备，登记资料只存于本机、不会上传。',
-ftpH:'FTP／Revenue（本机版）',ftpSub:'输入公司电邮的 FTP 与客户利率，即时计算港币 Revenue。记录只存于这台设备，不会上传；FTP 不应向客户展示。',
-ftpDate:'记录日期',ftpToday:'今日',ftpHistory:'历史日期',ftpPickDate:'选择日期…',
-ftpCopyPrev:'复制 {date} 记录',ftpCopyConfirm:'确认复制 {date}？',ftpCopyConfirmExisting:'此日已有 {n} 行，仍要加入？',ftpCopiedDay:'已由 {from} 复制 {n} 行至 {to}，修改有变动的数字即可。',
-ftpTotal:'{date} Revenue 总数（按期限）',ftpAnnual:'年化',ftpRows:'行',ftpUsdSub:'USD 小计',ftpHkdSub:'HKD 小计',ftpCasaSub:'活期 CASA 小计',ftpTdSub:'定期 TD 小计',
+lockNote:'密码只存于本地，只有您本人知悉，不会提供给任何第三方，也不会上传至云端。每台设备可设置不同密码；密码只以加密哈希（hash）形式存于本设备的浏览器。请勿使用其他账户的密码；如忘记密码，只能重置，并会同时清除生物认证登记及本地 FTP 记录。生物认证（如已启用）只绑定本设备，登记信息只存于本地，不会上传。',
+ftpH:'FTP／Revenue（本地版）',ftpSub:'输入公司邮件所载的 FTP 及客户利率，即时计算港币 Revenue。记录只存于本设备，不会上传；FTP 不应向客户展示。',
+ftpDate:'记录日期',ftpToday:'今天',ftpHistory:'历史日期',ftpPickDate:'选择日期…',
+ftpCopyPrev:'复制 {date} 记录',ftpCopyConfirm:'确认复制 {date}？',ftpCopyConfirmExisting:'该日已有 {n} 行记录，仍要加入吗？',ftpCopiedDay:'已将 {from} 的 {n} 行记录复制至 {to}，修改有变动的数字即可。',
+ftpTotal:'{date} Revenue 总额（按期限）',ftpAnnual:'年化',ftpRows:'行',ftpUsdSub:'USD 小计',ftpHkdSub:'HKD 小计',ftpCasaSub:'活期 CASA 小计',ftpTdSub:'定期 TD 小计',
 ftpFormNew:'输入 {date} 的 FTP',ftpFormEdit:'编辑此行',ftpCurrency:'货币',ftpCategory:'存款类别',ftpTd:'定期 TD',ftpCasa:'活期 CASA',
-ftpTenor:'期限',ftpTenorName:'期限名称（可自订）',ftpTenorNamePh:'例如 3M、45D',ftpDays:'天数（日）',
-ftpDaysNote:'月数天数为约数（1M＝30 日、3M＝90 日…）；如有实际到期日，请修改天数。',
-ftpRate:'FTP（公司电邮）% p.a.',ftpClientCasa:'客户活期利率 % p.a.',ftpClientTd:'客户定期利率 % p.a.',
-ftpMarket:'市场利率（可选）% p.a.',ftpMarketPh:'比较用，可留空',ftpAmount:'存款金额（{ccy}）',ftpFx:'USD/HKD 汇率',ftpDayCount:'天数基准',
-ftpCasaNote:'客户活期利率预设参考 <a href="https://www.dbs.com.hk/sme/standard-savings-rate" target="_blank" rel="noopener">DBS 香港中小企 Standard Savings Interest Rates</a>：HKD／USD 均为 0.001% p.a.（2026-01-01 生效），可手动修改；并非个人 e$aver 推广利率。',
-ftpPreviewEmpty:'填写 FTP、客户利率与金额，即时计算息差与港币 Revenue。',
+ftpTenor:'期限',ftpTenorName:'期限名称（可自定义）',ftpTenorNamePh:'例如 3M、45D',ftpDays:'天数（日）',
+ftpDaysNote:'按月计算的天数为约数（1M＝30 天、3M＝90 天…）；如有实际到期日，请修改天数。',
+ftpRate:'FTP（公司邮件）% p.a.',ftpClientCasa:'客户活期利率 % p.a.',ftpClientTd:'客户定期利率 % p.a.',
+ftpMarket:'市场利率（可选）% p.a.',ftpMarketPh:'供比较之用，可留空',ftpAmount:'存款金额（{ccy}）',ftpFx:'USD/HKD 汇率',ftpDayCount:'天数基准',
+ftpCasaNote:'客户活期利率默认参考 <a href="https://www.dbs.com.hk/sme/standard-savings-rate" target="_blank" rel="noopener">DBS 香港中小企 Standard Savings Interest Rates</a>：HKD／USD 均为 0.001% p.a.（2026-01-01 生效），可手动修改；并非个人 e$aver 推广利率。',
+ftpPreviewEmpty:'填写 FTP、客户利率及金额后，即时计算息差及港币 Revenue。',
 ftpFormula:'公式：Revenue ＝ 金额 ×（FTP − 客户利率）× 天数 ÷ 天数基准',ftpFormulaFx:'，再乘 USD/HKD 换算港币',
 ftpSpread:'息差',ftpRevenue:'Revenue',ftpDaysWord:'日',
-ftpMarketLine:'如按市场利率 {rate} 支付客户：Revenue {rev}；目前客户利率{dir}。',
-ftpVsMore:'低于市场，多赚 {amt}',ftpVsCost:'高于市场，让息成本 {amt}',
-ftpAdd:'加入此日',ftpSaveEdit:'储存修改',ftpCancelEdit:'取消编辑',
-ftpEmpty:'{date} 尚无记录。请按公司电邮输入 FTP 与客户利率',ftpEmptyCopy:'，或复制 {date} 的记录再修改',ftpEmptyEnd:'。',
+ftpMarketLine:'如按市场利率 {rate} 向客户支付：Revenue 为 {rev}；目前客户利率{dir}。',
+ftpVsMore:'低于市场利率，额外收益 {amt}',ftpVsCost:'高于市场利率，让息成本 {amt}',
+ftpAdd:'加入当日记录',ftpSaveEdit:'保存修改',ftpCancelEdit:'取消编辑',
+ftpEmpty:'{date} 尚无记录。请按公司邮件输入 FTP 及客户利率',ftpEmptyCopy:'，或复制 {date} 的记录再修改',ftpEmptyEnd:'。',
 ftpEdit:'编辑',ftpCopyRow:'复制一行',ftpDelete:'删除',ftpConfirmDelete:'确认删除？',
-ftpNote:'FTP 与 Revenue 为内部估算，不应向客户展示；实际以公司电邮、FTP 规则、结余计算方法（平均／每日结余等）及财务确认为准。活期 Revenue 按所选估算天数计算，不代表实际入账。',
-ftpClearAll:'清除全部本机数据（密码＋生物认证登记＋FTP 记录）',ftpClearConfirm:'确认清除？清除后须重新设定密码',
+ftpNote:'FTP 与 Revenue 为内部估算，不应向客户展示；实际数字以公司邮件、FTP 规则、余额计算方法（平均／每日余额等）及财务确认为准。活期 Revenue 按所选估算天数计算，并不代表实际入账金额。',
+ftpClearAll:'清除全部本地数据（密码＋生物认证登记＋FTP 记录）',ftpClearConfirm:'确认清除？清除后须重新设置密码',
 ftpBackupTitle:'备份 FTP 记录',
-ftpBackupDesc:'「导出备份」会下载一个 JSON 文件至这台设备，只包含 FTP 记录，不包含密码，文件不会上传至任何地方。换机、清除浏览器资料或重设密码前，请先导出备份；之后可在新设备以「导入备份」还原。备份文件载有内部 FTP 数字，请妥善保管，不要向客户展示。',
+ftpBackupDesc:'「导出备份」将下载一个 JSON 文件至本设备；文件只包含 FTP 记录，不包含密码，也不会上传至任何地方。更换设备、清除浏览器数据或重置密码前，请先导出备份；之后可在新设备使用「导入备份」恢复。备份文件载有内部 FTP 数字，请妥善保管，切勿向客户展示。',
 ftpExport:'导出备份',ftpImport:'导入备份',
 ftpExportEmpty:'目前尚无 FTP 记录可导出。',ftpExportDone:'已导出 {n} 行记录（{file}），请妥善保管备份文件。',
-ftpImportInvalid:'无法导入：文件格式不正确，或并非本页导出的 FTP 备份。现有记录未有变更。',
-ftpImportTooLarge:'无法导入：文件过大。现有记录未有变更。',
-ftpImportEmpty:'无法导入：备份文件内没有 FTP 记录。现有记录未有变更。',
-ftpImportReadErr:'无法读取所选文件，请再试一次。现有记录未有变更。',
-ftpImportReady:'已选择「{file}」：备份内有 {n} 行记录；这台设备目前有 {m} 行。请选择导入方式：',
+ftpImportInvalid:'无法导入：文件格式不正确，或并非由本页导出的 FTP 备份。现有记录并无变更。',
+ftpImportTooLarge:'无法导入：文件过大。现有记录并无变更。',
+ftpImportEmpty:'无法导入：备份文件内没有 FTP 记录。现有记录并无变更。',
+ftpImportReadErr:'无法读取所选文件，请重试。现有记录并无变更。',
+ftpImportReady:'已选择「{file}」：备份内有 {n} 行记录；本设备目前有 {m} 行。请选择导入方式：',
 ftpImportExported:'备份导出日期：{date}。',
-ftpImportReplace:'覆盖现有全部记录',ftpImportMerge:'合并加入（保留现有）',ftpImportCancel:'取消导入',
+ftpImportReplace:'覆盖现有全部记录',ftpImportMerge:'合并导入（保留现有记录）',ftpImportCancel:'取消导入',
 ftpImportDoneReplace:'已导入 {n} 行记录，并覆盖原有记录。',
 ftpImportDoneMerge:'已合并导入 {n} 行记录，现有记录已保留。',
-ftpImportCancelled:'已取消导入，现有记录未有变更。',
-errDate:'请选择日期。',errTenor:'请填写期限（例如 3M）。',errFtp:'请填写公司电邮的 FTP（% p.a.）。',
+ftpImportCancelled:'已取消导入，现有记录并无变更。',
+errDate:'请选择日期。',errTenor:'请填写期限（例如 3M）。',errFtp:'请填写公司邮件所载的 FTP（% p.a.）。',
 errClientCasa:'请填写客户活期利率（% p.a.）。',errClientTd:'请填写客户定期利率（% p.a.）。',
-errDays:'天数最少 1 日。',errAmount:'存款金额须大于 0。',errFx:'请填写 USD/HKD 汇率。',errMarket:'市场利率格式不正确；如不填写可留空。',
-noticeAdded:'已加入此日。表格内容已保留，修改期限／FTP 即可输入下一行。',noticeSaved:'已储存修改。',noticeCopiedRow:'已复制一行，请按「编辑」修改数字。',
+errDays:'天数须至少为 1 天。',errAmount:'存款金额须大于 0。',errFx:'请填写 USD/HKD 汇率。',errMarket:'市场利率格式不正确；如无需填写，可留空。',
+noticeAdded:'已加入该日记录。表格内容已保留，修改期限／FTP 后即可输入下一行。',noticeSaved:'已保存修改。',noticeCopiedRow:'已复制一行，请按「编辑」修改数字。',
 casaWord:'活期',tdWord:'定期',amountWord:'金额',clientWord:'客户',marketWord:'市场利率',sourceWord:'客户利率来源',effectiveWord:'生效'
 }};
 function L(key,vars){var v=L2[lang][key]||key;if(vars){for(var k in vars)v=v.split('{'+k+'}').join(vars[k]);}return v;}
@@ -1642,11 +1645,11 @@ var PW_KEY='rm-pw-hash',FTP_KEY='rm-ftp-entries',BIO_KEY='rm-bio-cred',BIO_DISMI
 var memPw=null;
 function getPwRecord(){var raw=lsGet(PW_KEY);if(raw){try{var o=JSON.parse(raw);if(o&&o.salt&&o.hash)return o;}catch(e){}}return memPw;}
 var lockMode=getPwRecord()?'unlock':'setup';
-/* ---- Face ID／生物認證（WebAuthn，只綁這部裝置，登記只存本機） ---- */
+/* ---- Face ID／生物認證（WebAuthn，只綁本裝置，登記只存本機） ---- */
 var bioBusy=false,bioMsgKey='',bioMsgErr=false,bioPromptDismissed=false;
-/* 只看 WebAuthn API 是否存在便提供入口：iPhone Safari／主畫面版本上
+/* 只按 WebAuthn API 是否存在決定是否提供入口：iPhone Safari／主畫面版本上
    isUserVerifyingPlatformAuthenticatorAvailable() 可能誤報 false，
-   不以它收起入口；真的不能用時，按啟用會顯示提示，不會靜默消失。 */
+   不以其結果收起入口；如確實無法使用，按「啟用」將顯示提示，入口不會無聲消失。 */
 function bioApiAvailable(){
  return window.isSecureContext!==false&&!!window.PublicKeyCredential&&!!navigator.credentials&&!!navigator.credentials.create&&!!navigator.credentials.get;
 }
@@ -1665,16 +1668,16 @@ function renderBio(){
  document.getElementById('bioUnlockBtn').hidden=!showUnlock;
  document.getElementById('bioDivider').hidden=!showUnlock;
  document.getElementById('bioUnlockBtn').disabled=bioBusy;
- /* 已 set 密碼但未啟用：解鎖後頁頂一定有啟用入口（不論是否首次 set 密碼，
-    亦不受舊版「稍後」記錄影響；「稍後」只收起今次開啟）。啟用成功後
-    入口短暫保留顯示成功訊息，按「知道了」收起。 */
+ /* 已設定密碼但未啟用：解鎖後頁面頂部必定顯示啟用入口（不論是否首次設定密碼，
+    亦不受舊版「稍後」記錄影響；「稍後」只收起本次開啟的提示）。啟用成功後
+    入口短暫保留以顯示成功訊息，按「知道了」收起。 */
  var showPrompt=!locked&&!!getPwRecord()&&!bioPromptDismissed&&((!enrolled&&bioSupported)||bioMsgKey==='bioEnrollDone');
  document.getElementById('bioPrompt').hidden=!showPrompt;
  document.getElementById('bioPromptTitle').textContent=enrolled?L('bioEnabledTitle'):L('bioEnableTitle');
  document.getElementById('bioPromptDesc').textContent=enrolled?L('bioEnabledDesc'):L('bioEnableDesc');
  document.getElementById('bioPromptEnableBtn').hidden=enrolled;
  document.getElementById('bioPromptLaterBtn').textContent=enrolled?L('bioClose'):L('bioLater');
- /* 設定區入口永遠顯示；不支援的瀏覽器按啟用會出提示，不會消失 */
+ /* 設定區入口一律顯示；不支援的瀏覽器按「啟用」將顯示提示，入口不會消失 */
  document.getElementById('bioSettingsBox').hidden=false;
  document.getElementById('bioSettingsDesc').textContent=enrolled?L('bioEnabledDesc'):L('bioEnableDesc');
  document.getElementById('bioEnableBtn').hidden=enrolled;
@@ -1688,8 +1691,8 @@ function renderBio(){
  });
 }
 function checkBioSupport(){
- /* 同步判斷，開頁即知：有 PublicKeyCredential 就顯示入口供用戶試用，
-    不等 isUserVerifyingPlatformAuthenticatorAvailable()（iPhone 上會誤判）。 */
+ /* 同步判斷，開啟頁面即可得知：如有 PublicKeyCredential，即顯示入口供用戶試用，
+    無須等待 isUserVerifyingPlatformAuthenticatorAvailable()（iPhone 上可能誤判）。 */
  bioSupported=bioApiAvailable();
  renderLock();
 }
@@ -1797,10 +1800,10 @@ function closeLock(){
  document.getElementById('lockOverlay').hidden=true;
  document.getElementById('pwInput').value='';document.getElementById('pw2Input').value='';
  lockError('');renderBio();
- /* 解鎖（登入）後提示加入主畫面；稍等片刻讓頁面先顯示 */
+ /* 解鎖（登入）後提示加入主畫面；稍候片刻，讓頁面先顯示 */
  setTimeout(maybeShowA2hs,600);
 }
-/* ---- 加入主畫面提示：解鎖後彈出，勾「以後不用提示」後這部裝置永不再彈 ---- */
+/* ---- 加入主畫面提示：解鎖後彈出；勾選「以後不用提示」後，本裝置將不再彈出 ---- */
 function isStandaloneApp(){
  try{
   if(window.navigator&&window.navigator.standalone===true)return true;
@@ -1820,8 +1823,8 @@ function maybeShowA2hs(){
  document.getElementById('a2hsOkBtn').focus();
 }
 function closeA2hs(){
- /* 任何關閉方式都尊重勾選：勾了「以後不用提示」便永久記住；
-    未勾選只是普通關閉，下次解鎖再提示。 */
+ /* 任何關閉方式均尊重勾選：如勾選「以後不用提示」，將永久記住；
+    如未勾選，則只是普通關閉，下次解鎖時再提示。 */
  if(document.getElementById('a2hsNeverInput').checked)lsSet(A2HS_KEY,'1');
  document.getElementById('a2hsOverlay').hidden=true;
  document.body.style.overflow='';
@@ -1873,7 +1876,7 @@ document.getElementById('bioUnlockBtn').addEventListener('click',unlockWithBio);
 document.getElementById('bioPromptEnableBtn').addEventListener('click',enrollBio);
 document.getElementById('bioEnableBtn').addEventListener('click',enrollBio);
 document.getElementById('bioDisableBtn').addEventListener('click',disableBio);
-/* 「稍後」／「知道了」只收起今次開啟，下次解鎖後入口會再出現，直至啟用為止 */
+/* 「稍後」／「知道了」只收起本次開啟的提示，下次解鎖後入口將再次出現，直至啟用為止 */
 document.getElementById('bioPromptLaterBtn').addEventListener('click',function(){bioPromptDismissed=true;setBioMsg('');renderBio();});
 /* ---- 今日晨會摺疊（預設收起，記住選擇） ---- */
 function setBriefOpen(open,save){
@@ -1895,7 +1898,7 @@ function setFxOpen(open){
 document.getElementById('fxToggle').addEventListener('click',function(){
  setFxOpen(document.getElementById('fxBody').hidden);
 });
-/* ---- 選股推介摺疊（預設摺埋，不記住摺疊狀態） ---- */
+/* ---- 選股推介摺疊（預設收起，不記住摺疊狀態） ---- */
 function setStocksOpen(open){
  document.getElementById('stocksBody').hidden=!open;
  document.getElementById('stocksToggle').setAttribute('aria-expanded',open?'true':'false');
